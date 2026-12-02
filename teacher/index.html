@@ -971,10 +971,52 @@ html[data-theme=dark] .stk-c{background:#2c2c2e!important}html[data-theme=dark] 
 :focus-visible{outline:3px solid #2b8fd6!important;outline-offset:2px;border-radius:10px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .upd-notes{margin:8px 0;padding-left:20px;line-height:1.6}
+/* ===== app lock ===== */
+#lockScr{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(150deg,#14806a,#2b8fd6);opacity:0;transition:opacity .25s}
+#lockScr.on{display:flex;opacity:1}body.is-locked #app,body.is-locked #top,body.is-locked #tabbar{visibility:hidden}
+.lk-card{width:100%;max-width:340px;text-align:center;padding:26px 22px;border-radius:30px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+html[data-theme=dark] .lk-card{background:rgba(30,30,32,.92);color:#fff}.lk-card h2{margin:10px 0 2px}.lk-logo .gd-mark{width:52px;height:52px;margin:0 auto}
+.lk-dots{display:flex;gap:12px;justify-content:center;margin:16px 0 6px}.lk-dots i{width:13px;height:13px;border-radius:50%;border:2px solid #14806a;transition:background .15s}.lk-dots i.on{background:#14806a}
+.lk-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.lk-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px auto 6px;max-width:260px}.lk-pad button{width:66px;height:66px;justify-self:center;border:0;border-radius:50%;background:rgba(118,118,128,.12);font:inherit;font-size:24px;font-weight:600;color:inherit;cursor:pointer}.lk-pad button:active{background:rgba(20,128,106,.25)}
+.lk-msg{min-height:20px;color:var(--red);font-weight:650;font-size:14px}.lk-card.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.q-img{display:flex;align-items:flex-end;gap:10px;margin:8px 0}.q-img img{max-width:240px;max-height:160px;border-radius:12px;border:1px solid var(--gline)}
+.lv-img{text-align:center;margin:0 0 14px}.lv-img img{max-width:100%;max-height:300px;border-radius:16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.lv-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.lv-chips span{padding:10px 16px;border-radius:14px;background:rgba(118,118,128,.1);font-weight:700;font-size:18px}
+.lv-order{max-width:520px;margin:10px auto;padding-left:28px;font-size:18px;font-weight:700;line-height:1.9}.lv-order.ok li::marker{color:var(--green)}
+.lv-key{text-align:center;font-size:26px;font-weight:800;color:var(--green);margin:8px 0}
+.lv-typed{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.lv-typed span{padding:8px 14px;border-radius:999px;background:var(--red2);color:var(--red);font-weight:700}.lv-typed span.ok{background:var(--green2);color:var(--green)}
+.pl-typed{font-size:22px!important;text-align:center;padding:14px!important;margin-bottom:10px}.pl-typed-sent{text-align:center;font-size:22px;font-weight:800;margin:20px 0}
+.pl-ordpick{display:flex;flex-direction:column;gap:8px;margin:10px 0}.pl-ordpick button{padding:14px;border:0;border-radius:16px;background:var(--oc);color:#fff;font:inherit;font-size:17px;font-weight:750;cursor:pointer}
+.alert-soft{padding:10px 14px;border-radius:14px;background:var(--orange2);color:#8a5200;margin:0 0 10px}
+.ia-list{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto}.ia{padding:12px;border-radius:14px;background:rgba(118,118,128,.06)}
+.ia-h{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}.ia-q{flex:1;font-size:14px}.ia-p{background:color-mix(in srgb,var(--pc) 15%,transparent);color:var(--pc);white-space:nowrap}
+.ia-opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ia-opts span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(118,118,128,.12)}.ia-opts span.key{background:var(--green2);color:var(--green)}
+.ex-dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}.ex-dots button{width:30px;height:30px;border-radius:9px;border:1px solid var(--gline);background:var(--card,#fff);font:inherit;font-size:12px;font-weight:700;color:var(--soft);cursor:pointer}
+.ex-dots button.done{background:var(--green2);color:var(--green);border-color:transparent}.ex-dots button.on{outline:2px solid var(--blue,#0a84ff)}
+.ex-opts .pl-o{min-height:70px}.ex-warn{padding:12px 14px;border-radius:14px;background:var(--red2);color:var(--red);font-weight:700;margin-bottom:12px;cursor:pointer}
+.ex-review{text-align:left;display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow:auto;margin-top:8px}.ex-review div{padding:8px 10px;border-radius:12px;background:rgba(118,118,128,.08);display:flex;flex-direction:column;font-size:13px}.ex-review span{color:var(--green);font-weight:700}
+.hw-list{display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow:auto}.hw-s{padding:12px;border-radius:14px;background:rgba(118,118,128,.07)}.hw-tot{font-size:18px;color:var(--green);margin-left:8px}
+.hw-open{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card,#fff)}.hw-ans{white-space:pre-wrap;margin:4px 0;font-size:14px}.hw-s .ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.hw-s .ph img{width:84px;height:84px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+/* ===== rewards ===== */
+.rw:fullscreen{overflow:auto;padding:28px;background:linear-gradient(150deg,#e6f7f0,#e8efff)}
+.rw-goal{margin:14px 0;padding:12px 16px;border-radius:18px;background:linear-gradient(120deg,rgba(255,204,0,.18),rgba(255,159,10,.1))}.rw-bar{height:14px;border-radius:14px;background:rgba(118,118,128,.15);overflow:hidden;margin-top:8px}.rw-bar i{display:block;height:100%;border-radius:14px;background:linear-gradient(90deg,#ffcc00,#ff9f0a);transition:width .6s var(--spring)}
+.rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:14px}
+.rw-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border-radius:20px;background:rgba(118,118,128,.07);animation:pop2 .4s var(--spring) both}.rw-c.top{background:linear-gradient(160deg,rgba(255,204,0,.25),rgba(255,204,0,.05))}
+.rw-av{position:relative;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(140deg,#1aa37f,#2b8fd6);color:#fff;font:inherit;font-weight:800;font-size:20px;cursor:pointer;transition:transform .2s var(--spring)}.rw-av:active{transform:scale(.9)}
+.rw-av i{position:absolute;right:-6px;bottom:-4px;font-style:normal;font-size:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.rw-p{font-size:26px;font-weight:900;color:var(--green)}
+.rw-btns{display:flex;gap:6px}.rw-btns button{width:34px;height:30px;border:0;border-radius:10px;background:rgba(118,118,128,.14);font:inherit;font-weight:800;cursor:pointer;color:inherit}
+.rw-fly{position:fixed;z-index:9000;transform:translate(-50%,0);font-size:28px;font-weight:900;color:#ff9f0a;pointer-events:none;animation:flyUp .9s ease-out forwards}@keyframes flyUp{to{transform:translate(-50%,-70px);opacity:0}}
+.rw-party{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(10,30,25,.55);color:#fff;overflow:hidden;cursor:pointer}.rw-party h1{color:#fff;font-size:44px;margin:8px 0}.rw-party i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 3s linear forwards}@keyframes fall{to{top:110%;transform:rotate(720deg)}}
+.pr-stu{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;max-height:30vh;overflow:auto}.pr-stu label{display:flex;gap:8px;align-items:center;margin:0;padding:8px 10px;border-radius:12px;background:rgba(118,118,128,.07);font-weight:500;color:var(--ink);cursor:pointer}.pr-stu label.on{background:var(--green2)}.pr-stu input{width:auto}
+.tr-svg{width:100%;height:auto;color:var(--ink)}.tr-leg{display:flex;gap:14px;margin:8px 0;font-size:13px;font-weight:600;color:var(--soft)}.tr-leg i{display:inline-block;width:14px;height:4px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.ios-tip{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:900;display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(28,28,30,.94);color:#fff;font-size:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);animation:pop2 .45s var(--spring) both}
+.ios-tip span{flex:1}.ios-tip b{display:block}.ios-tip svg{vertical-align:-3px}.ios-tip button{border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
 /* ===== reminders ===== */
 .rem-b{position:relative}.rem-b i{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:800;display:grid;place-items:center}
 .rem-list{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow:auto}.rem{display:grid;grid-template-columns:110px 1fr;gap:0 12px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--gline);background:var(--card,#fff);font:inherit;color:var(--ink);cursor:pointer}
 .rem-t{grid-row:1/3;font-size:12.5px;font-weight:700;color:var(--green)}.rem small{color:var(--soft)}
+.deped-box{margin-top:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(120deg,rgba(0,56,168,.07),rgba(206,17,38,.06));border:1px solid rgba(0,56,168,.15)}
 /* ===== report cards ===== */
 .rc-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:start}.rc-list{max-height:70vh;overflow:auto}
 .rc-pick{display:none;margin-bottom:12px;font-weight:700}.rc-card{padding:22px;border-radius:24px;background:var(--card,#fff);border:1px solid var(--gline);box-shadow:var(--gshadow);animation:pop2 .4s var(--spring) both}
@@ -1160,8 +1202,44 @@ body.play-mode main{max-width:640px;padding:20px 14px}
     if(e.key==='Escape'){const m=document.getElementById('modal');if(m&&m.classList.contains('on')){e.preventDefault();closeModal();return}}
     if(e.key==='Tab'){const m=document.getElementById('modal');if(m&&m.classList.contains('on')){const F=[...m.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]')].filter(x=>x.offsetParent&&!x.disabled);if(!F.length)return;
       if(e.shiftKey&&document.activeElement===F[0]){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&document.activeElement===F[F.length-1]){e.preventDefault();F[0].focus()}}}})})();
+/* ========== APP LOCK: a PIN (and fingerprint / face in the Android app) before anyone can see student data ========== */
+const Lock={get cfg(){try{return JSON.parse(localStorage.getItem('td-lock')||'null')}catch(e){return null}},set cfg(v){try{v?localStorage.setItem('td-lock',JSON.stringify(v)):localStorage.removeItem('td-lock')}catch(e){}},
+  locked:false,hidAt:0,tries:0,until:0,
+  async hash(pin,salt,iter){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+    const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:iter,hash:'SHA-256'},k,256);return btoa(String.fromCharCode(...new Uint8Array(b)))},
+  async setPin(pin,auto){const salt=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));const iter=150000;this.cfg={salt,iter,hash:await this.hash(pin,salt,iter),auto:auto==null?5:auto,bio:!!(window.GDAndroid&&GDAndroid.canBiometric&&GDAndroid.canBiometric()==='yes')}},
+  async check(pin){const c=this.cfg;if(!c)return true;return(await this.hash(pin,c.salt,c.iter))===c.hash},
+  show(){if(!this.cfg||this.locked||window.PLAYMODE)return;this.locked=true;let el=document.getElementById('lockScr');if(!el){el=document.createElement('div');el.id='lockScr';document.body.appendChild(el)}
+    el.innerHTML=`<div class="lk-card" role="dialog" aria-modal="true" aria-label="Teacher Desk is locked"><div class="lk-logo">${GD_LOGO}</div><h2>Teacher Desk is locked</h2><p class="muted small">Enter your PIN to see your classes</p>
+      <div class="lk-dots" id="lkDots">${'<i></i>'.repeat(this.cfg.len||4)}</div><input id="lkPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN" class="lk-in">
+      <div class="lk-pad">${[1,2,3,4,5,6,7,8,9,'bio',0,'del'].map(k=>k==='bio'?(this.cfg.bio?`<button onclick="Lock.bio()" aria-label="Use fingerprint or face">👆</button>`:'<span></span>'):k==='del'?`<button onclick="Lock.key('del')" aria-label="Delete">⌫</button>`:`<button onclick="Lock.key('${k}')">${k}</button>`).join('')}</div><p class="lk-msg" id="lkMsg" role="alert"></p>
+      <button class="btn ghost sm" onclick="Lock.forgot()">Forgot PIN?</button></div>`;el.classList.add('on');document.body.classList.add('is-locked');
+    const inp=document.getElementById('lkPin');inp.oninput=()=>{this.dots();if(inp.value.length>=(this.cfg.len||4))this.try()};inp.onkeydown=e=>{if(e.key==='Enter')this.try()};setTimeout(()=>{try{inp.focus()}catch(e){}},100);this.dots();if(this.cfg.bio)setTimeout(()=>this.bio(),400)},
+  dots(){const v=(document.getElementById('lkPin')||{}).value||'';document.querySelectorAll('#lkDots i').forEach((d,i)=>d.classList.toggle('on',i<v.length))},
+  key(k){const i=document.getElementById('lkPin');if(!i)return;if(k==='del')i.value=i.value.slice(0,-1);else if(i.value.length<8)i.value+=k;this.dots();if(k!=='del'&&i.value.length>=(this.cfg.len||4))this.try()},
+  async try(){const i=document.getElementById('lkPin'),m=document.getElementById('lkMsg');if(Date.now()<this.until){m.textContent=`Too many tries. Wait ${Math.ceil((this.until-Date.now())/1000)} s.`;return}
+    if(await this.check(i.value)){this.unlock();return}this.tries++;i.value='';this.dots();const card=document.querySelector('.lk-card');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+    if(this.tries>=5){this.until=Date.now()+30000*Math.pow(2,Math.min(4,this.tries-5));m.textContent='Too many tries. Please wait a moment.'}else m.textContent='Wrong PIN'},
+  unlock(){this.locked=false;this.tries=0;const el=document.getElementById('lockScr');if(el){el.classList.remove('on');setTimeout(()=>{if(!this.locked)el.innerHTML=''},300)}document.body.classList.remove('is-locked')},
+  bio(){if(window.GDAndroid&&GDAndroid.biometric)GDAndroid.biometric()},
+  forgot(){const m=document.getElementById('lkMsg');m.innerHTML='For safety, a forgotten PIN can’t be skipped. If you have a backup or transfer file, you can <button class="btn sm" onclick="Lock.reset()">erase this device’s data and restore</button>.'},
+  reset(){if(!confirm('Erase all Teacher Desk data on this device? Restore from a backup or transfer file afterwards.'))return;try{localStorage.removeItem(KEY);localStorage.removeItem('td-lock');GLib.kvSet('teacher.state',null).catch(()=>{})}catch(e){}location.reload()}};
+window.tdBioOk=()=>Lock.unlock();window.tdBioFail=m=>{const e=document.getElementById('lkMsg');if(e&&m)e.textContent=m};
+document.addEventListener('visibilitychange',()=>{const c=Lock.cfg;if(!c)return;if(document.hidden)Lock.hidAt=Date.now();else if(Lock.hidAt&&c.auto>=0&&Date.now()-Lock.hidAt>=c.auto*60000)Lock.show()});
+function lockSettingsHTML(){const c=Lock.cfg;return `<div class="card"><h2>🔒 App lock</h2><p class="small muted" style="margin-top:0">Ask for a PIN${window.GDAndroid?' or your fingerprint / face':''} when Teacher Desk opens, so no one else can see grades and parent contacts on this device.</p>
+  ${c?`<div class="row"><span class="pill" style="background:var(--green2);color:var(--green)">On</span><label class="small muted" style="margin:0">Lock again after</label><select style="width:auto" onchange="const x=Lock.cfg;x.auto=+this.value;Lock.cfg=x;toast('Saved')">${[[0,'right away'],[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[60,'1 hour'],[-1,'only when reopened']].map(([v,l])=>`<option value="${v}"${c.auto===v?' selected':''}>${l}</option>`).join('')}</select></div>
+   <div class="row" style="margin-top:10px"><button class="btn" onclick="lockSetup()">Change PIN</button><button class="btn" onclick="Lock.show()">Lock now</button><button class="btn danger" onclick="lockOff()">Turn off</button></div>`
+   :`<button class="btn pri" onclick="lockSetup()">Set a PIN</button>`}</div>`}
+function lockSetup(){modal(`<div class="sheet-h"><i></i></div><h2>Set your PIN</h2><p class="muted small">4 to 8 digits. You’ll need it each time Teacher Desk opens.</p>
+  <label>New PIN</label><input id="lp1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"><label style="margin-top:8px">Type it again</label><input id="lp2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+  <p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="lockSave()">Save PIN</button></div>`)}
+async function lockSave(){const a=document.getElementById('lp1').value,b=document.getElementById('lp2').value,m=document.getElementById('lpMsg');
+  if(!/^\d{4,8}$/.test(a)){m.textContent='Use 4 to 8 digits';return}if(a!==b){m.textContent='The two PINs don’t match';return}
+  const old=Lock.cfg;await Lock.setPin(a,old?old.auto:5);const c=Lock.cfg;c.len=a.length;Lock.cfg=c;closeModal();render();toast('🔒 App lock is on')}
+function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
+
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.1.1';
+const TD_VERSION='1.2.0';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1235,7 +1313,7 @@ function save(){clearTimeout(saveT);saveT=setTimeout(persist,250)}
 function persist(){setTimeout(()=>{try{remSync()}catch(e){}},50);
   const j=stateJSON();if(j===lastJSON)return;
   if(lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>60)UNDO.shift();REDO.length=0}
-  undoing=false;lastJSON=j;S._t=Date.now();
+  undoing=false;lastJSON=j;S._t=Date.now();if(window._syncT){S._t=window._syncT;window._syncT=0}else setTimeout(()=>{try{syncAfterSave()}catch(e){}},0);
   const full=JSON.stringify(S);
   try{localStorage.setItem(KEY,full);lsFull=false}catch(e){if(!lsFull){lsFull=true}}
   GLib.kvSet('teacher.state',{t:S._t,json:full}).catch(()=>{if(lsFull)toast('Could not save on this device')});
@@ -1391,8 +1469,9 @@ function dPara(t,o={}){
   const lines=String(t??'').split('\n');
   return `<w:p>${ppr?`<w:pPr>${ppr}</w:pPr>`:''}${o.label?dRun(o.label,true):''}${lines.map((l,i)=>(i?'<w:r><w:br/></w:r>':'')+dRun(l,o.b,o.i)).join('')}</w:p>`;
 }
+let DOCX_IMGS=[];
 function docxXml(blocks){
-  let b='';
+  let b='';DOCX_IMGS=[];
   for(const k of blocks){
     if(k.t==='title')b+=dPara(k.x,{style:'Title'});
     else if(k.t==='h')b+=dPara(k.x,{style:'Heading1'});
@@ -1403,6 +1482,9 @@ function docxXml(blocks){
     else if(k.t==='ol')b+=k.items.map((x,i)=>dPara((k.start||1)+i+'.\t'+x,{ind:1})).join('');
     else if(k.t==='lines')for(let i=0;i<(k.n||1);i++)b+=dPara('_____________________________________________________________');
     else if(k.t==='pb')b+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+    else if(k.t==='img'&&k.src){try{const m=k.src.match(/^data:image\/(jpeg|png);base64,(.+)$/);if(m){const n=DOCX_IMGS.length+1,bin=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));DOCX_IMGS.push({name:'image'+n+'.'+(m[1]==='png'?'png':'jpeg'),data:bin,rid:'rIdI'+n});
+      const W=Math.min(4114800,(k.w||600)*9525),H=Math.round(W*(k.h||400)/(k.w||600));
+      b+=`<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${W}" cy="${H}"/><wp:docPr id="${n}" name="Picture ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="image${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdI${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${W}" cy="${H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}}catch(e){}}
     else if(k.t==='table'){
       const bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('')+'</w:tblBorders>';
       b+=`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>${bd}<w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>`;
@@ -1415,17 +1497,19 @@ function docxXml(blocks){
       b+='</w:tbl>'+dPara('');
     }
   }
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${b}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
 }
 const DOCX_STYLES=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="200"/></w:pPr><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="1F2933"/><w:sz w:val="44"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="100"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="2F6F5E"/><w:sz w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="25"/></w:rPr></w:style></w:styles>`;
 function makeDocx(blocks){
+  const docXml=docxXml(blocks),IM=DOCX_IMGS.slice();
+  const fix=(f)=>{if(f.name==='[Content_Types].xml')f.data=f.data.replace('<Default Extension="xml"','<Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Default Extension="xml"');if(f.name==='word/_rels/document.xml.rels')f.data=f.data.replace('</Relationships>',IM.map(m=>`<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join('')+'</Relationships>');return f};
   return new Blob(zip([
     {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
     {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
     {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
-    {name:'word/document.xml',data:docxXml(blocks)},
+    {name:'word/document.xml',data:docXml},
     {name:'word/styles.xml',data:DOCX_STYLES}
-  ]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  ].map(fix).concat(IM.map(m=>({name:'word/media/'+m.name,data:m.data})))),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 }
 const colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
 /* sheets: [{name, rows:[[cell]], widths:[]}] ; cell = number | string | {v,b} | {f,v} */
@@ -1469,6 +1553,7 @@ function blocksHtml(blocks){
     if(k.t==='ol')return `<ol start="${k.start||1}">${k.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
     if(k.t==='lines')return Array.from({length:k.n||1},()=>'<div style="border-bottom:1px solid #999;height:28px"></div>').join('');
     if(k.t==='pb')return '<div class="pb"></div>';
+    if(k.t==='img')return k.src?`<p><img src="${k.src}" alt="" style="max-width:60%;max-height:320px;border-radius:6px"></p>`:'';
     if(k.t==='table')return `<table>${k.rows.map((r,i)=>'<tr>'+r.map(c=>k.head!==false&&i===0?`<th>${esc(c)}</th>`:`<td>${esc(c).replace(/\n/g,'<br>')}</td>`).join('')+'</tr>').join('')}</table>`;
     return '';
   }).join('');
@@ -1593,8 +1678,8 @@ function stuFinal(c,sid,term){
   if(wsum===0){const p=catPct(c,sid,null,term);return p}
   return tot/wsum}
 const PM=[[97,'A+'],[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-']];
-const letter=p=>{if(p==null)return '–';if(S.scale==='pct')return Math.round(p)+'%';if(S.scale==='pm'){const r=PM.find(x=>p>=x[0]);return r?r[1]:'F'}return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'};
-const scaleText=()=>S.scale==='pct'?'Percent only (no letter grades)':S.scale==='pm'?'A+ 97 · A 93 · A− 90 · B+ 87 · B 83 · B− 80 · C+ 77 · C 73 · C− 70 · D+ 67 · D 63 · D− 60 · F below 60':'A 90+ · B 80–89 · C 70–79 · D 60–69 · F below 60';
+const letter=p=>{if(p==null)return '–';if(S.scale==='deped')return String(Math.round(p));if(S.scale==='pct')return Math.round(p)+'%';if(S.scale==='pm'){const r=PM.find(x=>p>=x[0]);return r?r[1]:'F'}return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'};
+const scaleText=()=>S.scale==='deped'?'DepEd: numeric grades. Advancing 90–100 · Benchmarking 80–89 · Connecting 75–79 · Developing 65–74 · Emerging below 65. Passing 75.':S.scale==='pct'?'Percent only (no letter grades)':S.scale==='pm'?'A+ 97 · A 93 · A− 90 · B+ 87 · B 83 · B− 80 · C+ 77 · C 73 · C− 70 · D+ 67 · D 63 · D− 60 · F below 60':'A 90+ · B 80–89 · C 70–79 · D 60–69 · F below 60';
 const fmtP=p=>p==null?'–':p.toFixed(1)+'%';
 function classAvg(c){const v=c.students.map(s=>stuFinal(c,s.id)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
 function absences(c,sid){return Object.values(c.att).filter(d=>d[sid]==='A').length}
@@ -1763,10 +1848,10 @@ function vClasses(){
      ${fld('Subject',c.subject,`setF('class','${c.id}','subject',this.value)`)}
      ${fld('Grade / year',c.grade,`setF('class','${c.id}','grade',this.value)`)}
      ${fld('Room',c.room||'',`setF('class','${c.id}','room',this.value)`)}
-     ${fld('Period / time',c.period||'',`setF('class','${c.id}','period',this.value)`)}</div>
+     ${fld('Period / time',c.period||'',`setF('class','${c.id}','period',this.value)`)}${S.deped&&S.deped.on?`<div><label>DepEd subject group (weights)</label><select onchange="depedSetGroup('${c.id}',this.value)"><option value="">— not DepEd —</option>${Object.entries(DEPED_GROUPS).map(([k,g])=>`<option value="${k}"${c.deped===k?' selected':''}>${g[0]} · ${g[1]}/${g[2]}/${g[3]}</option>`).join('')}</select></div>`:''}</div>
      ${c.sample?'<p class="small muted" style="margin:12px 0 0">This is a sample class so you can try everything. Delete it when you add your own.</p>':''}
    </div>
-   <div class="card" style="margin-top:14px"><div class="head" style="margin-bottom:8px"><h2 style="flex:1;margin:0">Students (${c.students.length})</h2>
+   <div class="card" style="margin-top:14px"><div class="head" style="margin-bottom:8px"><h2 style="flex:1;margin:0">Students (${c.students.length})</h2><button class="btn sm" onclick="classShareUI()">👥 Share class</button><button class="btn sm" onclick="printables()">🖨️ Printables</button>
      ${(()=>{const m=c.students.filter(s=>stuGaps(s).length).length;return m?`<button class="btn sm warm" onclick="fillMissing()">✍️ Fill missing info (${m})</button><button class="btn sm" onclick="askParents()">📨 Ask parents</button>`:''})()}<button class="btn sm" onclick="sortStudents()">Sort A–Z</button></div>
    <div class="qadd"><input id="qadd" placeholder="Quick add: type a name — add a parent, phone or email after a comma if you have them" onkeydown="if(event.key==='Enter')quickAdd(this)"><button class="btn pri" onclick="quickAdd(document.getElementById('qadd'))">Add</button></div>
    <div class="stu-list">${c.students.map((s,i)=>`<button class="stu-row" onclick="stuSheet('${s.id}')"><span class="stu-av">${esc(s.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><span class="stu-main"><b>${esc(s.name)}</b><small>${s.parent?esc(s.parent)+(s.rel?' · '+s.rel:''):'<i>No guardian yet</i>'}${s.phone?' · '+esc(s.phone):''}${s.email?' · '+esc(s.email):''}</small></span>${stuDot(s)}<span class="stu-x" role="button" aria-label="Remove ${esc(s.name)}" onclick="event.stopPropagation();confirmBox('Remove ${esc(s.name).replace(/'/g,'')} from this class?',()=>delStudent('${s.id}'))">✕</span></button>`).join('')||'<p class="muted">No students yet. Type a name above, paste a list below or import a class list.</p>'}</div>
@@ -1854,7 +1939,7 @@ function stuSheet(id,missing){SS={id,missing:!!missing};const c=cls(),s=c.studen
   const ini=s.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   modal(`<div class="sheet-h"><i></i></div><div class="ss-top"><div class="ss-av">${esc(ini)}</div><div style="flex:1;min-width:0"><h2 style="margin:0">${esc(s.name)}</h2><div id="ssGap" class="small">${stuGapTxt(s)}</div></div><button class="btn ghost sm" onclick="closeModal();render()">Done</button></div>
    <div class="row" style="gap:6px;margin:0 0 10px"><span id="ssAct" class="row" style="gap:6px;margin:0">${stuActs(s)}</span><button class="btn sm pri" onclick="parentShare('${s.id}')">📤 Share progress</button></div>
-   <div class="ss-sec"><h3>Student</h3><div class="grid2">${F('Full name','name',s.name)}${F('Student ID / LRN','sid',s.sid)}${F('Birthday','bday',s.bday,'date')}${F('Nickname','nick',s.nick,'text','What they like to be called')}</div></div>
+   <div class="ss-sec"><h3>Student</h3><div class="grid2">${F('Full name','name',s.name)}${F('Student ID / LRN','sid',s.sid)}${F('Birthday','bday',s.bday,'date')}<div><label>Sex</label><select onchange="stuSet('sex',this.value)"><option value="">—</option><option value="M"${s.sex==='M'?' selected':''}>Male</option><option value="F"${s.sex==='F'?' selected':''}>Female</option></select></div>${F('Nickname','nick',s.nick,'text','What they like to be called')}</div></div>
    <div class="ss-sec" id="ssG"><h3>Parent / guardian</h3><div class="grid2">${F('Name','parent',s.parent,'text','e.g. Rosa Lopez')}${R('rel',s.rel)}${F('Mobile','phone',s.phone,'tel','e.g. 0917 123 4567','tel')}${F('Email','email',s.email,'email','name@example.com','email')}</div></div>
    <details class="ss-sec"${p2.name||p2.phone?' open':''}><summary><h3 style="display:inline">Second contact</h3> <span class="small muted">optional</span></summary><div class="grid2">${F('Name','p2.name',p2.name)}${R('p2.rel',p2.rel)}${F('Mobile','p2.phone',p2.phone,'tel')}${F('Email','p2.email',p2.email,'email')}</div></details>
    <details class="ss-sec"${s.addr||s.notes?' open':''}><summary><h3 style="display:inline">Address & notes</h3> <span class="small muted">optional</span></summary><div><label>Home address</label><input value="${esc(s.addr||'')}" oninput="stuSet('addr',this.value)"></div><div style="margin-top:8px"><label>Notes for the teacher (allergies, support needs, pick-up)</label><textarea rows="2" oninput="stuSet('notes',this.value)">${esc(s.notes||'')}</textarea></div></details>
@@ -1889,6 +1974,7 @@ const LTPL={
  '5E inquiry':[['Engage',10,'Hook: a question, demo or surprising fact.'],['Explore',25,'Students investigate in pairs or groups.'],['Explain',20,'Students share findings; teacher introduces key vocabulary.'],['Elaborate',30,'Apply the idea to a new situation.'],['Evaluate',15,'Check understanding with a short task.']],
  'Science lab':[['Safety & set-up',10,'Safety rules, equipment check, groups.'],['Question & hypothesis',10,'Students write what they predict and why.'],['Experiment',45,'Follow the method and record observations.'],['Results & analysis',25,'Tables, graphs, and discussion of results.'],['Clean-up & exit ticket',10,'Tidy stations; one conclusion question.']],
  'Reading & discussion':[['Hook',10,'Picture, quote or question to spark interest.'],['Read',25,'Shared or independent reading with a focus question.'],['Small-group talk',30,'Groups discuss prompts and take notes.'],['Whole-class discussion',25,'Groups share; teacher draws out key ideas.'],['Exit ticket',10,'Short written response.']],
+ 'DepEd Daily Lesson Plan (DLP)':[['A. Reviewing the previous lesson / presenting the new lesson',5,''],['B. Establishing a purpose for the lesson',5,''],['C. Presenting examples / instances of the new lesson',5,''],['D. Discussing new concepts and practising new skills #1',10,''],['E. Discussing new concepts and practising new skills #2',5,''],['F. Developing mastery (leads to formative assessment)',5,''],['G. Finding practical applications in daily living',5,''],['H. Making generalisations and abstractions',3,''],['I. Evaluating learning',5,''],['J. Additional activities for application or remediation',2,'']],
  'Blank plan':[['Opening',10,''],['Main activity',35,''],['Closing',15,'']]
 };
 function newLesson(tpl){
@@ -1898,7 +1984,16 @@ function newLesson(tpl){
   const l={id:uid(),title:'New lesson',subject:c?.subject||'',grade:c?.grade||'',className:c?.name||'',date:today(),duration:total,model:tpl,objectives:'',standards:'',materials:'',vocab:'',steps,diff:'',assess:'',homework:'',notes:''};
   S.lessons.unshift(l);S.sel.lesson=l.id;save();render();
 }
-function lessonDoc(l){
+function dlpDoc(l){const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const b=[{t:'title',x:'DAILY LESSON PLAN'},{t:'meta',items:[['School',S.school],['Teacher',S.teacher],['Learning area',l.subject],['Grade level',l.grade],['Section',l.className],['Date',l.date],['Time allotment',l.duration?l.duration+' minutes':'']]},
+   {t:'h',x:'I. OBJECTIVES'},{t:'p',x:'A. Content standards',b:1},{t:'ul',items:lines(l.standards).length?lines(l.standards):['']},{t:'p',x:'B. Performance standards',b:1},{t:'ul',items:lines(l.perfStd).length?lines(l.perfStd):['']},{t:'p',x:'C. Learning competencies / objectives',b:1},{t:'ul',items:lines(l.objectives).length?lines(l.objectives):['']},
+   {t:'h',x:'II. CONTENT'},{t:'p',x:l.content||l.title||''},{t:'h',x:'III. LEARNING RESOURCES'},{t:'ul',items:lines(l.materials).length?lines(l.materials):['']},
+   {t:'h',x:'IV. PROCEDURES'},{t:'table',rows:[['Part','Activity','Minutes'],...l.steps.map(s=>[s.name,s.desc||'',s.min])]},
+   {t:'h',x:'V. REMARKS'},{t:'p',x:l.notes||''},{t:'h',x:'VI. REFLECTION'},{t:'p',x:l.reflection||''},
+   {t:'ul',items:['A. No. of learners who earned 80% in the evaluation: ____','B. No. of learners who require additional activities for remediation: ____','C. Did the remedial lessons work? No. of learners who caught up: ____','D. No. of learners who continue to require remediation: ____','E. Which teaching strategies worked well? Why?','F. What difficulties did I encounter that my principal or supervisor can help me solve?','G. What innovation or localised materials did I use or discover to share with other teachers?']},
+   {t:'p',x:' '},{t:'p',x:'Prepared by: ____________________________        Checked by: ____________________________'}];
+  return{title:'DLP - '+(l.title||'Lesson'),blocks:b}}
+function lessonDoc(l){if(/DepEd/.test(l.model||''))return dlpDoc(l);
   const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const b=[{t:'title',x:l.title||'Lesson plan'},{t:'meta',items:[['Teacher',S.teacher],['School',S.school],['Class',l.className],['Subject',l.subject],['Grade',l.grade],['Date',l.date],['Duration',l.duration?l.duration+' minutes':''],['Model',l.model]]}];
   if(lines(l.objectives).length)b.push({t:'h',x:'Learning objectives'},{t:'p',x:'By the end of this lesson, students will be able to:',i:1},{t:'ul',items:lines(l.objectives)});
@@ -1921,7 +2016,7 @@ function vLessons(){
   if(l){
     const total=l.steps.reduce((t,s)=>t+(+s.min||0),0);
     ed=`<div class="card"><div class="head"><h2 style="flex:1;margin:0">${esc(l.model||'Lesson')}</h2>
-      <button class="btn sm" onclick="doOut('lesson','preview')">👁 Preview</button>${exportBtns('lesson')}</div>
+      <button class="btn sm" onclick="doOut('lesson','preview')">👁 Preview</button>${exportBtns('lesson')}${(S.deped&&S.deped.on)||/DepEd/.test(l.model||'')?`<button class="btn sm" onclick="dllOut('word')" title="Daily Lesson Log for this week, from the lessons you planned">📅 Weekly DLL</button>`:''}</div>
      ${fld('Lesson title',l.title,`setF('lesson','${l.id}','title',this.value)`,{ph:'e.g. Introduction to fractions'})}
      <div class="grid2" style="margin-top:10px">
       ${fld('Class',l.className,`setF('lesson','${l.id}','className',this.value)`)}
@@ -1932,7 +2027,8 @@ function vLessons(){
      </div><hr>
      <div class="grid2">
       ${fld('Learning objectives (one per line)',l.objectives,`setF('lesson','${l.id}','objectives',this.value)`,{area:1,ph:'Identify the numerator and denominator\nCompare two fractions'})}
-      ${fld('Standards (optional)',l.standards,`setF('lesson','${l.id}','standards',this.value)`,{area:1})}
+      ${fld(/DepEd/.test(l.model)?'Content standards':'Standards (optional)',l.standards,`setF('lesson','${l.id}','standards',this.value)`,{area:1})}
+      ${/DepEd/.test(l.model)?fld('Performance standards',l.perfStd||'',`setF('lesson','${l.id}','perfStd',this.value)`,{area:1})+fld('Content (topic)',l.content||'',`setF('lesson','${l.id}','content',this.value)`)+fld('Reflection',l.reflection||'',`setF('lesson','${l.id}','reflection',this.value)`,{area:1}):''}
       ${fld('Materials (one per line)',l.materials,`setF('lesson','${l.id}','materials',this.value)`,{area:1,ph:'Fraction strips\nMini whiteboards'})}
       ${fld('Key vocabulary',l.vocab,`setF('lesson','${l.id}','vocab',this.value)`,{area:1})}
      </div><hr>
@@ -1962,10 +2058,10 @@ function dupLesson(){const l=JSON.parse(JSON.stringify(curL()));l.id=uid();l.tit
 function delLesson(){S.lessons=S.lessons.filter(x=>x.id!==S.sel.lesson);S.sel.lesson=null;save();render()}
 
 /* ========== QUIZ MAKER ========== */
-const QT={mc:'Multiple choice',tf:'True / False',short:'Short answer',blank:'Fill in the blank',match:'Matching'};
+const QT={mc:'Multiple choice',tf:'True / False',short:'Short answer',blank:'Fill in the blank',match:'Matching',order:'Put in order',poll:'Poll (no right answer)'};
 function newQuiz(){const c=cls();const q={id:uid(),title:'New quiz',subject:c?.subject||'',className:c?.name||'',instructions:'Answer every question. Show your work where needed.',qs:[],created:Date.now()};S.quizzes.unshift(q);S.sel.quiz=q.id;addQ('mc',1);save();render()}
 function curQ(){return getObj('quiz',S.sel.quiz)}
-function addQ(type,silent){const q=curQ();const n={id:uid(),type,q:'',opts:type==='mc'?['','','','']:[],ans:type==='tf'?'True':(type==='mc'?0:''),pairs:type==='match'?'':'',pts:1};q.qs.push(n);save();if(!silent)render()}
+function addQ(type,silent){const q=curQ();const n={id:uid(),type,q:'',opts:type==='mc'||type==='poll'?['','','','']:[],ans:type==='tf'?'True':(type==='mc'?0:''),pairs:type==='match'?'':'',pts:1};q.qs.push(n);save();if(!silent)render()}
 function setQ(i,f,v){const q=curQ().qs[i];q[f]=(f==='ans'&&q.type==='mc')||f==='pts'?+v:v;save()}
 function setOpt(i,j,v){curQ().qs[i].opts[j]=v;save()}
 function addOpt(i){curQ().qs[i].opts.push('');save();render()}
@@ -2002,7 +2098,12 @@ function quizDoc(quiz,v,key){
       if(key)b.push({t:'ul',items:pr.map((p,k)=>`${k+1}. ${p[0]} → ${String.fromCharCode(65+right.findIndex(x=>x.k===k))}) ${p[1]}`)});
       else b.push({t:'table',head:false,rows:pr.map((p,k)=>[`____ ${k+1}. ${p[0]}`,`${String.fromCharCode(65+k)}) ${right[k].t}`])});
       return;
-    } else b.push({t:'p',x:n+(q.q||'')+pts});
+    } else if(q.type==='order'){const items=String(q.pairs||'').split('\n').map(x=>x.trim()).filter(Boolean);
+      b.push({t:'p',x:n+(q.q||'Put these in the correct order. Number them 1, 2, 3…')+pts});if(q.img)b.push({t:'img',src:q.img,w:q.imgW,h:q.imgH});
+      if(key)b.push({t:'ol',items});else{const rr=rng(hashStr(quiz.id+v+q.id));b.push({t:'ul',items:shuffle(items,rr).map(x=>'____  '+x)})}return;
+    } else b.push({t:'p',x:n+(q.q||'')+(q.type==='poll'?'':pts)});
+    if(q.img)b.push({t:'img',src:q.img,w:q.imgW,h:q.imgH});
+    if(q.type==='poll'){b.push({t:'ul',items:q.opts.filter(Boolean).map((o,k)=>'○ '+o)});return}
     if(key){if(q.type!=='blank')b.push({t:'p',x:'Answer: '+answerOf(q,q.order),b:1});else b.push({t:'p',x:'Answer: '+answerOf(q),b:1});return}
     if(q.type==='mc')b.push({t:'ul',items:q.order.map((oi,k)=>String.fromCharCode(65+k)+') '+q.opts[oi])});
     else if(q.type==='tf')b.push({t:'p',x:'   ○ True        ○ False'});
@@ -2023,11 +2124,14 @@ function vQuizzes(){
      <div style="margin-top:10px">${fld('Instructions for students',qz.instructions,`setF('quiz','${qz.id}','instructions',this.value)`,{area:1})}</div></div>
      <div class="card" style="margin-top:14px"><h2>Questions</h2>
      ${qz.qs.map((q,i)=>`<div class="q"><div class="row" style="margin-bottom:8px"><span class="qn">Q${i+1}</span><span class="pill" style="background:var(--orange2);color:var(--orange)">${QT[q.type]}</span><div class="spacer"></div>
-        <label style="margin:0">Points</label><input type="number" min="0" value="${esc(q.pts)}" style="width:70px;padding:5px" oninput="setQ(${i},'pts',this.value)">
+        <button class="btn sm ghost" title="Add a picture to this question" onclick="qImg(${i})">🖼${q.img?' Change':''}</button><label style="margin:0">Points</label><input type="number" min="0" value="${esc(q.pts)}" style="width:70px;padding:5px" oninput="setQ(${i},'pts',this.value)">
         ${(qz.spare||[]).length?`<button class="btn sm ghost" title="Swap for another question from the same book" onclick="replaceQ(${i})">↻ Replace</button>`:''}<button class="btn sm ghost" onclick="moveQ(${i},-1)">↑</button><button class="btn sm ghost" onclick="moveQ(${i},1)">↓</button><button class="btn sm ghost danger" onclick="delQ(${i})">✕</button></div>
        ${q.type==='blank'?`<input value="${esc(q.q)}" oninput="setQ(${i},'q',this.value)" placeholder="Put the answer in [brackets]: The capital of France is [Paris].">`
         :q.type==='match'?`<input value="${esc(q.q)}" oninput="setQ(${i},'q',this.value)" placeholder="Instruction (optional): Match each word to its meaning."><textarea style="margin-top:6px" oninput="setQ(${i},'pairs',this.value)" placeholder="One pair per line:&#10;Photosynthesis = how plants make food&#10;Evaporation = liquid turning into gas">${esc(q.pairs)}</textarea>`
         :`<textarea style="min-height:54px" oninput="setQ(${i},'q',this.value)" placeholder="Type the question">${esc(q.q)}</textarea>`}
+       ${q.img?`<div class="q-img"><img src="${q.img}" alt=""><button class="btn sm ghost danger" onclick="curQ().qs[${i}].img='';touchQ();save();render()">Remove picture</button></div>`:''}
+       ${q.type==='order'?`<textarea style="margin-top:6px" oninput="setQ(${i},'pairs',this.value)" placeholder="One item per line, in the correct order:&#10;Evaporation&#10;Condensation&#10;Precipitation&#10;Collection">${esc(q.pairs)}</textarea><div class="small muted" style="margin-top:4px">Students see these mixed up and put them back in order.</div>`:''}
+       ${q.type==='poll'?q.opts.map((o,j)=>`<div class="opt"><b>${String.fromCharCode(65+j)}</b><input value="${esc(o)}" oninput="setOpt(${i},${j},this.value)" placeholder="Choice"><button class="btn sm ghost danger" onclick="delOpt(${i},${j})">✕</button></div>`).join('')+`<div class="row small muted" style="margin-top:6px">A poll has no right answer — great for opinions and quick checks. <button class="btn sm" onclick="addOpt(${i})">+ Choice</button></div>`:''}
        ${q.type==='mc'?q.opts.map((o,j)=>`<div class="opt"><input type="radio" name="a${q.id}" ${+q.ans===j?'checked':''} onchange="setQ(${i},'ans',${j})" title="Correct answer"><b>${String.fromCharCode(65+j)}</b><input value="${esc(o)}" oninput="setOpt(${i},${j},this.value)" placeholder="Option"><button class="btn sm ghost danger" onclick="delOpt(${i},${j})">✕</button></div>`).join('')+`<div class="row small muted" style="margin-top:6px">Tick the correct answer. <button class="btn sm" onclick="addOpt(${i})">+ Option</button></div>`:''}
        ${q.type==='tf'?`<div class="row" style="margin-top:8px">Correct answer: <label class="row" style="margin:0;gap:4px"><input type="radio" style="width:auto" name="a${q.id}" ${q.ans==='True'?'checked':''} onchange="setQ(${i},'ans','True')">True</label><label class="row" style="margin:0;gap:4px"><input type="radio" style="width:auto" name="a${q.id}" ${q.ans==='False'?'checked':''} onchange="setQ(${i},'ans','False')">False</label></div>`:''}
        ${q.type==='short'?`<input style="margin-top:6px" value="${esc(q.ans)}" oninput="setQ(${i},'ans',this.value)" placeholder="Model answer (for the answer key)">`:''}
@@ -2038,12 +2142,16 @@ function vQuizzes(){
       <tr><td><b>Version B</b></td><td class="row">${exportBtns('qb')}<button class="btn sm" onclick="doOut('qb','preview')">👁</button></td></tr>
       <tr><td><b>A + B together</b></td><td class="row">${exportBtns('qall')}</td></tr>
       <tr><td><b>Answer keys</b></td><td class="row">${exportBtns('qkey')}<button class="btn sm" onclick="doOut('qkey','preview')">👁</button></td></tr></table>
-      <hr><div class="row"><button class="btn warm" onclick="S.sel.tool='game';S.sel.gameQuiz='${qz.id}';go('tools')">▶ Play as a class game</button><button class="btn" onclick="practiceDialog('${qz.id}')">🏠 Practice at home</button><button class="btn" onclick="dupQuiz()">Duplicate</button><div class="spacer"></div><button class="btn danger" onclick="confirmBox('Delete this quiz?',delQuiz)">Delete quiz</button></div></div>`;
+      <hr><div class="row"><button class="btn warm" onclick="S.sel.tool='game';S.sel.gameQuiz='${qz.id}';go('tools')">▶ Play as a class game</button><button class="btn" onclick="practiceDialog('${qz.id}')">🏠 Practice at home</button><button class="btn" onclick="hwDialog('${qz.id}')">📚 Homework</button><button class="btn" onclick="resultsList('${qz.id}')">📈 Results</button><button class="btn" onclick="dupQuiz()">Duplicate</button><div class="spacer"></div><button class="btn danger" onclick="confirmBox('Delete this quiz?',delQuiz)">Delete quiz</button></div></div>`;
   } else ed=`<div class="card" style="text-align:center;padding:40px"><h2>Make a quiz or worksheet</h2><p class="muted">Mix multiple choice, true/false, short answer, fill-in-the-blank and matching. Print two versions with answer keys.</p><div class="row" style="justify-content:center"><button class="btn pri" onclick="importDialog()">📥 Import a lesson or book</button><button class="btn" onclick="newQuiz()">+ Start from scratch</button></div><p class="small muted" style="margin-top:12px">Import a PDF, Word or PowerPoint file and Teacher Desk writes the questions for you.</p></div>`;
   return `<div class="head"><h1>Quiz & Worksheet Maker</h1><button class="btn" onclick="importDialog()">📥 Import lesson or book</button><button class="btn pri" onclick="newQuiz()">+ New quiz</button></div><div class="split"><div class="card side qs-side">${quizList(qz)}</div><div>${ed}</div></div>`;
 }
 function replaceQ(i){const q=curQ(),cur=q.qs[i];const sp=q.spare||[];let k=sp.findIndex(x=>x.type===cur.type);if(k<0)k=0;if(!sp.length){toast('No more questions from this book');return}
   const nx=sp.splice(k,1)[0];nx.pts=cur.pts;q.qs[i]=nx;sp.push(cur);touchQ();save();render();toast(`Question ${i+1} replaced · ${sp.length} more to choose from`)}
+function qImg(i){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{const f=inp.files[0];if(!f)return;
+  try{const bm=await createImageBitmap(f);const sc=Math.min(1,900/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);
+    const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bm,0,0,cv.width,cv.height);const q=curQ().qs[i];q.img=cv.toDataURL('image/jpeg',.82);q.imgW=cv.width;q.imgH=cv.height;touchQ();save();render()}
+  catch(e){toast('Could not read that picture')}};inp.click()}
 function dupQuiz(){const q=JSON.parse(JSON.stringify(curQ()));q.id=uid();q.title+=' (copy)';S.quizzes.unshift(q);S.sel.quiz=q.id;save();render()}
 function delQuiz(){S.quizzes=S.quizzes.filter(x=>x.id!==S.sel.quiz);S.sel.quiz=null;save();render()}
 
@@ -2636,9 +2744,10 @@ function spark(pts){if(pts.length<2)return'';const w=64,h=20,mx=100;const step=w
 function catAvg(c,sid,cid,term){const cat=c.cats.find(x=>x.id===cid);return cat?catPct(c,sid,cat,term):null}
 function vGrades(){
   const c=cls();if(!c)return `<div class="head"><h1>Gradebook</h1></div>`+noClass();
-  const G=GB();const tabs=`<div class="tabs"><div class="tab${G.tab==='scores'?' on':''}" onclick="GB().tab='scores';save();render()">Scores</div><div class="tab${G.tab==='predict'?' on':''}" onclick="GB().tab='predict';save();render()">📈 Predictions & tally</div><div class="tab${G.tab==='std'?' on':''}" onclick="GB().tab='std';save();render()">🎯 Standards</div><div class="tab${G.tab==='rc'?' on':''}" onclick="GB().tab='rc';save();render()">🎓 Report cards</div></div>`;
+  const G=GB();const tabs=`<div class="tabs"><div class="tab${G.tab==='scores'?' on':''}" onclick="GB().tab='scores';save();render()">Scores</div><div class="tab${G.tab==='predict'?' on':''}" onclick="GB().tab='predict';save();render()">📈 Predictions & tally</div><div class="tab${G.tab==='std'?' on':''}" onclick="GB().tab='std';save();render()">🎯 Standards</div><div class="tab${G.tab==='rc'?' on':''}" onclick="GB().tab='rc';save();render()">🎓 Report cards</div><div class="tab${G.tab==='trend'?' on':''}" onclick="GB().tab='trend';save();render()">📉 Trends</div></div>`;
   const head=`<div class="head"><h1>Gradebook <span class="muted small serif">${esc(c.name)}</span></h1>
-   ${G.tab==='std'?`<button class="btn" onclick="stdXlsx(false)">📗 Excel</button><button class="btn pri" onclick="stdXlsx(true)">Open in Office Desk</button>`:G.tab==='scores'?`<button class="btn" onclick="reportComments()">✍️ Report comments</button><button class="btn" onclick="gradesXlsx(false)">📗 Excel</button><button class="btn pri" onclick="gradesXlsx(true)">Open in Office Desk</button>`:`<button class="btn" onclick="predOut('xlsx')">📗 Excel</button><button class="btn" onclick="predOut('word')">📄 Report</button><button class="btn pri" onclick="predOut('office')">Open in Office Desk</button>`}</div>`;
+   ${G.tab==='std'?`<button class="btn" onclick="stdXlsx(false)">📗 Excel</button><button class="btn pri" onclick="stdXlsx(true)">Open in Office Desk</button>`:G.tab==='scores'?`${depedOn(c)?`<button class="btn" onclick="depedRecord()">🇵🇭 Class record</button><button class="btn" onclick="sf9Dialog()">SF9 / Form 138</button>`:''}<button class="btn" onclick="reportComments()">✍️ Report comments</button><button class="btn" onclick="gradesXlsx(false)">📗 Excel</button><button class="btn pri" onclick="gradesXlsx(true)">Open in Office Desk</button>`:`<button class="btn" onclick="predOut('xlsx')">📗 Excel</button><button class="btn" onclick="predOut('word')">📄 Report</button><button class="btn pri" onclick="predOut('office')">Open in Office Desk</button>`}</div>`;
+  if(G.tab==='trend')return `<div class="head"><h1>Gradebook <span class="muted small serif">${esc(c.name)}</span></h1></div>`+tabs+vTrends(c);
   if(G.tab==='rc')return `<div class="head"><h1>Gradebook <span class="muted small serif">${esc(c.name)}</span></h1></div>`+tabs+vReportCards(c);
   return head+tabs+(G.tab==='predict'?vPredict(c):G.tab==='std'?vStandards(c):vScores(c));
 }
@@ -2824,6 +2933,170 @@ function reportComments(){
 }
 DOCS.rc=()=>{const c=cls();return {title:c.name+' Report Comments',blocks:[{t:'title',x:'Report comments'},{t:'meta',items:[['Class',c.name],['Teacher',S.teacher],['Date',today()]]},...window._rc.flatMap(r=>[{t:'h3',x:r.name+' — '+r.grade},{t:'p',x:r.text}])]}};
 
+/* ========== DEPED (PHILIPPINES): DepEd Order No. 15, s. 2026 — WW / PT / EX, three terms, transmutation, class record, SF2, SF9 ========== */
+const DEPED_GROUPS={
+ core:['English, Filipino, Math, Science, AP, GMRC/VE (Gr 4–10)',20,50,30],tle:['EPP / TLE, MAPEH (Gr 4–10)',20,60,20],lower:['Grades 2–3 subjects incl. Makabansa',20,50,30],
+ shs:['SHS core subjects & academic electives',20,50,30],shsfield:['SHS Field Exposure, Arts Apprenticeship, Creative Production & Innovation',15,70,15],shsarts:['SHS Arts, Sports, Health & Wellness electives',20,60,20],
+ shsres:['SHS Research electives, Design & Innovation',40,60,0],shstech:['SHS TechPro electives',15,65,20],shswi:['SHS Work Immersion',20,80,0],
+ do8lang:['DO 8 s. 2015 · Languages, AP, EsP',30,50,20],do8sci:['DO 8 s. 2015 · Science, Math',40,40,20],do8mapeh:['DO 8 s. 2015 · MAPEH, EPP/TLE',20,60,20],
+ do8core:['DO 8 s. 2015 · SHS core subjects',25,50,25],do8acad:['DO 8 s. 2015 · SHS academic track, other subjects',25,45,30],do8imm:['DO 8 s. 2015 · SHS immersion / research / exhibit',35,40,25],do8tvl:['DO 8 s. 2015 · SHS TVL / sports / arts, other subjects',20,60,20]};
+const DEPED_TRANS={adj2026:'Adjusted table for SY 2026–2027 (DO 15, s. 2026: 70 → 75)',zero:'Zero-based, no transmutation (from SY 2027–2028)',do8:'DO 8, s. 2015 table (60 → 75)'};
+const depedOn=c=>!!(S.deped&&S.deped.on&&c&&c.deped&&DEPED_GROUPS[c.deped]);
+function transmute(ig,mode){if(ig==null)return null;ig=Math.max(0,Math.min(100,+ig));const m=mode||(S.deped&&S.deped.trans)||'adj2026';
+  if(m==='zero')return Math.round(ig);
+  if(m==='do8'){if(ig>=100)return 100;if(ig>=60)return Math.min(99,75+Math.floor((ig-60)/1.6+1e-9));return 60+Math.floor(ig/4+1e-9)}
+  if(ig>=99.5)return 100;if(ig>=70)return Math.min(99,75+Math.floor((ig-70)/1.18+1e-9));return Math.max(60,74-Math.floor((70-ig)/(14/3)-1e-9))}
+const depedDesc=g=>g==null?'':g>=90?'Advancing':g>=80?'Benchmarking':g>=75?'Connecting':g>=65?'Developing':'Emerging';
+const depedDescFil=g=>g==null?'':g>=90?'Namumukod-tangi':g>=80?'Napamamalas':g>=75?'Natutungo':g>=65?'Napauunlad':'Nagsisimula';
+const isTE=a=>a.exType==='te'||(a.exType!=='st'&&/term\s*exam|\bTE\b|periodical|final\s*exam|quarterly\s*exam/i.test(a.name||''));
+function depedComp(c,sid,term){const tm=term==null||term==='year'?null:+term;const inT=a=>!tm||inTerm(a,tm);const k=c.cats;const out={};
+  const pct=L=>{let g=0,m=0;L.forEach(a=>{const v=cellVal(c.scores[a.id]?.[sid]);if(!v||v.ex)return;g+=v.pts;m+=+a.max||0});return m?g/m*100:null};
+  ['ww','pt','ex'].forEach((key,i)=>{const cat=k[i];if(!cat){out[key]=null;return}const A=c.asg.filter(a=>a.cat===cat.id&&inT(a));
+    if(key==='ex'){const te=A.filter(isTE),st=A.filter(a=>!isTE(a));const sp=st.map(a=>pct([a])).filter(x=>x!=null),tp=pct(te);
+      out.ex=sp.length&&tp!=null?(sp.reduce((a,b)=>a+b,0)/sp.length)*0.6+tp*0.4:sp.length?sp.reduce((a,b)=>a+b,0)/sp.length:tp}
+    else out[key]=pct(A)});
+  const g=DEPED_GROUPS[c.deped];let ig=0,w=0;[['ww',g[1]],['pt',g[2]],['ex',g[3]]].forEach(([key,wt])=>{if(wt&&out[key]!=null){ig+=out[key]*wt/100;w+=wt}});
+  out.ig=w?ig*100/w:null;out.tg=transmute(out.ig);return out}
+function depedFinal(c,sid,term){if(term!=null&&term!=='year')return depedComp(c,sid,term).tg;const T=terms();if(!T.length)return depedComp(c,sid,null).tg;
+  const v=T.map((t,i)=>depedComp(c,sid,i+1).tg).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+{const f0=stuFinal;stuFinal=function(c,sid,term){return depedOn(c)?depedFinal(c,sid,term):f0(c,sid,term)}}
+{const f1=catPct;catPct=function(c,sid,cat,term){if(depedOn(c)&&cat&&c.cats.indexOf(cat)===2){const r=depedComp(c,sid,term);return r.ex}return f1(c,sid,cat,term)}}
+function depedSetGroup(cid,key){const c=S.classes.find(x=>x.id===cid);if(!c)return;if(!key){delete c.deped;save();render();return}const g=DEPED_GROUPS[key];c.deped=key;
+  const names=['Written/Oral Works (WW)','Performance Tasks (PT)','Examinations (EX)'];const old=c.cats;const find=re=>old.find(x=>re.test(x.name));
+  const cats=[find(/written|ww|quiz|homework|class/i)||{id:uid()},find(/perf|pt|project|task/i)||{id:uid()},find(/exam|test|ex\b|quarter|period/i)||{id:uid()}].map((x,i)=>({id:x.id,name:names[i],weight:g[i+1]}));
+  const ids=new Set(cats.map(x=>x.id));c.asg.forEach(a=>{if(!ids.has(a.cat))a.cat=/exam|test/i.test(a.name)?cats[2].id:/project|task|perf/i.test(a.name)?cats[1].id:cats[0].id});c.cats=cats;save();render();toast('DepEd weights set: WW '+g[1]+'% · PT '+g[2]+'% · EX '+g[3]+'%')}
+function depedEnable(on){S.deped=Object.assign({trans:'adj2026'},S.deped||{},{on});if(on){S.scale='deped';S.yearCalc='avg';if(!S.year||!(S.year.terms||[]).length||S.year.terms.length!==3){const d=new Date(),y=d.getMonth()>=5?d.getFullYear():d.getFullYear()-1;S.year=Object.assign({label:`${y}–${y+1}`,start:`${y}-06-15`,end:`${y+1}-03-31`,days:[1,2,3,4,5]},S.year||{},{sys:'term'});S.year.terms=makeTerms(S.year.start,S.year.end,'term')}
+    S.classes.forEach(c=>{if(!c.deped)depedSetGroup(c.id,/mapeh|tle|epp|music|arts|p\.?e\.?|health/i.test(c.subject||c.name)?'tle':'core')})}else if(S.scale==='deped')S.scale='std';save();render()}
+/* class record (Excel) in the DepEd layout, one sheet per term */
+function depedRecord(){const c=cls();if(!depedOn(c)){toast('Turn on DepEd grading in Settings and pick a subject group for this class first');return}const g=DEPED_GROUPS[c.deped],T=terms();const B=v=>({v,b:1});
+  const L=c.students.slice().sort((a,b)=>((a.sex||'')==='F')-((b.sex||'')==='F')||a.name.localeCompare(b.name));
+  const sheets=(T.length?T.map((t,i)=>[t.name,i+1]):[['Year',null]]).map(([tn,ti])=>{const inT=a=>!ti||inTerm(a,ti);
+    const WW=c.asg.filter(a=>a.cat===c.cats[0].id&&inT(a)),PT=c.asg.filter(a=>a.cat===c.cats[1].id&&inT(a)),EX=c.asg.filter(a=>c.cats[2]&&a.cat===c.cats[2].id&&inT(a));
+    const hdr=[B('Learner'),...WW.map((a,i)=>B('WW'+(i+1))),B('Total'),B('PS'),B('WS '+g[1]+'%'),...PT.map((a,i)=>B('PT'+(i+1))),B('Total'),B('PS'),B('WS '+g[2]+'%'),...EX.map(a=>B(isTE(a)?'TE':'ST')),B('EX %'),B('WS '+g[3]+'%'),B('Initial grade'),B('Term grade'),B('Descriptor')];
+    const hps=['Highest possible score',...WW.map(a=>+a.max),WW.reduce((t,a)=>t+(+a.max||0),0),'','',...PT.map(a=>+a.max),PT.reduce((t,a)=>t+(+a.max||0),0),'','',...EX.map(a=>+a.max),'','','','',''];
+    const sc=(a,s)=>{const v=c.scores[a.id]?.[s.id];const cv=cellVal(v);return cv&&!cv.ex?Math.round(cv.pts*100)/100:''};
+    const rows=[];let lastSex=null;L.forEach(s=>{const sx=s.sex==='F'?'FEMALE':s.sex==='M'?'MALE':'';if(sx&&sx!==lastSex){rows.push([B(sx)]);lastSex=sx}
+      const r=depedComp(c,s.id,ti);const tot=X=>X.reduce((t,a)=>{const v=sc(a,s);return t+(v===''?0:v)},0);const r2=v=>v==null?'':Math.round(v*100)/100;
+      rows.push([s.name,...WW.map(a=>sc(a,s)),tot(WW),r2(r.ww),r.ww==null?'':r2(r.ww*g[1]/100),...PT.map(a=>sc(a,s)),tot(PT),r2(r.pt),r.pt==null?'':r2(r.pt*g[2]/100),...EX.map(a=>sc(a,s)),r2(r.ex),r.ex==null?'':r2(r.ex*g[3]/100),r2(r.ig),r.tg==null?'':r.tg,depedDesc(r.tg)])});
+    const info=[[B('CLASS RECORD — '+tn)],['School',S.school||'','School ID',S.schoolId||'','School year',(S.year&&S.year.label)||''],['Grade & section',c.grade?('Grade '+c.grade+' – '+c.name):c.name,'Subject',c.subject||'','Teacher',S.teacher||''],['Weights','WW '+g[1]+'% · PT '+g[2]+'% · EX '+g[3]+'% (ST1 30% · ST2 30% · TE 40%)','Transmutation',DEPED_TRANS[(S.deped||{}).trans||'adj2026']],[]];
+    return{name:tn,rows:[...info,hdr,hps,...rows],widths:[28,...hdr.slice(1).map(()=>9)]}});
+  const sum=[[B('Learner'),...(T.length?T.map(t=>B(t.name)):[]),B('Final grade'),B('Descriptor'),B('Remarks')],...L.map(s=>{const tg=T.map((t,i)=>depedComp(c,s.id,i+1).tg);const f=depedFinal(c,s.id);return[s.name,...tg.map(x=>x==null?'':x),f==null?'':Math.round(f),depedDesc(f==null?null:Math.round(f)),f==null?'':Math.round(f)>=75?'Passed':'Failed']})];
+  sheets.push({name:'Summary',rows:sum,widths:[28,...T.map(()=>10),11,14,10]});
+  deliver(makeXlsx(sheets),`Class record - ${c.name} - ${(S.year&&S.year.label)||today()}.xlsx`,false)}
+/* School Form 2: daily attendance report for a month */
+function sf2Dialog(){const d=new Date();window._sf2=fd(d).slice(0,7);modal(`<div class="sheet-h"><i></i></div><h2>School Form 2 (SF2) · Daily attendance</h2><p class="muted small">Month for ${esc(cls().name)}. Absent is marked x, late T. Learners are listed male first, then female (set this in each student’s profile).</p>
+  <label>Month</label><input type="month" value="${window._sf2}" onchange="window._sf2=this.value"><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="closeModal();sf2Xlsx(window._sf2)">Make SF2 (Excel)</button></div>`)}
+function sf2Xlsx(ym){const c=cls();const[y,m]=ym.split('-').map(Number);const days=[];for(let d=1;d<=31;d++){const dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1)break;const dn=(dt.getDay()+6)%7+1;if(schoolDays().includes(dn)&&!holidayOn(fd(dt)))days.push(dt)}
+  const B=v=>({v,b:1});const WD='MTWTFSS';const L=c.students.slice().sort((a,b)=>((a.sex||'')==='F')-((b.sex||'')==='F')||a.name.localeCompare(b.name));
+  const rows=[[B('SCHOOL FORM 2 (SF2) DAILY ATTENDANCE REPORT OF LEARNERS')],['School',S.school||'','School ID',S.schoolId||'','School year',(S.year&&S.year.label)||''],['Month',new Date(y,m-1,1).toLocaleDateString('en',{month:'long',year:'numeric'}),'Grade level',c.grade||'','Section',c.name],[],
+    [B('Learner’s name (Last, First, Middle)'),...days.map(d=>B(d.getDate()+'')),B('ABSENT'),B('TARDY'),B('Remarks')],['',...days.map(d=>WD[(d.getDay()+6)%7]),'','','']];
+  const tally={M:{p:days.map(()=>0)},F:{p:days.map(()=>0)}};let sex=null,totA=0,totT=0;
+  L.forEach(s=>{const sx=s.sex==='F'?'F':'M';if(sx!==sex){if(sex)rows.push([B(sex==='M'?'MALE | TOTAL Per Day':'FEMALE | TOTAL Per Day'),...tally[sex].p]);sex=sx}
+    let a=0,t=0;const cells=days.map((d,i)=>{const v=(c.att[fd(d)]||{})[s.id];if(v==='A'){a++;return'x'}if(v==='L'){t++;tally[sx].p[i]++;return'T'}if(v==='P'||v==='E'){tally[sx].p[i]++;return''}return''});totA+=a;totT+=t;
+    const parts=s.name.trim().split(/\s+/);rows.push([parts.length>1?parts.slice(-1)+', '+parts.slice(0,-1).join(' '):s.name,...cells,a,t,''])});
+  if(sex)rows.push([B(sex==='M'?'MALE | TOTAL Per Day':'FEMALE | TOTAL Per Day'),...tally[sex].p]);
+  rows.push([B('COMBINED TOTAL PER DAY'),...days.map((d,i)=>tally.M.p[i]+tally.F.p[i]),totA,totT]);
+  const enrolled=L.length,avg=days.length?days.reduce((t,d,i)=>t+tally.M.p[i]+tally.F.p[i],0)/days.length:0;
+  rows.push([],[B('Summary for the month')],['Registered learners',enrolled,'Male',L.filter(s=>s.sex!=='F').length,'Female',L.filter(s=>s.sex==='F').length],['School days',days.length,'Average daily attendance',Math.round(avg*100)/100,'Percentage of attendance',enrolled?Math.round(avg/enrolled*10000)/100+'%':''],[],['Prepared by',S.teacher||'','','Attested by','School Head']);
+  deliver(makeXlsx([{name:'SF2 '+ym,rows,widths:[30,...days.map(()=>4),9,8,14]}]),`SF2 - ${c.name} - ${ym}.xlsx`,false)}
+/* School Form 9 / Form 138: learner's progress report card, from every class the learner is in */
+function sf9Dialog(){const c=cls();window._sf9={cls:new Set(S.classes.filter(x=>x.students.some(s=>c.students.some(t=>t.name.toLowerCase()===s.name.toLowerCase()))).map(x=>x.id))};
+  modal(`<div class="sheet-h"><i></i></div><h2>Form 138 / SF9 report cards</h2><p class="muted small">One report card per learner in ${esc(c.name)}, with a row for each learning area. Tick the classes (subjects) to include; learners are matched by name. Attendance comes from ${esc(c.name)}.</p>
+  <div class="list">${S.classes.map(x=>`<label class="row" style="margin:4px 0;gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" style="width:auto" ${window._sf9.cls.has(x.id)?'checked':''} onchange="this.checked?window._sf9.cls.add('${x.id}'):window._sf9.cls.delete('${x.id}')"> ${esc(x.subject||x.name)} <span class="small muted">${esc(x.name)}</span></label>`).join('')}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="closeModal();sf9Out('word')">📄 Word</button><button class="btn pri" onclick="closeModal();sf9Out('pdf')">🖨️ Print</button></div>`)}
+function sf9Out(kind){const c=cls(),CL=S.classes.filter(x=>window._sf9.cls.has(x.id)),T=terms();const b=[];
+  const months=[];if(S.year&&S.year.start&&S.year.end){let d=pd(S.year.start);d.setDate(1);const e=pd(S.year.end);while(d<=e&&months.length<12){months.push(new Date(d));d.setMonth(d.getMonth()+1)}}
+  c.students.forEach((s,i)=>{if(i)b.push({t:'pb'});const nm=s.name.toLowerCase();const age=s.bday?Math.floor((Date.now()-pd(s.bday))/31557600000):'';
+    b.push({t:'title',x:'LEARNER’S PROGRESS REPORT CARD (SF9)'},{t:'meta',items:[['School',S.school||''],['School ID',S.schoolId||''],['School year',(S.year&&S.year.label)||''],['Name',s.name],['LRN',s.sid||''],['Age',age],['Sex',s.sex==='F'?'Female':s.sex==='M'?'Male':''],['Grade & section',(c.grade?'Grade '+c.grade+' – ':'')+c.name],['Adviser',S.teacher||'']]});
+    const rows=[['Learning area',...T.map(t=>t.name),'Final grade','Remarks']];const fins=[];
+    CL.forEach(x=>{const st=x.students.find(y=>y.name.toLowerCase()===nm);if(!st)return;const tg=T.map((t,k)=>{const v=stuFinal(x,st.id,k+1);return v==null?'':Math.round(v)});const f=stuFinal(x,st.id);const fr=f==null?null:Math.round(f);if(fr!=null)fins.push(fr);
+      rows.push([x.subject||x.name,...tg,fr==null?'':fr,fr==null?'':fr>=75?'Passed':'Failed'])});
+    const ga=fins.length?fins.reduce((a,v)=>a+v,0)/fins.length:null;rows.push(['General average',...T.map(()=>''),ga==null?'':Math.round(ga),ga==null?'':Math.round(ga)>=75?'Promoted':'Retained']);
+    b.push({t:'h3',x:'Report on learning progress and achievement'},{t:'table',rows});
+    b.push({t:'p',x:'Descriptors: Advancing 90–100 · Benchmarking 80–89 · Connecting 75–79 · Developing 65–74 · Emerging below 65. Passing grade: 75.',i:1});
+    if(months.length){const att=months.map(mo=>{let sd=0,p=0,a=0;Object.entries(c.att).forEach(([d,v])=>{const dt=pd(d);if(dt.getMonth()===mo.getMonth()&&dt.getFullYear()===mo.getFullYear()){const x=v[s.id];if(x){sd++;if(x==='A')a++;else p++}}});return[sd,p,a]});
+      b.push({t:'h3',x:'Attendance record'},{t:'table',rows:[['',...months.map(m=>m.toLocaleDateString('en',{month:'short'})),'Total'],['School days',...att.map(x=>x[0]),att.reduce((t,x)=>t+x[0],0)],['Days present',...att.map(x=>x[1]),att.reduce((t,x)=>t+x[1],0)],['Days absent',...att.map(x=>x[2]),att.reduce((t,x)=>t+x[2],0)]]})}
+    b.push({t:'p',x:' '},{t:'p',x:'Adviser: ____________________________        School Head: ____________________________'},{t:'p',x:'Parent / guardian signature:  Term 1 ____________   Term 2 ____________   Term 3 ____________'})});
+  out(kind,`SF9 Report cards - ${c.name}`,b)}
+/* DepEd Daily Lesson Log for a week, from the lessons planned that week */
+function dllOut(kind){const l0=getObj('lesson',S.sel.lesson);const base=pd(l0&&l0.date||today());const mon=new Date(base);mon.setDate(base.getDate()-((base.getDay()+6)%7));
+  const days=[0,1,2,3,4].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});const L=days.map(d=>S.lessons.filter(l=>l.date===fd(d)&&(!l0||!l0.className||l.className===l0.className))[0]||null);
+  const f=(l,k)=>l?String(l[k]||'').trim():'';const steps=l=>l?l.steps.map(s=>s.name+(s.desc?': '+s.desc:'')).join('\n'):'';
+  const rows=[['',...days.map(d=>d.toLocaleDateString('en',{weekday:'long',month:'short',day:'numeric'}))],
+    ['I. OBJECTIVES',...L.map(l=>f(l,'objectives'))],['A. Content standards',...L.map(l=>f(l,'standards'))],['B. Performance standards',...L.map(l=>f(l,'perfStd'))],['C. Learning competencies',...L.map(l=>f(l,'objectives'))],
+    ['II. CONTENT',...L.map(l=>l?(l.content||l.title):'')],['III. LEARNING RESOURCES',...L.map(l=>f(l,'materials'))],['IV. PROCEDURES',...L.map(steps)],['V. REMARKS',...L.map(l=>f(l,'notes'))],['VI. REFLECTION',...L.map(l=>f(l,'reflection'))]];
+  out(kind,`DLL - ${(l0&&l0.className)||''} - week of ${fd(mon)}`,[{t:'title',x:'DAILY LESSON LOG'},{t:'meta',items:[['School',S.school||''],['Teacher',S.teacher||''],['Learning area',(l0&&l0.subject)||''],['Grade level',(l0&&l0.grade)||''],['Teaching dates',fd(days[0])+' to '+fd(days[4])]]},{t:'table',rows}])}
+
+/* ========== REWARDS BOARD: big-screen points, badges and a class goal ========== */
+const BADGES=[[50,'🏆','Legend'],[25,'🏅','Champion'],[10,'⭐','Star'],[5,'🌱','Rising']];
+const badgeOf=p=>BADGES.find(b=>p>=b[0]);
+function rwPts(c,sid){return behPts(c,sid)}
+function rwAdd(sid,n,el){const c=cls(),d=today();c.beh[d]=c.beh[d]||{};const b=c.beh[d][sid]=c.beh[d][sid]||{pts:0,note:''};b.pts+=n;save();
+  if(el&&n>0){const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='rw-fly';f.textContent='+'+n;f.style.left=(r.left+r.width/2)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
+  const before=c.goal&&c._goalHit;render();const G=c.goal;if(G&&G.target&&!c._goalHit&&rwTotal(c)>=G.target){c._goalHit=true;rwCelebrate(G.reward)}}
+const rwTotal=c=>c.students.reduce((t,s)=>t+Math.max(0,rwPts(c,s.id)),0);
+function rwCelebrate(txt){const o=document.createElement('div');o.className='rw-party';o.innerHTML=`<div><div style="font-size:80px">🎉</div><h1>Class goal reached!</h1><p>${esc(txt||'Well done, everyone!')}</p></div>`;
+  for(let i=0;i<60;i++){const c=document.createElement('i');c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},90%,60%);animation-delay:${Math.random()*0.8}s;transform:rotate(${Math.random()*360}deg)`;o.appendChild(c)}
+  o.onclick=()=>o.remove();document.body.appendChild(o);setTimeout(()=>o.remove(),6000)}
+function rwGoal(){const c=cls(),G=c.goal||{target:100,reward:'Movie afternoon'};modal(`<div class="sheet-h"><i></i></div><h2>🎯 Class goal</h2><p class="muted small">When the whole class earns this many points together, everyone celebrates.</p>
+  <div class="grid2"><div><label>Points to reach</label><input id="gT" type="number" min="1" value="${G.target}"></div><div><label>Reward</label><input id="gR" value="${esc(G.reward||'')}" placeholder="e.g. Extra recess"></div></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="cls().goal={target:+document.getElementById('gT').value||100,reward:document.getElementById('gR').value};cls()._goalHit=rwTotal(cls())>=cls().goal.target;save();closeModal();render()">Save goal</button></div>`)}
+function vRewards(c){const G=c.goal,tot=rwTotal(c),L=c.students.map(s=>({s,p:rwPts(c,s.id)})).sort((a,b)=>S.sel.rwSort==='name'?a.s.name.localeCompare(b.s.name):b.p-a.p);
+  return `<div class="card rw"><div class="row"><h2 style="flex:1;margin:0">⭐ Rewards board</h2><div class="seg"><button class="${S.sel.rwSort!=='name'?'on':''}" onclick="S.sel.rwSort='pts';render()">Top</button><button class="${S.sel.rwSort==='name'?'on':''}" onclick="S.sel.rwSort='name';render()">A–Z</button></div><button class="btn sm" onclick="rwGoal()">🎯 Class goal</button><button class="btn sm" onclick="document.querySelector('.rw').requestFullscreen&&document.querySelector('.rw').requestFullscreen()">⛶ Big screen</button></div>
+   ${G&&G.target?`<div class="rw-goal"><div class="row"><b>🎯 ${esc(G.reward||'Class goal')}</b><div class="spacer"></div><b>${tot} / ${G.target}</b></div><div class="rw-bar"><i style="width:${Math.min(100,tot/G.target*100)}%"></i></div></div>`:''}
+   <div class="rw-grid">${L.map(({s,p},i)=>{const b=badgeOf(p);return `<div class="rw-c${i<3&&S.sel.rwSort!=='name'&&p>0?' top':''}"><button class="rw-av" onclick="rwAdd('${s.id}',1,this)" aria-label="Give ${esc(s.name)} a point"><span>${esc(s.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span>${b?`<i title="${b[2]}">${b[1]}</i>`:''}</button>
+     <b>${esc(firstName(s.name))}</b><span class="rw-p">${p}</span><div class="rw-btns"><button onclick="rwAdd('${s.id}',-1)" aria-label="Take a point">−</button><button onclick="rwAdd('${s.id}',1,this)" aria-label="Add a point">+</button></div></div>`}).join('')}</div>
+   <p class="small muted" style="text-align:center;margin:10px 0 0">Tap a student to give a point. Badges: ${BADGES.slice().reverse().map(b=>b[1]+' '+b[2]+' '+b[0]).join(' · ')}. Points are the same as behaviour points in Attendance.</p></div>`}
+
+/* ========== PRINTABLES: certificates, name cards, class lists and seating charts ========== */
+function printHTML(title,html,landscape){const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:${landscape?'A4 landscape':'A4'};margin:12mm}*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1c1c1e}.pg{page-break-after:always;position:relative}.pg:last-child{page-break-after:auto}${PRINT_CSS}</style></head><body>${html}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()}
+const PRINT_CSS=`.cert{height:180mm;padding:14mm;border:3mm double #14806a;border-radius:6mm;text-align:center;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 20% 10%,#e8f7f1,transparent 40%),radial-gradient(circle at 90% 90%,#e6effc,transparent 40%)}
+.cert .k{font-family:Helvetica,Arial,sans-serif;letter-spacing:.3em;font-size:12pt;color:#14806a;font-weight:700}.cert h1{font-size:40pt;margin:4mm 0;color:#14532d}.cert .to{font-size:13pt;color:#555}.cert .nm{font-size:34pt;font-style:italic;margin:5mm 0;border-bottom:1px solid #999;display:inline-block;padding:0 12mm}
+.cert .why{font-size:15pt;max-width:200mm;margin:0 auto}.cert .sig{display:flex;justify-content:space-around;margin-top:14mm;font-family:Helvetica,Arial,sans-serif;font-size:10pt}.cert .sig div{border-top:1px solid #333;padding-top:2mm;min-width:60mm}.cert .seal{position:absolute;right:22mm;bottom:22mm;font-size:46pt}
+.tent{height:136mm;display:flex;flex-direction:column;border:1px dashed #bbb}.tent div{flex:1;display:flex;align-items:center;justify-content:center;font-family:Helvetica,Arial,sans-serif;font-weight:800;font-size:46pt;text-align:center;padding:6mm}.tent div:first-child{transform:rotate(180deg);border-bottom:1px dashed #bbb}
+table{width:100%;border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:10.5pt}td,th{border:1px solid #888;padding:2mm;height:8mm}th{background:#e3efe9}h2{font-family:Helvetica,Arial,sans-serif}
+.seats{display:grid;gap:3mm;font-family:Helvetica,Arial,sans-serif}.seats div{border:1.5px solid #14806a;border-radius:3mm;height:22mm;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:11pt;padding:2mm}.seats div.e{border-style:dashed;border-color:#ccc}`;
+const CERTS={star:['Star of the Week','for outstanding effort and a positive attitude this week'],att:['Perfect Attendance','for being present and on time every school day'],improved:['Most Improved','for great progress and hard work'],excel:['Academic Excellence','for excellent achievement in'],kind:['Kindness Award','for being a caring and helpful classmate'],custom:['Certificate of Recognition','']};
+function printables(){const c=cls();window._pr={type:'star',sel:new Set(),why:'',date:new Date().toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'})};
+  const top=c.students.map(s=>({s,f:stuFinal(c,s.id)})).filter(x=>x.f!=null).sort((a,b)=>b.f-a.f).slice(0,3).map(x=>x.s.id);top.forEach(id=>window._pr.sel.add(id));prRender()}
+function prRender(){const c=cls(),P=window._pr;const[ttl,def]=CERTS[P.type];
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">🖨️ Printables</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+   <div class="sheet-list" style="margin-bottom:12px"><button onclick="prNameCards()"><span>🪧</span><b>Desk name cards</b><small>Fold in half; names face both ways</small></button><button onclick="prClassList()"><span>📋</span><b>Class list / checklist</b><small>Blank columns to tick off work or permission slips</small></button><button onclick="prSeating()"><span>🪑</span><b>Seating chart</b><small>For your desk or a substitute teacher</small></button></div>
+   <h3 class="hc-sub">Certificates</h3><div class="grid2"><div><label>Award</label><select onchange="window._pr.type=this.value;prRender()">${Object.entries(CERTS).map(([k,v])=>`<option value="${k}"${P.type===k?' selected':''}>${v[0]}</option>`).join('')}</select></div><div><label>Date</label><input value="${esc(P.date)}" oninput="window._pr.date=this.value"></div></div>
+   <label style="margin-top:8px">Reason</label><input value="${esc(P.why||(def+(P.type==='excel'?' '+(c.subject||c.name):'')))}" oninput="window._pr.why=this.value">
+   <label style="margin-top:8px">Students (${P.sel.size} chosen)</label><div class="pr-stu">${c.students.map(s=>`<label class="${P.sel.has(s.id)?'on':''}"><input type="checkbox" ${P.sel.has(s.id)?'checked':''} onchange="this.checked?window._pr.sel.add('${s.id}'):window._pr.sel.delete('${s.id}');this.parentNode.classList.toggle('on',this.checked)"> ${esc(s.name)}</label>`).join('')}</div>
+   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="window._pr.sel=new Set(cls().students.map(s=>s.id));prRender()">Select all</button><button class="btn pri" onclick="prCerts()">Print certificates</button></div>`)}
+function prCerts(){const c=cls(),P=window._pr;const[ttl,def]=CERTS[P.type];const why=P.why||(def+(P.type==='excel'?' '+(c.subject||c.name):''));const L=c.students.filter(s=>P.sel.has(s.id));if(!L.length){toast('Choose at least one student');return}
+  printHTML(ttl,L.map(s=>`<div class="pg"><div class="cert"><div class="k">${esc((S.school||'').toUpperCase()||'CERTIFICATE')}</div><h1>${esc(ttl)}</h1><div class="to">is proudly presented to</div><div><span class="nm">${esc(s.name)}</span></div><div class="why">${esc(why)}</div>
+    <div class="sig"><div>${esc(S.teacher||'Teacher')}</div><div>${esc(P.date)}</div></div><div class="seal">${P.type==='att'?'📅':P.type==='kind'?'💚':P.type==='improved'?'🚀':'🏅'}</div></div></div>`).join(''),true)}
+function prNameCards(){const c=cls();const L=c.students;const pages=[];for(let i=0;i<L.length;i+=2)pages.push(L.slice(i,i+2));
+  printHTML('Name cards',pages.map(p=>`<div class="pg">${p.map(s=>`<div class="tent"><div>${esc(firstName(s.name))}</div><div>${esc(firstName(s.name))}</div></div>`).join('<div style="height:6mm"></div>')}</div>`).join(''))}
+function prClassList(){const c=cls();const cols=['','','','','',''];printHTML('Class list',`<div class="pg"><h2>${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</h2><table><tr><th>#</th><th style="width:38%">Student</th>${cols.map(()=>'<th></th>').join('')}</tr>${c.students.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name)}</td>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</table></div>`)}
+function prSeating(){const c=cls(),st=c.seats||{cols:6,order:[]};const nm=id=>(c.students.find(x=>x.id===id)||{}).name||'';
+  printHTML('Seating chart',`<div class="pg"><h2>${esc(c.name)} · Seating chart</h2><p style="font-family:Helvetica,Arial,sans-serif;text-align:center;border:1px solid #888;padding:2mm;border-radius:2mm">FRONT OF THE ROOM</p><div class="seats" style="grid-template-columns:repeat(${st.cols||6},1fr)">${st.order.map(id=>id?`<div>${esc(nm(id))}</div>`:'<div class="e"></div>').join('')}</div></div>`,true)}
+
+/* ========== TRENDS: how each student and the class move over the year ========== */
+function trendSeries(c,sid){return asgSorted(c).filter(a=>a.date&&!a.extra&&+a.max).map(a=>{const v=cellVal(c.scores[a.id]?.[sid]);return v&&!v.ex?{d:a.date,p:v.pts/(+a.max)*100,n:a.name}:null}).filter(Boolean)}
+function sparkSVG(pts,w=120,h=32,col='#14806a'){if(pts.length<2)return '<span class="muted small">—</span>';const xs=i=>4+i*(w-8)/(pts.length-1),ys=v=>h-4-(v/100)*(h-8);
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p,i)=>xs(i)+','+ys(p)).join(' ')}"/><circle cx="${xs(pts.length-1)}" cy="${ys(pts[pts.length-1])}" r="3" fill="${col}"/></svg>`}
+function vTrends(c){const T=terms(),sel=GB().trStu||'';
+  const A=asgSorted(c).filter(a=>a.date&&!a.extra&&+a.max).sort((a,b)=>a.date.localeCompare(b.date));const classLine=A.map((a,i)=>{const v=c.students.map(s=>cellVal(c.scores[a.id]?.[s.id])).filter(x=>x&&!x.ex);return v.length?{i,d:a.date,p:v.reduce((t,x)=>t+x.pts,0)/v.length/(+a.max)*100,n:a.name}:null}).filter(Boolean);
+  const stuLine=sel?A.map((a,i)=>{const v=cellVal(c.scores[a.id]?.[sel]);return v&&!v.ex?{i,d:a.date,p:v.pts/(+a.max)*100,n:a.name}:null}).filter(Boolean):[];const W=760,H=270,P=36;const all=[...classLine,...stuLine];
+  const X=i=>P+(A.length<2?.5:i/(A.length-1))*(W-2*P),Y=p=>H-P-(Math.max(0,Math.min(100,p))/100)*(H-2*P);
+  const path=(L,col,dash)=>L.length?`<polyline fill="none" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="6 6"':''} stroke-linejoin="round" points="${L.map(x=>X(x.i)+','+Y(x.p)).join(' ')}"/>${L.map(x=>`<circle cx="${X(x.i)}" cy="${Y(x.p)}" r="4.5" fill="${col}"><title>${esc(x.n)} (${x.d}): ${Math.round(x.p)}%</title></circle>`).join('')}`:'';
+  const tIdx=T.map(t=>({t,i:A.findIndex(a=>a.date>=t.start)})).filter(x=>x.i>0);
+  const chart=`<svg class="tr-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scores over time">${[0,25,50,75,100].map(g=>`<line x1="${P}" x2="${W-P}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(118,118,128,.2)"/><text x="${P-6}" y="${Y(g)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${g}</text>`).join('')}
+    ${tIdx.map(({t,i})=>`<line x1="${X(i-.5)}" x2="${X(i-.5)}" y1="${P/2}" y2="${H-P}" stroke="rgba(118,118,128,.35)" stroke-dasharray="3 4"/><text x="${X(i-.5)+4}" y="${P/2+10}" font-size="11" fill="currentColor" opacity=".7">${esc(t.name)}</text>`).join('')}
+    ${A.map((a,i)=>A.length<=14||i%Math.ceil(A.length/14)===0?`<text x="${X(i)}" y="${H-P+16}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">${esc(a.name.slice(0,10))}</text>`:'').join('')}
+    ${path(classLine,'#2b8fd6',!!sel)}${path(stuLine,'#ef8a2f')}</svg>`;
+  const rows=c.students.map(s=>{const L=trendSeries(c,s.id);const p=L.map(x=>x.p);const half=Math.floor(p.length/2);const a=half?p.slice(0,half).reduce((x,y)=>x+y,0)/half:null,b=p.length-half?p.slice(half).reduce((x,y)=>x+y,0)/(p.length-half):null;const dlt=a!=null&&b!=null?b-a:null;
+    return{s,L,p,dlt,tg:T.map((t,i)=>stuFinal(c,s.id,i+1))}}).sort((x,y)=>(x.dlt??0)-(y.dlt??0));
+  return `<div class="card"><div class="row"><h2 style="flex:1;margin:0">📉 Trends over the year</h2><select style="width:auto" onchange="GB().trStu=this.value;save();render()"><option value="">Class average only</option>${c.students.map(s=>`<option value="${s.id}"${sel===s.id?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+   <div class="tr-leg"><span><i style="background:#2b8fd6"></i>Class average</span>${sel?`<span><i style="background:#ef8a2f"></i>${esc((c.students.find(x=>x.id===sel)||{}).name||'')}</span>`:''}</div>${all.length?chart:'<div class="hc-empty">Add dated assignments with scores to see trends.</div>'}</div>
+   <div class="card" style="margin-top:14px"><h2>Every student</h2><p class="small muted" style="margin-top:0">Sorted so the biggest drops come first. Change compares the first and second half of their work.</p><div class="tw"><table class="t"><tr><th>Student</th><th>Scores over time</th><th>Change</th>${T.map(t=>`<th>${esc(t.name)}</th>`).join('')}<th>Now</th></tr>
+   ${rows.map(r=>`<tr onclick="GB().trStu='${r.s.id}';save();render();scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer"><td><b>${esc(r.s.name)}</b></td><td>${sparkSVG(r.p,120,32,r.dlt!=null&&r.dlt<-3?'#e0453a':r.dlt>3?'#1aa37f':'#2b8fd6')}</td><td>${r.dlt==null?'—':`<b style="color:${r.dlt<-3?'var(--red)':r.dlt>3?'var(--green)':'inherit'}">${r.dlt>0?'▲ +':r.dlt<0?'▼ ':''}${Math.round(r.dlt)}</b>`}</td>${r.tg.map(v=>`<td>${v==null?'–':letter(v)}</td>`).join('')}<td>${letter(stuFinal(c,r.s.id))}</td></tr>`).join('')}</table></div></div>`}
+
 /* ========== REPORT CARDS ========== */
 function rcTerm(){const G=GB();if(G.rcTerm==null)G.rcTerm=terms().length?String(Math.max(1,terms().findIndex(t=>today()>=t.start&&today()<=t.end)+1)):'year';return G.rcTerm}
 function rcData(c,s,term){const tm=term==='year'?'year':+term;const tn=term==='year'?(S.year&&S.year.label?S.year.label:'School year'):(terms()[tm-1]||{}).name||'Term '+tm;
@@ -2867,7 +3140,7 @@ function vAttendance(){
   const flagged=c.students.filter(s=>absences(c,s.id)>=3);
   return `<div class="head"><h1>Attendance & Behavior</h1><input type="date" value="${d}" style="width:auto" onchange="S.sel.attDate=this.value;save();render()">
     <select style="width:auto" title="Lessons with this class each day" onchange="cls().periods=+this.value;S.sel.attP=1;save();render()">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}"${NP===n?' selected':''}>${n===1?'Once a day':n+' periods a day'}</option>`).join('')}</select>
-    <button class="btn pri" onclick="attExportDialog()">📊 Attendance records</button></div>
+    ${S.deped&&S.deped.on?`<button class="btn" onclick="sf2Dialog()">🇵🇭 SF2</button>`:''}<button class="btn pri" onclick="attExportDialog()">📊 Attendance records</button></div>
   ${NP>1?`<div class="tabs" style="margin-bottom:12px">${Array.from({length:NP},(_,i)=>`<div class="tab${per===i+1?' on':''}" onclick="S.sel.attP=${i+1};save();render()">Period ${i+1}${Object.keys(((c.attP||{})[d]||{})[i+1]||{}).length?' ✓':''}</div>`).join('')}</div>`:''}
   ${flagged.length?`<div class="card" style="background:var(--red2);border-color:#efc4bf;margin-bottom:14px"><b>⚠ Attendance alert:</b> ${flagged.map(s=>esc(s.name)+' ('+absences(c,s.id)+' absences)').join(', ')} <button class="btn sm" style="margin-left:6px" onclick="S.sel.tpl='t3';go('messages')">Write to parents</button></div>`:''}
   <div class="row" style="margin-bottom:12px"><button class="btn pri" onclick="allPresent()">✓ Mark everyone present</button>
@@ -3104,12 +3377,13 @@ function rClassXlsx(toOffice){const r=curR(),c=cls(),gg=r.grades[c.id]||{};const
 (S.rubrics||[]).forEach(r=>{r.grades=r.grades||{};if(S.sel&&S.sel.rg)Object.keys(S.sel.rg).forEach(k=>{if(k.startsWith(r.id)){const sid=k.slice(r.id.length);S.classes.forEach(c=>{if(c.students.some(s=>s.id===sid)){r.grades[c.id]=r.grades[c.id]||{};r.grades[c.id][sid]=r.grades[c.id][sid]||S.sel.rg[k]}})}})});
 
 /* ========== CLASSROOM TOOLS ========== */
-const TOOLS={picker:'🎯 Name picker',groups:'👥 Groups',timer:'⏱️ Timer',noise:'🔊 Noise meter',seating:'🪑 Seating chart',game:'🏆 Class quiz game'};
+const TOOLS={rewards:'⭐ Rewards',picker:'🎯 Name picker',groups:'👥 Groups',timer:'⏱️ Timer',noise:'🔊 Noise meter',seating:'🪑 Seating chart',game:'🏆 Class quiz game'};
 let T={pool:null,picked:'',groups:[],timer:{total:300,left:300,run:false,h:null},noise:{on:false,stream:null,raf:0,lvl:0},game:null};
 function vTools(){
   const tool=S.sel.tool||'picker';const c=cls();
   let body='';
   if(tool!=='timer'&&tool!=='game'&&(!c||!c.students.length))body=noClass();
+  else if(tool==='rewards')body=vRewards(c);
   else if(tool==='picker'){
     const left=T.pool?T.pool.length:c.students.length;
     body=`<div class="card"><div class="big" id="pick">${esc(T.picked||'Ready?')}</div><div class="row" style="justify-content:center"><button class="btn pri" style="font-size:18px;padding:12px 26px" onclick="pickName()">Pick a student</button><button class="btn" onclick="T.pool=null;T.picked='';render()">Reset</button></div><p class="small muted" style="text-align:center">No repeats until everyone has had a turn · ${left} left</p></div>`;
@@ -3219,6 +3493,7 @@ function seatDoc(kind){const c=cls(),st=c.seats,nm=id=>id?c.students.find(s=>s.i
 /* class quiz game (projector) */
 function vGame(){
   const quizzes=S.quizzes.filter(q=>q.qs.some(x=>x.type==='mc'||x.type==='tf'));
+  if(EXM.on)return vExam();
   if(LV.on)return vLive();
   const g=T.game;
   if(!g){
@@ -3227,7 +3502,7 @@ function vGame(){
      <div class="grid2"><div><label>Quiz</label><select id="gq">${quizzes.map(q=>`<option value="${q.id}"${q.id===S.sel.gameQuiz?' selected':''}>${esc(q.title)}</option>`).join('')}</select></div>
      <div><label>Teams (one per line)</label><textarea id="gt">Team Red\nTeam Blue\nTeam Green\nTeam Yellow</textarea></div></div>
      <div class="row" style="margin-top:12px"><button class="btn warm" style="font-size:17px;padding:12px 22px" onclick="startGame()">▶ Play on the board (teams)</button>
-      <button class="btn pri" style="font-size:17px;padding:12px 22px" onclick="liveStart(document.getElementById('gq').value)" ${liveNS()?'':'disabled'}>📱 Live on students’ devices</button></div>
+      <button class="btn pri" style="font-size:17px;padding:12px 22px" onclick="liveStart(document.getElementById('gq').value)" ${liveNS()?'':'disabled'}>📱 Live on students’ devices</button><button class="btn" style="font-size:17px;padding:12px 22px" onclick="examDialog(document.getElementById('gq').value)" ${PEERNS&&!ROOMNS?'':'disabled'} title="${ROOMNS?'Use the Teacher Desk website or app for exams':''}">📝 Live exam</button><button class="btn ghost" onclick="resultsList(document.getElementById('gq').value)">📈 Results</button></div>
      <p class="small muted" style="margin-top:8px">${!liveNS()?'This browser can’t run a live quiz.':ROOMNS?'Students open this Teacher Desk link, tap <b>🙋 Student? Join a quiz</b>, type the code and answer on their own phones.':'Students scan the QR code (or open this page’s link), type the code and answer on their own phones. Needs an internet connection.'}</p></div>`;
   }
   const q=g.qs[g.i];
@@ -3289,10 +3564,25 @@ const TEAMS=[['Red','#ff3b30'],['Blue','#0a84ff'],['Yellow','#e5a90b'],['Green',
 const LV={teams:0,order:[],on:false,room:null,code:'',quiz:null,qs:[],i:-1,st:'lobby',lim:20,t0:0,ans:{},score:{},players:{},timer:null,unsub:null};
 const codeGen=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
 const clip=(x,n)=>String(x||'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e\u2060-\u206f]/g,' ').slice(0,n);
-function liveQs(q){return q.qs.filter(x=>(x.type==='mc'&&x.opts.filter(Boolean).length>=2)||x.type==='tf').map(x=>x.type==='tf'?{q:x.q,o:['True','False'],c:x.ans==='True'?0:1}:{q:x.q,o:x.opts,c:+x.ans})}
+function liveQs(q){const norm=x=>String(x||'').trim();return q.qs.map(x=>{const img=x.img||null;
+  if(x.type==='mc'&&x.opts.filter(Boolean).length>=2)return{id:x.id,t:'mc',q:x.q,o:x.opts,c:+x.ans,img};
+  if(x.type==='tf')return{id:x.id,t:'mc',q:x.q,o:['True','False'],c:x.ans==='True'?0:1,img};
+  if(x.type==='poll'&&x.opts.filter(Boolean).length>=2)return{id:x.id,t:'poll',q:x.q,o:x.opts.filter(Boolean),img};
+  if(x.type==='blank'){const acc=(String(x.q).match(/\[(.+?)\]/g)||[]).map(y=>y.slice(1,-1));if(!acc.length&&x.ans)acc.push(x.ans);if(!acc.length)return null;
+    return{id:x.id,t:'typed',q:String(x.q).replace(/\[(.+?)\]/g,'_____'),acc:acc.length>1?[acc.join(' ')]:acc[0].split(/\s*[\/;|]\s*/).map(norm).filter(Boolean),img}}
+  if(x.type==='short'&&x.ans&&String(x.ans).length<=40)return{id:x.id,t:'typed',q:x.q,acc:String(x.ans).split(/\s*[\/;|]\s*/).map(norm).filter(Boolean),img};
+  if(x.type==='order'){const it=String(x.pairs||'').split('\n').map(norm).filter(Boolean);if(it.length<2)return null;const r=rng(hashStr(x.id));let o=shuffle(it.map((t,k)=>k),r);if(o.every((v,k)=>v===k))o=[...o.slice(1),o[0]];
+    return{id:x.id,t:'order',q:x.q||'Put these in the right order',o:o.map(k=>it[k]),c:o.map((v,k)=>[v,k]).sort((a,b)=>a[0]-b[0]).map(z=>z[1]),img}}
+  return null}).filter(Boolean)}
+const ansNorm=a=>String(a||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|a|an)\b/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function liveOK(q,a){if(a==null)return false;if(q.t==='poll')return null;if(q.t==='mc')return a===q.c;if(q.t==='order')return Array.isArray(a)&&a.length===q.c.length&&a.every((v,k)=>v===q.c[k]);
+  if(q.t==='typed'){const x=ansNorm(a);if(!x)return false;return q.acc.some(y=>{const z=ansNorm(y);return x===z||(z.length>=5&&lev(x,z)<=1)||(/^\d+(\.\d+)?$/.test(z)&&parseFloat(x)===parseFloat(z))})}return false}
+const ansText=(q,a)=>a==null?'—':q.t==='mc'||q.t==='poll'?String.fromCharCode(65+a)+'. '+(q.o[a]||''):q.t==='order'?(Array.isArray(a)?a.map(k=>q.o[k]).join(' → '):'—'):String(a);
+const keyText=q=>q.t==='mc'?String.fromCharCode(65+q.c)+'. '+q.o[q.c]:q.t==='order'?q.c.map(k=>q.o[k]).join(' → '):q.t==='typed'?q.acc.join(' / '):'';
 async function liveStart(qid){
   if(!liveNS()){toast('This browser can’t host a live quiz');return}
-  const q=getObj('quiz',qid);const qs=liveQs(q);if(!qs.length){toast('This quiz has no multiple-choice or true/false questions');return}
+  const q=getObj('quiz',qid);const qs=liveQs(q);if(!qs.length){toast('This quiz has no questions that can be played live yet');return}
   try{Object.assign(LV,{on:true,code:codeGen(),quiz:q,qs,i:-1,st:'lobby',ans:{},score:{},players:{},order:[],corr:{},_counted:null});
     if(ROOMNS)LV.room=await ROOMNS.join('tdq-'+LV.code.toLowerCase());
     else{for(let k=0;;k++){try{LV.room=await PEERNS.join(LV.code,true);break}catch(e){if(e.code==='unavailable-id'&&k<4){LV.code=codeGen();continue}throw e}}}
@@ -3303,25 +3593,26 @@ function teamScores(){const T=TEAMS.slice(0,LV.teams).map(([n,c],i)=>({n,c,i,s:0
 function livePush(){if(!LV.room)return;const q=LV.qs[LV.i];
   const board={};Object.entries(LV.score).sort((a,b)=>b[1]-a[1]).slice(0,60).forEach(([k,v])=>board[k.slice(0,24)]=v);
   LV.room.presence({r:'host',v:1,code:LV.code,title:clip(LV.quiz.title,80),i:LV.i,n:LV.qs.length,st:LV.st,lim:LV.lim,
-    q:q?clip(q.q,500):null,o:q?q.o.map(x=>clip(x,120)):null,c:LV.st==='reveal'||LV.st==='end'||LV.st==='board'?(q?q.c:null):null,board,tn:LV.teams,tm:LV.teams?Object.fromEntries(LV.order.slice(0,60).map(n=>[n.slice(0,24),teamOf(n)])):null,ts:LV.teams?teamScores().map(t=>[t.i,t.s]):null}).catch(()=>{})}
+    q:q?clip(q.q,500):null,t:q?q.t:null,o:q&&q.o?q.o.map(x=>clip(x,120)):null,img:q&&q.img&&!ROOMNS?q.img:null,c:LV.st==='reveal'||LV.st==='end'||LV.st==='board'?(q?(q.t==='typed'?clip(q.acc.join(' / '),120):q.c):null):null,board,tn:LV.teams,tm:LV.teams?Object.fromEntries(LV.order.slice(0,60).map(n=>[n.slice(0,24),teamOf(n)])):null,ts:LV.teams?teamScores().map(t=>[t.i,t.s]):null}).catch(()=>{})}
 function liveHear(peers){let ch=false;
   peers.forEach(p=>{const pr=p.presence||{};if(p.sameTab||pr.r!=='p'||!pr.name)return;const nm=clip(pr.name,24).trim();if(!nm)return;
     if(!LV.players[p.peer]){LV.players[p.peer]=nm;if(!LV.order.includes(nm))LV.order.push(nm);ch=true}
-    if(LV.st==='q'&&pr.i===LV.i&&typeof pr.a==='number'&&!LV.ans[p.peer]){LV.ans[p.peer]={a:pr.a,at:Math.max(0,+pr.at||0),nm};ch=true}});
+    if(LV.st==='q'&&pr.i===LV.i&&pr.a!=null&&!LV.ans[p.peer]){const a=typeof pr.a==='string'?clip(pr.a,80):Array.isArray(pr.a)?pr.a.slice(0,20).map(Number):+pr.a;LV.ans[p.peer]={a,at:Math.max(0,+pr.at||0),nm};ch=true}});
   if(ch){if(LV.st==='q'&&Object.keys(LV.ans).length>=Object.keys(LV.players).length&&Object.keys(LV.players).length)liveReveal();else liveDraw()}}
-function liveNext(){LV.i++;if(LV.i>=LV.qs.length){LV.st='end';livePush();render();return}
+function liveNext(){LV.i++;if(LV.i>=LV.qs.length){LV.st='end';try{resultsSave('live',LV.quiz,LV.qs,(LV.hist||[]).filter(Boolean))}catch(e){}livePush();render();return}
   LV.st='q';LV.ans={};LV.t0=Date.now();clearInterval(LV.timer);
   LV.timer=setInterval(()=>{const left=LV.lim-Math.floor((Date.now()-LV.t0)/1000);const e=document.getElementById('lvT');if(e)e.textContent=Math.max(0,left);if(left<=0)liveReveal()},250);
   livePush();render()}
 function liveReveal(){if(LV.st!=='q')return;clearInterval(LV.timer);LV.st='reveal';const q=LV.qs[LV.i];
-  LV.corr=LV.corr||{};Object.values(LV.ans).forEach(x=>{if(LV.score[x.nm]==null)LV.score[x.nm]=0;if(x.a===q.c){LV.score[x.nm]+=Math.round(500+500*Math.max(0,1-x.at/(LV.lim*1000)));LV.corr[x.nm]=(LV.corr[x.nm]||0)+1}});
+  LV.corr=LV.corr||{};Object.values(LV.ans).forEach(x=>{x.ok=liveOK(q,x.a);if(LV.score[x.nm]==null)LV.score[x.nm]=0;if(x.ok){LV.score[x.nm]+=Math.round(500+500*Math.max(0,1-x.at/(LV.lim*1000)));LV.corr[x.nm]=(LV.corr[x.nm]||0)+1}});
   Object.values(LV.players).forEach(nm=>{if(LV.score[nm]==null)LV.score[nm]=0});
+  LV.hist=LV.hist||[];LV.hist[LV.i]={q,ans:Object.values(LV.ans).map(x=>({nm:x.nm,a:x.a,ok:x.ok}))};
   livePush();render()}
 function liveEnd(){clearInterval(LV.timer);try{LV.unsub&&LV.unsub();LV.room&&LV.room.leave()}catch(e){}Object.assign(LV,{on:false,room:null});render()}
 function liveDraw(){if(S.view==='tools'&&S.sel.tool==='game')render()}
 function liveSave(){const c=cls();if(!c)return;const q=LV.quiz,n=LV.qs.length;
   // correct answers per player: recompute from score is not possible, so count from stored answers per question
-  const corr=LV.corr||{};const a={id:uid(),name:'Live quiz: '+q.title,cat:(c.cats.find(x=>/quiz/i.test(x.name))||c.cats[0]||{}).id||'',max:n,date:today()};c.asg.push(a);c.scores[a.id]={};
+  const corr=LV.corr||{};const a={id:uid(),name:'Live quiz: '+q.title,cat:(c.cats.find(x=>/quiz|written/i.test(x.name))||c.cats[0]||{}).id||'',max:LV.qs.filter(x=>x.t!=='poll').length||n,date:today()};c.asg.push(a);c.scores[a.id]={};
   let m=0;Object.entries(corr).forEach(([nm,k])=>{const low=nm.toLowerCase();let s=c.students.find(x=>x.name.toLowerCase()===low);
     if(!s){const f=c.students.filter(x=>firstName(x.name).toLowerCase()===low.split(' ')[0]);if(f.length===1)s=f[0]}if(s){c.scores[a.id][s.id]=k;m++}});
   save();toast(`Saved ${m} score${m===1?'':'s'} to the gradebook column “${a.name}”`)}
@@ -3339,13 +3630,21 @@ function vLive(){
      <div class="lv-board">${top.map(([n,s],i)=>`<div class="${i<3?'top':''}"><b>${i+1}</b><span>${esc(n)}</span><i>${s}</i><small>${LV.corr[n]||0}/${LV.qs.length} correct</small></div>`).join('')}</div>
      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" onclick="liveSave()">Save scores to gradebook</button><button class="btn" onclick="liveEnd()">Close</button></div></div>`}
   if(LV.st==='board')return vLiveBoard(P);
-  const counts=q.o.map((_,j)=>Object.values(LV.ans).filter(x=>x.a===j).length),mx=Math.max(1,...counts);
-  return `<div class="card lv"><div class="row"><span class="pill" style="background:var(--orange2);color:var(--orange)">Question ${LV.i+1} of ${LV.qs.length}</span><span class="lv-code sm">${LV.code}</span><div class="spacer"></div>${LV.st==='q'?`<span class="lv-timer" id="lvT">${Math.max(0,LV.lim-Math.floor((Date.now()-LV.t0)/1000))}</span>`:''}<button class="btn sm" onclick="liveEnd()">End</button></div>
-   <div class="serif" style="font-size:clamp(24px,3.6vw,38px);text-align:center;margin:18px 0">${esc(q.q)}</div>
-   <div class="grid2 gm-opts">${q.o.map((o,j)=>`<div class="gm-opt${LV.st==='reveal'?(j===q.c?' ok':' dim'):''}" style="--oc:${cols[j%6]};cursor:default"><span class="gm-l">${String.fromCharCode(65+j)}</span><span class="gm-t">${esc(o)}</span>${LV.st==='reveal'?`<span class="lv-cnt">${counts[j]}</span>`:''}</div>`).join('')}</div>
-   ${LV.st==='q'?`<div class="row" style="justify-content:center;margin-top:16px"><b>${Object.keys(LV.ans).length} of ${P.length} answered</b><button class="btn" onclick="liveReveal()">Reveal now</button></div>`
-   :`<div class="lv-dist">${q.o.map((o,j)=>`<div><i style="height:${counts[j]/mx*100}%;background:${j===q.c?'#34c759':cols[j%6]}"></i><span>${String.fromCharCode(65+j)} · ${counts[j]}</span></div>`).join('')}</div>
-     <div class="lv-board small">${Object.entries(LV.score).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,s],i)=>`<div class="${i<3?'top':''}"><b>${i+1}</b><span>${esc(n)}</span><i>${s}</i></div>`).join('')}</div>
+  const A=Object.values(LV.ans),rev=LV.st==='reveal';
+  const counts=q.o&&q.t!=='order'?q.o.map((_,j)=>A.filter(x=>x.a===j).length):[],mx=Math.max(1,...counts);
+  let body='';
+  if(q.t==='mc'||q.t==='poll')body=`<div class="grid2 gm-opts">${q.o.map((o,j)=>`<div class="gm-opt${rev&&q.t==='mc'?(j===q.c?' ok':' dim'):''}" style="--oc:${cols[j%6]};cursor:default"><span class="gm-l">${String.fromCharCode(65+j)}</span><span class="gm-t">${esc(o)}</span>${rev?`<span class="lv-cnt">${counts[j]}</span>`:''}</div>`).join('')}</div>`;
+  else if(q.t==='order')body=rev?`<ol class="lv-order ok">${q.c.map(k=>`<li>${esc(q.o[k])}</li>`).join('')}</ol>`:`<div class="lv-chips">${q.o.map(o=>`<span>${esc(o)}</span>`).join('')}</div><p class="muted" style="text-align:center">Students put these in order on their phones</p>`;
+  else if(q.t==='typed')body=rev?`<div class="lv-key">✅ ${esc(q.acc.join(' / '))}</div>`:`<p class="muted" style="text-align:center;font-size:18px">⌨️ Students type their answer</p>`;
+  let after='';
+  if(rev){if(q.t==='typed'){const g={};A.forEach(x=>{const k=ansNorm(x.a)||'—';g[k]=g[k]||{n:0,ok:x.ok,t:x.a};g[k].n++});after=`<div class="lv-typed">${Object.values(g).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>`<span class="${x.ok?'ok':''}">${esc(String(x.t).slice(0,40))} <b>${x.n}</b></span>`).join('')}</div>`}
+    else if(q.t==='order'){const ok=A.filter(x=>x.ok).length;after=`<p style="text-align:center;font-weight:700">${ok} of ${A.length} got the order right</p>`}
+    else after=`<div class="lv-dist">${q.o.map((o,j)=>`<div><i style="height:${counts[j]/mx*100}%;background:${q.t==='mc'&&j===q.c?'#34c759':cols[j%6]}"></i><span>${String.fromCharCode(65+j)} · ${counts[j]}</span></div>`).join('')}</div>`}
+  return `<div class="card lv"><div class="row"><span class="pill" style="background:var(--orange2);color:var(--orange)">Question ${LV.i+1} of ${LV.qs.length}</span>${q.t==='poll'?'<span class="pill">📊 Poll</span>':''}<span class="lv-code sm">${LV.code}</span><div class="spacer"></div>${LV.st==='q'?`<span class="lv-timer" id="lvT">${Math.max(0,LV.lim-Math.floor((Date.now()-LV.t0)/1000))}</span>`:''}<button class="btn sm" onclick="liveEnd()">End</button></div>
+   <div class="serif" style="font-size:clamp(24px,3.6vw,38px);text-align:center;margin:18px 0">${esc(q.q)}</div>${q.img?`<div class="lv-img"><img src="${q.img}" alt=""></div>`:''}
+   ${body}
+   ${LV.st==='q'?`<div class="row" style="justify-content:center;margin-top:16px"><b>${A.length} of ${P.length} answered</b><button class="btn" onclick="liveReveal()">Reveal now</button></div>`
+   :`${after}<div class="lv-board small">${Object.entries(LV.score).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,s],i)=>`<div class="${i<3?'top':''}"><b>${i+1}</b><span>${esc(n)}</span><i>${s}</i></div>`).join('')}</div>
      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" onclick="LV.st='board';livePush();render()">🏅 Leaderboard</button><button class="btn pri" onclick="liveNext()">${LV.i+1>=LV.qs.length?'🏆 Final results':'Next question →'}</button></div>`}</div>`}
 function vLiveBoard(P){const top=Object.entries(LV.score).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...top.map(x=>x[1]));
   const T=LV.teams?teamScores():[],tm=Math.max(1,...T.map(t=>t.s));
@@ -3367,26 +3666,203 @@ async function playJoin(){const code=(document.getElementById('plCode').value||'
   try{PLAY.st='joining';playDraw();PLAY.room=ROOMNS?await ROOMNS.join('tdq-'+code.toLowerCase()):await PEERNS.join(code,false);PLAY.room.presence({r:'p',name,i:-1,a:null});
     PLAY.room.onPeers(ch=>{const h=ch.peers.find(p=>(p.presence||{}).r==='host'&&(p.presence||{}).code===code);
       if(!h){if(PLAY.st!=='wait'){PLAY.st='wait';playDraw()}return}const pr=h.presence;const prev=PLAY.host;PLAY.host=pr;
-      if(prev&&prev.i===pr.i&&prev.st===pr.st&&JSON.stringify(prev.board)===JSON.stringify(pr.board)&&JSON.stringify(prev.tm)===JSON.stringify(pr.tm))return;
-      if(pr.st==='q'&&pr.i!==PLAY.hi){PLAY.hi=pr.i;PLAY.a=null;PLAY.seen=Date.now()}PLAY.st=pr.st;playDraw()});
+      if(prev&&prev.i===pr.i&&prev.st===pr.st&&JSON.stringify(prev.board)===JSON.stringify(pr.board)&&JSON.stringify(prev.tm)===JSON.stringify(pr.tm)&&!(pr.mode==='exam'&&(JSON.stringify(prev.res)!==JSON.stringify(pr.res)||prev.left!==pr.left)))return;
+      if(pr.mode==='exam'&&PLAY.ex&&pr.left!=null&&(!prev||prev.left!==pr.left))PLAY.ex.deadline=Date.now()+pr.left*1000;
+      if(pr.st==='q'&&pr.i!==PLAY.hi){PLAY.hi=pr.i;PLAY.a=null;PLAY.ord=null;PLAY.seen=Date.now()}PLAY.st=pr.st;playDraw()});
     PLAY.st='wait';playDraw()}catch(e){PLAY.st='join';playDraw();playMsg(e&&e.code==='nohost'?'No quiz is running with that code. Check the code on the board.':'Could not join. Check the code and your internet, then try again.')}}
-function playAnswer(j){if(PLAY.a!=null||!PLAY.host||PLAY.host.st!=='q')return;PLAY.a=j;PLAY.room.presence({r:'p',name:PLAY.name,i:PLAY.host.i,a:j,at:Date.now()-PLAY.seen}).catch(()=>{});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){};playDraw()}
+function playAnswer(j){if(PLAY.a!=null||!PLAY.host||PLAY.host.st!=='q')return;if(j==null)return;PLAY.a=j;PLAY.ord=null;PLAY.room.presence({r:'p',name:PLAY.name,i:PLAY.host.i,a:j,at:Date.now()-PLAY.seen}).catch(()=>{});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){};playDraw()}
 function playMsg(m){const e=document.getElementById('plMsg');if(e)e.textContent=m}
-function playDraw(){const H=PLAY.host,cols=['#ff3b30','#0a84ff','#ffcc00','#34c759','#8e5bd8','#ff9f0a'];let h='';
+function playDraw(){if(PLAY.host&&PLAY.host.mode==='exam'&&PLAY.st!=='join'&&PLAY.st!=='joining'){document.getElementById('app').innerHTML=`<div class="pl">${examDraw(PLAY.host)}</div>`;return}const H=PLAY.host,cols=['#ff3b30','#0a84ff','#ffcc00','#34c759','#8e5bd8','#ff9f0a'];let h='';
   const myT=H&&H.tm?H.tm[PLAY.name.slice(0,24)]:null;const chip=myT!=null&&myT>=0&&TEAMS[myT]?`<span class="pl-team" style="background:${TEAMS[myT][1]}">Team ${TEAMS[myT][0]}</span>`:'';
   const tRank=myT!=null&&H&&H.ts?H.ts.findIndex(x=>x[0]===myT)+1:0;
   const me=H&&H.board?H.board[PLAY.name.slice(0,24)]:null;const rank=H&&H.board?Object.values(H.board).filter(v=>v>(me||0)).length+1:null;
   if(PLAY.st==='norooms')h=`<div class="pl-card"><h2>Live quiz</h2><p>This browser can’t join a live quiz. Try Chrome, Safari or Edge.</p></div>`;
   else if(PLAY.st==='join'||PLAY.st==='joining')h=`<div class="pl-card"><div class="pl-logo">${GD_LOGO}</div><h2>Join the class quiz</h2><input id="plCode" maxlength="4" placeholder="CODE" value="${esc(PLAY.code)}" class="pl-code" autocapitalize="characters" autocomplete="off"><input id="plName" maxlength="24" placeholder="Your name" value="${esc(PLAY.name)}" autocomplete="given-name"><button class="btn pri pl-go" onclick="playJoin()" ${PLAY.st==='joining'?'disabled':''}>${PLAY.st==='joining'?'Joining…':'Join'}</button><p id="plMsg" class="small" style="color:var(--red)"></p></div>`;
   else if(PLAY.st==='wait'||PLAY.st==='lobby'||!H)h=`<div class="pl-card"><div class="pl-big">👋</div><h2>You’re in, ${esc(PLAY.name)}!</h2>${chip}<p class="muted">${H?esc(H.title)+' · ':''}Waiting for your teacher to start…</p></div>`;
-  else if(H.st==='q')h=`<div class="pl-q"><div class="pl-top"><span>Question ${H.i+1} of ${H.n}</span><b>${chip||esc(PLAY.name)}</b></div><div class="pl-qt">${esc(H.q||'')}</div><div class="pl-opts">${(H.o||[]).map((o,j)=>`<button class="pl-o${PLAY.a===j?' picked':''}${PLAY.a!=null&&PLAY.a!==j?' faded':''}" style="--oc:${cols[j%6]}" onclick="playAnswer(${j})"><span>${String.fromCharCode(65+j)}</span>${esc(o)}</button>`).join('')}</div>${PLAY.a!=null?'<p class="pl-sent">Answer sent ✓ Waiting for the others…</p>':''}</div>`;
-  else if(H.st==='reveal'){const ok=PLAY.a!=null&&PLAY.a===H.c;h=`<div class="pl-card ${PLAY.a==null?'':ok?'pl-ok':'pl-bad'}"><div class="pl-big">${PLAY.a==null?'⏱':ok?'🎉':'😕'}</div><h2>${PLAY.a==null?'Time’s up':ok?'Correct!':'Not quite'}</h2><p>The answer was <b>${String.fromCharCode(65+(H.c||0))}. ${esc((H.o||[])[H.c]||'')}</b></p>${me!=null?`<p class="pl-score">${me} points · #${rank}</p>`:''}</div>`}
+  else if(H.st==='q'){const T=H.t||'mc',sent=PLAY.a!=null;let inner='';
+    if(T==='typed')inner=sent?`<div class="pl-typed-sent">“${esc(PLAY.a)}”</div>`:`<input id="plTyped" class="pl-typed" placeholder="Type your answer" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')playAnswer(this.value.trim()||null)"><button class="btn pri pl-go" onclick="playAnswer(document.getElementById('plTyped').value.trim()||null)">Send answer</button>`;
+    else if(T==='order'){const ord=PLAY.ord||[];inner=sent?`<ol class="lv-order">${PLAY.a.map(k=>`<li>${esc(H.o[k])}</li>`).join('')}</ol>`:`<p class="small muted" style="text-align:center">Tap the items in the right order</p><ol class="lv-order">${ord.map(k=>`<li>${esc(H.o[k])}</li>`).join('')}</ol><div class="pl-ordpick">${(H.o||[]).map((o,j)=>ord.includes(j)?'':`<button style="--oc:${cols[j%6]}" onclick="PLAY.ord=(PLAY.ord||[]).concat(${j});playDraw()">${esc(o)}</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn" onclick="PLAY.ord=(PLAY.ord||[]).slice(0,-1);playDraw()" ${ord.length?'':'disabled'}>Undo</button><button class="btn pri" onclick="playAnswer(PLAY.ord)" ${ord.length===(H.o||[]).length?'':'disabled'}>Send</button></div>`}
+    else inner=`<div class="pl-opts">${(H.o||[]).map((o,j)=>`<button class="pl-o${PLAY.a===j?' picked':''}${sent&&PLAY.a!==j?' faded':''}" style="--oc:${cols[j%6]}" onclick="playAnswer(${j})"><span>${String.fromCharCode(65+j)}</span>${esc(o)}</button>`).join('')}</div>`;
+    h=`<div class="pl-q"><div class="pl-top"><span>${T==='poll'?'📊 Poll · ':''}Question ${H.i+1} of ${H.n}</span><b>${chip||esc(PLAY.name)}</b></div><div class="pl-qt">${esc(H.q||'')}</div>${H.img?`<div class="lv-img"><img src="${H.img}" alt=""></div>`:''}${inner}${sent?`<p class="pl-sent">${T==='poll'?'Vote sent ✓':'Answer sent ✓'} Waiting for the others…</p>`:''}</div>`}
+  else if(H.st==='reveal'){const T=H.t||'mc';if(T==='poll'){h=`<div class="pl-card"><div class="pl-big">📊</div><h2>Thanks for voting!</h2><p class="muted">Look at the board to see what everyone chose.</p></div>`}else{
+    const q={t:T,o:H.o,c:H.c,acc:T==='typed'?String(H.c||'').split(' / '):null};const ok=PLAY.a!=null&&liveOK(q,PLAY.a);
+    const key=T==='typed'?esc(H.c||''):T==='order'?(H.c||[]).map(k=>esc((H.o||[])[k])).join(' → '):String.fromCharCode(65+(H.c||0))+'. '+esc((H.o||[])[H.c]||'');
+    h=`<div class="pl-card ${PLAY.a==null?'':ok?'pl-ok':'pl-bad'}"><div class="pl-big">${PLAY.a==null?'⏱':ok?'🎉':'😕'}</div><h2>${PLAY.a==null?'Time’s up':ok?'Correct!':'Not quite'}</h2><p>The answer: <b>${key}</b></p>${me!=null?`<p class="pl-score">${me} points · #${rank}</p>`:''}</div>`}}
   else if(H.st==='board')h=`<div class="pl-card"><div class="pl-big">🏅</div><h2>Leaderboard</h2>${chip}${me!=null?`<p class="pl-score">${me} points · #${rank} of ${Object.keys(H.board||{}).length}</p>`:''}${tRank?`<p>Your team is <b>#${tRank}</b> of ${H.ts.length}</p>`:''}<p class="muted">Look at the board! Next question coming up…</p></div>`;
   else if(H.st==='end')h=`<div class="pl-card"><div class="pl-big">🏆</div><h2>Quiz finished!</h2>${chip}${tRank?`<p>${tRank===1?'🎉 Your team won!':'Your team came #'+tRank}</p>`:''}${me!=null?`<p class="pl-score">${me} points · #${rank} of ${Object.keys(H.board||{}).length}</p>`:''}<p class="muted">Thanks for playing, ${esc(PLAY.name)}.</p></div>`;
   const app=document.getElementById('app');app.innerHTML=`<div class="pl">${h}</div>`}
 
+/* ========== RESULTS & ITEM ANALYSIS ========== */
+function resultsSave(mode,quiz,qs,hist){if(!quiz)return;S.results=S.results||[];const ans={};
+  hist.forEach(h=>(h.ans||[]).forEach(x=>{(ans[x.nm]=ans[x.nm]||{})[h.q.id]=x.a}));if(!Object.keys(ans).length)return;
+  S.results.unshift({id:uid(),quizId:quiz.id,title:quiz.title,mode,date:today(),t:Date.now(),cls:cls()?.id||'',qs:hist.map(h=>({id:h.q.id,t:h.q.t,q:clip(h.q.q,240),o:h.q.o||null,c:h.q.c??null,acc:h.q.acc||null,pts:h.q.pts||1})),ans});
+  S.results=S.results.slice(0,80);save()}
+function itemStats(R){const names=Object.keys(R.ans),gq=R.qs.filter(q=>q.t!=='poll');
+  const score=nm=>gq.reduce((t,q)=>t+(liveOK(q,R.ans[nm][q.id])?(q.pts||1):0),0),max=gq.reduce((t,q)=>t+(q.pts||1),0);
+  const ranked=names.map(nm=>({nm,s:score(nm)})).sort((a,b)=>b.s-a.s);const g=Math.max(1,Math.round(names.length*.27));const up=ranked.slice(0,g).map(x=>x.nm),lo=ranked.slice(-g).map(x=>x.nm);
+  const items=R.qs.map((q,k)=>{const got=names.filter(nm=>R.ans[nm][q.id]!=null);const ok=got.filter(nm=>liveOK(q,R.ans[nm][q.id]));
+    const p=q.t==='poll'?null:names.length?ok.length/names.length:0;const D=q.t==='poll'||names.length<6?null:(up.filter(nm=>liveOK(q,R.ans[nm][q.id])).length-lo.filter(nm=>liveOK(q,R.ans[nm][q.id])).length)/g;
+    const opts=q.o&&q.t!=='order'?q.o.map((o,j)=>({o,n:got.filter(nm=>R.ans[nm][q.id]===j).length,key:q.t==='mc'&&j===q.c})):null;
+    let wrong=null;if(q.t==='typed'){const w={};got.filter(nm=>!liveOK(q,R.ans[nm][q.id])).forEach(nm=>{const k=String(R.ans[nm][q.id]).trim().toLowerCase();w[k]=(w[k]||0)+1});wrong=Object.entries(w).sort((a,b)=>b[1]-a[1])[0]||null}
+    else if(opts&&q.t==='mc'){const w=opts.filter(x=>!x.key).sort((a,b)=>b.n-a.n)[0];wrong=w&&w.n?[w.o,w.n]:null}
+    return{k,q,p,D,answered:got.length,ok:ok.length,opts,wrong}});
+  return{names,ranked,max,items,avg:ranked.length?ranked.reduce((t,x)=>t+x.s,0)/ranked.length:0}}
+const diffLabel=p=>p==null?'Poll':p>=.81?'Very easy':p>=.61?'Easy':p>=.41?'Average':p>=.21?'Difficult':'Very difficult';
+const discLabel=d=>d==null?'—':d>=.4?'Very good':d>=.3?'Good':d>=.2?'Fair — check':'Poor — revise';
+function resultsList(qid){const L=(S.results||[]).filter(r=>r.quizId===qid);const q=getObj('quiz',qid);
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">📈 Results · ${esc(q?q.title:'Quiz')}</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  ${L.length?`<div class="sheet-list">${L.map(r=>`<button onclick="resultsShow('${r.id}')"><span>${r.mode==='exam'?'📝':r.mode==='hw'?'🏠':'📱'}</span><b>${esc({exam:'Live exam',hw:'Homework',live:'Live quiz'}[r.mode]||'Results')} · ${new Date(r.t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</b><small>${Object.keys(r.ans).length} students · ${r.qs.length} questions</small></button>`).join('')}</div>`:'<div class="hc-empty">No results yet. Run this quiz live, as an exam or as homework and the results appear here.</div>'}`)}
+function resultsShow(rid){const R=(S.results||[]).find(x=>x.id===rid);if(!R)return;const X=itemStats(R);window._ra=R;
+  const hard=X.items.filter(i=>i.p!=null&&i.p<.5).sort((a,b)=>a.p-b.p);
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">Item analysis</h2><button class="btn sm" onclick="resultsXlsx()">📗 Excel</button><button class="btn ghost sm" onclick="resultsList('${R.quizId}')">← Back</button></div>
+  <p class="small muted" style="margin:0 0 10px">${esc(R.title)} · ${new Date(R.t).toLocaleString()} · ${X.names.length} students</p>
+  <div class="rc-stats" style="grid-template-columns:repeat(4,1fr);margin:0 0 12px"><div><b>${X.max?Math.round(X.avg/X.max*100):0}%</b><span>Class average</span></div><div><b>${X.ranked[0]?X.ranked[0].s:0}/${X.max}</b><span>Highest</span></div><div><b>${X.ranked.length?X.ranked[X.ranked.length-1].s:0}/${X.max}</b><span>Lowest</span></div><div><b>${hard.length}</b><span>To reteach</span></div></div>
+  ${hard.length?`<div class="alert-soft">🎯 <b>Reteach:</b> ${hard.slice(0,4).map(i=>`Q${i.k+1} (${Math.round(i.p*100)}% correct)`).join(', ')}</div>`:''}
+  <div class="ia-list">${X.items.map(i=>`<div class="ia"><div class="ia-h"><b>Q${i.k+1}</b><span class="ia-q">${esc(i.q.q)}</span>${i.p==null?'<span class="pill">Poll</span>':`<span class="pill ia-p" style="--pc:${i.p>=.61?'#34c759':i.p>=.41?'#ff9f0a':'#ff3b30'}">${Math.round(i.p*100)}% · ${diffLabel(i.p)}</span>`}</div>
+    ${i.p!=null?`<div class="lb-bar"><i style="width:${i.p*100}%;background:${i.p>=.61?'#34c759':i.p>=.41?'#ff9f0a':'#ff3b30'}"></i></div>`:''}
+    <div class="small muted" style="margin-top:4px">${i.answered} answered · key: ${esc(keyText(i.q)||'—')}${i.D!=null?` · discrimination ${i.D.toFixed(2)} (${discLabel(i.D)})`:''}${i.wrong?` · most common wrong answer: <b>${esc(String(i.wrong[0]).slice(0,40))}</b> (${i.wrong[1]})`:''}</div>
+    ${i.opts?`<div class="ia-opts">${i.opts.map((o,j)=>`<span class="${o.key?'key':''}">${String.fromCharCode(65+j)} ${o.n}</span>`).join('')}</div>`:''}</div>`).join('')}</div>`)}
+function resultsXlsx(){const R=window._ra,X=itemStats(R),B=v=>({v,b:1});
+  const items=[[B('Item'),B('Question'),B('Type'),B('Correct'),B('Answered'),B('Difficulty index'),B('Level'),B('Discrimination'),B('Quality'),B('Most common wrong answer')],...X.items.map(i=>['Q'+(i.k+1),i.q.q,i.q.t,i.ok,i.answered,i.p==null?'':Math.round(i.p*100)/100,diffLabel(i.p),i.D==null?'':Math.round(i.D*100)/100,discLabel(i.D),i.wrong?String(i.wrong[0]):''])];
+  const studs=[[B('Student'),B('Score'),B('Out of'),B('%'),...R.qs.map((q,k)=>B('Q'+(k+1)))],...X.ranked.map(x=>[x.nm,x.s,X.max,X.max?Math.round(x.s/X.max*100):0,...R.qs.map(q=>{const a=R.ans[x.nm][q.id];return a==null?'':q.t==='poll'?ansText(q,a):liveOK(q,a)?'✓':'✗ '+ansText(q,a)})])];
+  deliver(makeXlsx([{name:'Item analysis',rows:items,widths:[7,50,9,9,10,14,14,14,16,26]},{name:'Students',rows:studs,widths:[24,8,8,7,...R.qs.map(()=>14)]}]),`Item analysis - ${R.title} - ${R.date}.xlsx`,false)}
+
+/* ========== LIVE EXAM: every student at their own pace, shuffled, timed, with leave-screen warnings ========== */
+const EXM={on:false};
+function examDialog(qid){const q=getObj('quiz',qid);const n=liveQs(q).length;if(!n){toast('This quiz has no questions that can be answered on phones');return}
+  if(ROOMNS){toast('Live exams run on the Teacher Desk website or app (they need the direct connection)');return}
+  window._exo={qid,lim:30,sh:true,res:true};
+  modal(`<div class="sheet-h"><i></i></div><h2>📝 Live exam</h2><p class="muted small">${esc(q.title)} · ${n} questions on students’ phones. Everyone works at their own pace; you see progress live.</p>
+   <label>Time limit</label><select onchange="window._exo.lim=+this.value">${[[0,'No limit'],[10,'10 minutes'],[15,'15 minutes'],[20,'20 minutes'],[30,'30 minutes'],[45,'45 minutes'],[60,'1 hour'],[90,'1 hour 30'],[120,'2 hours']].map(([v,l])=>`<option value="${v}"${v===30?' selected':''}>${l}</option>`).join('')}</select>
+   <label class="row" style="margin:12px 0 0;gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" checked onchange="window._exo.sh=this.checked"> Shuffle questions and choices for each student</label>
+   <label class="row" style="margin:8px 0 0;gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" checked onchange="window._exo.res=this.checked"> Show students their score when the exam ends</label>
+   <p class="small muted">Students who leave the exam screen (switch apps or tabs) are flagged for you.</p>
+   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="closeModal();examStart()">Open the exam</button></div>`)}
+async function examStart(){const o=window._exo,q=getObj('quiz',o.qid);const qs=liveQs(q).map(x=>({...x,pts:(q.qs.find(y=>y.id===x.id)||{}).pts||1}));
+  Object.assign(EXM,{on:true,quiz:q,qs,lim:o.lim,sh:o.sh,res:o.res,st:'lobby',P:{},code:codeGen(),endAt:0});
+  try{for(let k=0;;k++){try{EXM.room=await PEERNS.join(EXM.code,true);break}catch(e){if(e.code==='unavailable-id'&&k<4){EXM.code=codeGen();continue}throw e}}
+    EXM.room.onPeers(ch=>examHear(ch.peers));examPush();S.sel.tool='game';go('tools')}catch(e){EXM.on=false;toast('Could not open the exam. Check the internet connection.')}}
+function examPush(){if(!EXM.room)return;const left=EXM.endAt?Math.max(0,Math.round((EXM.endAt-Date.now())/1000)):null;
+  const res=EXM.st==='end'&&EXM.res?Object.fromEntries(Object.values(EXM.P).map(p=>[p.nm.slice(0,24),[examScore(p),examMax()]])):null;
+  EXM.room.presence({r:'host',mode:'exam',code:EXM.code,title:clip(EXM.quiz.title,80),st:EXM.st,n:EXM.qs.length,sh:EXM.sh,left,
+    qs:EXM.st==='lobby'?null:EXM.qs.map(q=>({id:q.id,t:q.t,q:clip(q.q,500),o:q.o?q.o.map(x=>clip(x,160)):null,img:q.img||null})),res,
+    key:EXM.st==='end'&&EXM.res?Object.fromEntries(EXM.qs.filter(q=>q.t!=='poll').map(q=>[q.id,keyText(q)])):null}).catch(()=>{})}
+const examMax=()=>EXM.qs.filter(q=>q.t!=='poll').reduce((t,q)=>t+(q.pts||1),0);
+const examScore=p=>EXM.qs.filter(q=>q.t!=='poll').reduce((t,q)=>t+(liveOK(q,p.ans[q.id])?(q.pts||1):0),0);
+function examHear(peers){let ch=false;peers.forEach(p=>{const pr=p.presence||{};if(p.sameTab||pr.r!=='p'||!pr.name)return;const nm=clip(pr.name,24).trim();if(!nm)return;
+    const cur=EXM.P[p.peer]||(EXM.P[p.peer]={nm,ans:{},done:false,away:0,prog:0});const ans={};Object.entries(pr.ans||{}).slice(0,200).forEach(([k,v])=>{ans[k]=typeof v==='string'?clip(v,120):Array.isArray(v)?v.slice(0,20).map(Number):+v});
+    if(EXM.st!=='end'||!cur.done){cur.ans=ans;cur.done=!!pr.done;cur.away=+pr.away||0;cur.prog=Object.keys(ans).length}ch=true});
+  if(ch&&S.view==='tools'&&S.sel.tool==='game')render()}
+function examGo(){EXM.st='run';EXM.t0=Date.now();EXM.endAt=EXM.lim?Date.now()+EXM.lim*60000:0;clearInterval(EXM.tick);
+  EXM.tick=setInterval(()=>{const e=document.getElementById('exT');if(e&&EXM.endAt)e.textContent=fmtLeft(EXM.endAt-Date.now());if(EXM.endAt&&Date.now()>=EXM.endAt)examFinish();if(EXM.st==='run'&&Date.now()%30000<1000)examPush()},1000);examPush();render()}
+const fmtLeft=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function examFinish(){if(EXM.st==='end')return;EXM.st='end';clearInterval(EXM.tick);examPush();
+  setTimeout(()=>{try{resultsSave('exam',EXM.quiz,EXM.qs,EXM.qs.map(q=>({q,ans:Object.values(EXM.P).map(p=>({nm:p.nm,a:p.ans[q.id]}))})))}catch(e){}examPush();render()},2500);render()}
+function examClose(){clearInterval(EXM.tick);try{EXM.room&&EXM.room.leave()}catch(e){}Object.assign(EXM,{on:false,room:null});render()}
+function examSave(){const c=cls();if(!c)return;const a={id:uid(),name:'Exam: '+EXM.quiz.title,cat:(c.cats.find(x=>/exam|test/i.test(x.name))||c.cats[c.cats.length-1]||{}).id||'',max:examMax(),date:today()};
+  if(/term\s*exam/i.test(EXM.quiz.title))a.exType='te';c.asg.push(a);c.scores[a.id]={};let m=0;
+  Object.values(EXM.P).forEach(p=>{const low=p.nm.toLowerCase();let s=c.students.find(x=>x.name.toLowerCase()===low);if(!s){const f=c.students.filter(x=>firstName(x.name).toLowerCase()===low.split(' ')[0]);if(f.length===1)s=f[0]}if(s){c.scores[a.id][s.id]=examScore(p);m++}});
+  save();toast(`Saved ${m} score${m===1?'':'s'} to the gradebook column “${a.name}”`)}
+function vExam(){const P=Object.values(EXM.P),mx=examMax(),link=liveLink().replace('#join-'+(LV.code||''),'')+'';const jl=webBase()+'#join-'+EXM.code;
+  const head=`<div class="row"><span class="pill" style="background:var(--blue2);color:var(--blue)">📝 Live exam</span><b>${esc(EXM.quiz.title)}</b><div class="spacer"></div>${EXM.st==='run'&&EXM.endAt?`<span class="lv-timer" id="exT" style="min-width:86px;border-radius:999px">${fmtLeft(EXM.endAt-Date.now())}</span>`:''}${EXM.st==='end'?'<button class="btn sm" onclick="examClose()">Close</button>':`<button class="btn sm" onclick="confirmBox('End the exam now? Every student’s answers are collected.',examFinish)">End exam</button>`}</div>`;
+  if(EXM.st==='lobby')return `<div class="card lv">${head}<div class="lv-join"><div class="lv-qr">${qrSVG(jl)}</div><div style="flex:1;min-width:200px"><span>Scan or open</span><b class="lv-link">${esc(jl.replace(/^https?:\/\//,'').replace(/#.*/,''))}</b><span>then type the code</span></div><div class="lv-code">${EXM.code}</div></div>
+    <div class="row" style="margin:6px 0 12px"><b>${P.length} student${P.length===1?'':'s'} ready</b><span class="small muted">${EXM.qs.length} questions · ${EXM.lim?EXM.lim+' minutes':'no time limit'}${EXM.sh?' · shuffled for each student':''}</span><div class="spacer"></div><button class="btn pri" onclick="examGo()" ${P.length?'':'disabled'}>▶ Start the exam</button></div>
+    <div class="lv-players">${P.map(p=>`<span>${esc(p.nm)}</span>`).join('')||'<p class="muted">Waiting for students to join…</p>'}</div></div>`;
+  const done=P.filter(p=>p.done).length,away=P.filter(p=>p.away).length;const R=P.slice().sort((a,b)=>EXM.st==='end'?examScore(b)-examScore(a):(b.done-a.done)||b.prog-a.prog);
+  return `<div class="card lv">${head}<div class="rc-stats" style="grid-template-columns:repeat(4,1fr)"><div><b>${P.length}</b><span>Students</span></div><div><b>${done}</b><span>Submitted</span></div><div><b>${P.length?Math.round(P.reduce((t,p)=>t+p.prog,0)/(P.length*EXM.qs.length)*100):0}%</b><span>Answered</span></div><div><b style="color:${away?'var(--red)':'inherit'}">${away}</b><span>Left the screen</span></div></div>
+    <div class="tw" style="margin-top:12px"><table class="t"><tr><th>Student</th><th>Progress</th><th>Status</th><th>Left screen</th>${EXM.st==='end'?'<th>Score</th>':''}</tr>${R.map(p=>`<tr><td><b>${esc(p.nm)}</b></td><td><div class="rc-bar" style="width:120px"><i style="width:${p.prog/EXM.qs.length*100}%"></i></div> ${p.prog}/${EXM.qs.length}</td><td>${p.done?'<span class="pill" style="background:var(--green2);color:var(--green)">✓ Submitted</span>':EXM.st==='end'?'<span class="pill">Collected</span>':'<span class="pill">Working…</span>'}</td><td>${p.away?`<span class="pill" style="background:var(--red2);color:var(--red)">⚠ ${p.away}×</span>`:'—'}</td>${EXM.st==='end'?`<td><b>${examScore(p)}/${mx}</b></td>`:''}</tr>`).join('')}</table></div>
+    ${EXM.st==='end'?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" onclick="examSave()">Save scores to gradebook</button><button class="btn" onclick="resultsList('${EXM.quiz.id}')">📈 Item analysis</button></div>`:''}</div>`}
+/* the student's exam screen */
+function exSeed(H){if(PLAY.ex&&PLAY.ex.code===H.code&&PLAY.ex.n===H.qs.length)return;const r=rng(hashStr(PLAY.name+H.code));const idx=H.qs.map((q,k)=>k);
+  PLAY.ex={code:H.code,n:H.qs.length,i:0,ans:{},done:false,away:0,order:H.sh?shuffle(idx,r):idx,perm:Object.fromEntries(H.qs.map(q=>[q.id,q.o&&q.t!=='order'&&H.sh&&q.t!=='poll'&&!(q.o.length===2&&q.o[0]==='True')?shuffle(q.o.map((_,j)=>j),r):q.o?q.o.map((_,j)=>j):null])),deadline:H.left!=null?Date.now()+H.left*1000:0}}
+let exSendT=null;function exSend(){clearTimeout(exSendT);exSendT=setTimeout(()=>{if(PLAY.room&&PLAY.ex)PLAY.room.presence({r:'p',name:PLAY.name,mode:'exam',ans:PLAY.ex.ans,done:PLAY.ex.done,away:PLAY.ex.away}).catch(()=>{})},250)}
+function exAns(qid,a){if(!PLAY.ex||PLAY.ex.done)return;PLAY.ex.ans[qid]=a;exSend()}
+function exNav(d){PLAY.ex.i=Math.max(0,Math.min(PLAY.ex.n-1,d));PLAY.ex.ord=null;playDraw()}
+function exSubmit(force){if(!PLAY.ex||PLAY.ex.done)return;if(!force){const left=PLAY.ex.n-Object.keys(PLAY.ex.ans).length;if(left&&!confirm(left+' question'+(left===1?' is':'s are')+' not answered. Submit anyway?'))return}PLAY.ex.done=true;exSend();playDraw()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&PLAY.ex&&!PLAY.ex.done&&PLAY.host&&PLAY.host.mode==='exam'&&PLAY.host.st==='run'){PLAY.ex.away++;PLAY.ex.warn=true;exSend()}else if(!document.hidden&&PLAY.ex&&PLAY.ex.warn)playDraw()});
+function examDraw(H){const cols=['#ff3b30','#0a84ff','#e5a90b','#34c759','#8e5bd8','#ff9f0a'];
+  if(H.st==='lobby')return `<div class="pl-card"><div class="pl-big">📝</div><h2>You’re in, ${esc(PLAY.name)}!</h2><p class="muted">${esc(H.title)} · ${H.n} questions<br>Waiting for your teacher to start the exam…</p><p class="small">Stay on this screen during the exam — leaving it is reported to your teacher.</p></div>`;
+  exSeed(H);const E=PLAY.ex;
+  if(H.st==='end'&&!E.done){E.done=true;exSend()}
+  if(E.done){const r=H.res&&H.res[PLAY.name.slice(0,24)];return `<div class="pl-card ${r?'pl-ok':''}"><div class="pl-big">${H.st==='end'?'🏁':'✅'}</div><h2>${H.st==='end'?'The exam has ended':'Exam submitted'}</h2>${r?`<p class="pl-score">${r[0]} / ${r[1]} · ${Math.round(r[0]/Math.max(1,r[1])*100)}%</p>`:`<p class="muted">${H.st==='end'?'Your answers were collected. Your teacher will share the results.':'Well done! Wait for your teacher to end the exam.'}</p>`}
+    ${H.key?`<div class="ex-review">${H.qs.filter(q=>H.key[q.id]).map((q,k)=>`<div><b>${esc(q.q.slice(0,90))}</b><span>${esc(H.key[q.id])}</span></div>`).join('')}</div>`:''}</div>`}
+  if(E.deadline&&Date.now()>=E.deadline){exSubmit(true);return ''}
+  const qi=E.order[E.i],q=H.qs[qi],pm=E.perm[q.id],a=E.ans[q.id];let inner='';
+  if(q.t==='typed')inner=`<input class="pl-typed" value="${esc(a||'')}" placeholder="Type your answer" autocomplete="off" oninput="exAns('${q.id}',this.value)">`;
+  else if(q.t==='order'){const ord=E.ord||(Array.isArray(a)?a.slice():[]);E.ord=ord;inner=`<ol class="lv-order">${ord.map(k=>`<li>${esc(q.o[k])}</li>`).join('')}</ol><div class="pl-ordpick">${q.o.map((o,j)=>ord.includes(j)?'':`<button style="--oc:${cols[j%6]}" onclick="PLAY.ex.ord.push(${j});${'if(PLAY.ex.ord.length==='+q.o.length+')exAns(\''+q.id+'\',PLAY.ex.ord.slice());'}playDraw()">${esc(o)}</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn" onclick="PLAY.ex.ord=[];delete PLAY.ex.ans['${q.id}'];exSend();playDraw()">Start again</button></div>`}
+  else inner=`<div class="pl-opts ex-opts">${pm.map((j,k)=>`<button class="pl-o${a===j?' picked':''}" style="--oc:${cols[k%6]}" onclick="exAns('${q.id}',${j});playDraw()"><span>${String.fromCharCode(65+k)}</span>${esc(q.o[j])}</button>`).join('')}</div>`;
+  return `<div class="pl-q">${E.warn?`<div class="ex-warn" onclick="PLAY.ex.warn=false;playDraw()">⚠ You left the exam screen. Your teacher has been told. Tap to continue.</div>`:''}
+    <div class="pl-top"><span>Question ${E.i+1} of ${E.n}${q.t==='poll'?' · 📊 Poll':''}</span>${E.deadline?`<b id="exLeft">⏱ ${fmtLeft(E.deadline-Date.now())}</b>`:`<b>${esc(PLAY.name)}</b>`}</div>
+    <div class="ex-dots">${E.order.map((k,i)=>`<button class="${i===E.i?'on':''} ${H.qs[k]&&E.ans[H.qs[k].id]!=null?'done':''}" onclick="exNav(${i})" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
+    <div class="pl-qt">${esc(q.q)}</div>${q.img?`<div class="lv-img"><img src="${q.img}" alt=""></div>`:''}${inner}
+    <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" onclick="exNav(PLAY.ex.i-1)" ${E.i?'':'disabled'}>← Back</button>${E.i<E.n-1?`<button class="btn pri" onclick="exNav(PLAY.ex.i+1)">Next →</button>`:`<button class="btn pri" onclick="exSubmit()">Submit exam</button>`}</div></div>`}
+setInterval(()=>{const e=document.getElementById('exLeft');if(e&&PLAY.ex&&PLAY.ex.deadline){e.textContent='⏱ '+fmtLeft(PLAY.ex.deadline-Date.now());if(Date.now()>=PLAY.ex.deadline&&!PLAY.ex.done){exSubmit(true)}}},1000);
+
+/* ========== HOMEWORK HAND-IN: a page students answer at home (with photos of their work); they send back one file you import ========== */
+function hwQs(q){const L=liveQs(q),ids=new Set(L.map(x=>x.id));const out=L.map(x=>({id:x.id,t:x.t,q:x.q,o:x.t==='order'||x.t==='mc'||x.t==='poll'?x.o:null,img:x.img||null,pts:(q.qs.find(y=>y.id===x.id)||{}).pts||1}));
+  q.qs.forEach(x=>{if(!ids.has(x.id)&&(x.type==='short'||x.type==='match'))out.push({id:x.id,t:'open',q:x.type==='match'?(x.q||'Match each item')+'\n'+String(x.pairs||'').split('\n').map(l=>l.split('=')[0].trim()).filter(Boolean).join(' · '):x.q,img:x.img||null,pts:+x.pts||1})});
+  const ord=new Map(q.qs.map((x,i)=>[x.id,i]));return out.sort((a,b)=>ord.get(a.id)-ord.get(b.id))}
+function hwHTML(H){const data=JSON.stringify(H).replace(/</g,'\\u003c');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(H.title)} · Homework</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;background:linear-gradient(150deg,#dcf4ea,#e3ecff 55%,#f7e9ff);color:#1c1c1e;padding:16px;min-height:100vh}
+.w{max-width:680px;margin:0 auto}.hero{border-radius:26px;padding:22px;color:#fff;background:linear-gradient(135deg,#14806a,#2b8fd6)}.hero h1{margin:4px 0;font-size:26px}.k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.c{margin-top:12px;padding:16px;border-radius:22px;background:rgba(255,255,255,.88);border:1px solid #fff}.q{font-weight:700;font-size:17px;margin-bottom:10px;white-space:pre-wrap}.n{color:#14806a}
+label.o{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#f2f2f7;margin:6px 0;font-size:16px;cursor:pointer}label.o input{width:20px;height:20px}
+input[type=text],textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #d1d1d6;font:inherit;font-size:16px}textarea{min-height:90px}
+.ord button{display:block;width:100%;margin:6px 0;padding:12px;border:0;border-radius:14px;background:#0a84ff;color:#fff;font:inherit;font-size:16px;font-weight:700}.ord ol{font-weight:700;line-height:1.9;padding-left:24px}
+img.qi{max-width:100%;max-height:260px;border-radius:12px;margin-bottom:10px}.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.btn{display:inline-block;margin-top:12px;padding:14px 22px;border:0;border-radius:999px;background:#14806a;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.btn.g{background:#e5e5ea;color:#1c1c1e}.small{font-size:13px;color:#6e6e73}.err{color:#d0302b;font-weight:700}
+</style></head><body><div class="w" id="app"></div><script>
+const H=${data};const A={},PH=[];let ORD={};const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{const sv=JSON.parse(localStorage.getItem('hw-'+H.id)||'{}');Object.assign(A,sv.A||{});var NAME=sv.name||''}catch(x){var NAME=''}
+const keep=()=>{try{localStorage.setItem('hw-'+H.id,JSON.stringify({A,name:document.getElementById('nm')?document.getElementById('nm').value:NAME}))}catch(x){}};
+function q(x,i){let h='<div class="c"><div class="q"><span class="n">'+(i+1)+'.</span> '+e(x.q)+' <span class="small">('+x.pts+' pt'+(x.pts>1?'s':'')+')</span></div>'+(x.img?'<img class="qi" src="'+x.img+'">':'');
+  if(x.t==='mc'||x.t==='poll')h+=x.o.map((o,j)=>'<label class="o"><input type="radio" name="'+x.id+'" '+(A[x.id]===j?'checked':'')+' onchange="A[\\''+x.id+'\\']='+j+';keep()"> '+e(o)+'</label>').join('');
+  else if(x.t==='typed')h+='<input type="text" value="'+e(A[x.id]||'')+'" oninput="A[\\''+x.id+'\\']=this.value;keep()" placeholder="Your answer">';
+  else if(x.t==='open')h+='<textarea oninput="A[\\''+x.id+'\\']=this.value;keep()" placeholder="Write your answer">'+e(A[x.id]||'')+'</textarea>';
+  else if(x.t==='order'){const o=ORD[x.id]=ORD[x.id]||(Array.isArray(A[x.id])?A[x.id].slice():[]);h+='<div class="ord"><ol>'+o.map(k=>'<li>'+e(x.o[k])+'</li>').join('')+'</ol>'+x.o.map((t,j)=>o.includes(j)?'':'<button onclick="ORD[\\''+x.id+'\\'].push('+j+');if(ORD[\\''+x.id+'\\'].length==='+x.o.length+')A[\\''+x.id+'\\']=ORD[\\''+x.id+'\\'].slice();keep();draw()">'+e(t)+'</button>').join('')+(o.length?'<button style="background:#e5e5ea;color:#1c1c1e" onclick="ORD[\\''+x.id+'\\']=[];delete A[\\''+x.id+'\\'];keep();draw()">Start again</button>':'')+'</div>'}
+  return h+'</div>'}
+function draw(){const y=scrollY;document.getElementById('app').innerHTML='<div class="hero"><div class="k">Homework'+(H.teacher?' · '+e(H.teacher):'')+'</div><h1>'+e(H.title)+'</h1><div>'+e(H.cls||'')+(H.due?' · due '+e(new Date(H.due).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})):'')+'</div></div>'
+  +'<div class="c"><b>Your full name</b><input type="text" id="nm" value="'+e(NAME)+'" placeholder="First and last name" oninput="NAME=this.value;keep()"></div>'+H.qs.map(q).join('')
+  +(H.photos?'<div class="c"><b>📷 Photos of your work</b><div class="small">Add pictures of your notebook or worksheet (up to 6).</div><input type="file" accept="image/*" multiple onchange="add(this.files)"><div class="ph">'+PH.map(p=>'<img src="'+p+'">').join('')+'</div></div>':'')
+  +'<div class="c"><button class="btn" onclick="send()">Send my homework</button><p class="small">This makes one file. Send it to your teacher the way they asked (Messenger, email or your class page).</p><p id="msg" class="err"></p></div>';scrollTo(0,y)}
+async function add(fs){for(const f of [...fs].slice(0,6-PH.length)){try{const bm=await createImageBitmap(f);const sc=Math.min(1,1400/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=bm.width*sc;cv.height=bm.height*sc;cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);PH.push(cv.toDataURL('image/jpeg',.7))}catch(x){}}draw()}
+async function send(){const nm=(NAME||'').trim();const m=document.getElementById('msg');if(nm.split(/\\s+/).length<1||nm.length<2){m.textContent='Please type your name first.';return}
+  const left=H.qs.filter(x=>A[x.id]==null||A[x.id]==='').length;if(left&&!confirm(left+' question(s) are not answered. Send anyway?'))return;
+  const sub={godensio:'teacher-desk-homework',v:1,hw:H.id,quizId:H.quizId,title:H.title,name:nm,at:Date.now(),ans:A,photos:PH};const blob=new Blob([JSON.stringify(sub)],{type:'application/json'});
+  const fn=('Homework - '+H.title+' - '+nm).replace(/[\\\\/:*?"<>|]+/g,'')+'.tdhw.json';const file=new File([blob],fn,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:fn});done();return}catch(x){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();done()}
+function done(){document.getElementById('msg').innerHTML='<span style="color:#14806a">✅ Your homework file is ready. Send it to your teacher.</span>'}
+draw();<\/script></body></html>`}
+async function hwDialog(qid){const q=getObj('quiz',qid);const QS=hwQs(q);if(!QS.length){toast('Add some questions first');return}const c=cls();
+  window._hw={id:uid(),quizId:q.id,title:q.title,cls:c?c.name:'',teacher:S.teacher||'',due:fd(new Date(Date.now()+3*864e5)),photos:true,qs:QS};
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">🏠 Homework · ${esc(q.title)}</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+   <p class="small muted" style="margin:0 0 10px">${QS.length} questions. Students answer at home (no account needed), add photos of their work, and send you back one file. Import the files here and Teacher Desk marks them.</p>
+   <div class="grid2"><div><label>Due date</label><input type="date" value="${window._hw.due}" onchange="window._hw.due=this.value"></div><label class="row" style="margin:22px 0 0;gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" checked onchange="window._hw.photos=this.checked"> Students can add photos</label></div>
+   <div class="sheet-list" style="margin-top:12px"><button onclick="hwSend()"><span>📄</span><b>Download the homework page</b><small>Send it in your class group chat, email or LMS — it opens in any browser</small></button>
+    <label class="sheet-btn"><span>📥</span><b>Import students’ hand-ins</b><small>Choose the files they sent back (you can pick many at once)</small><input type="file" multiple accept=".json,application/json" style="display:none" onchange="hwImport(this.files)"></label></div>`)}
+function hwSend(){const H=window._hw;S.hw=S.hw||{};S.hw[H.id]={quizId:H.quizId,title:H.title,due:H.due};save();deliver(new Blob([hwHTML(H)],{type:'text/html'}),'Homework - '+H.title+'.html',false)}
+async function hwImport(files){const subs=[];for(const f of files){try{const d=JSON.parse(await f.text());if(d.godensio==='teacher-desk-homework')subs.push(d)}catch(e){}}
+  if(!subs.length){toast('No homework files found');return}const q=getObj('quiz',subs[0].quizId);if(!q){toast('This homework belongs to a quiz that is not on this device');return}
+  const L=liveQs(q),QS=hwQs(q),c=cls();window._hwi={q,subs:subs.map(s=>{const auto={};let pts=0;L.forEach(x=>{if(x.t==='poll')return;const ok=liveOK(x,s.ans[x.id]);auto[x.id]=ok;if(ok)pts+=(q.qs.find(y=>y.id===x.id)||{}).pts||1});
+    const low=s.name.toLowerCase();let st=c?c.students.find(x=>x.name.toLowerCase()===low):null;if(!st&&c){const f=c.students.filter(x=>firstName(x.name).toLowerCase()===low.split(' ')[0]);if(f.length===1)st=f[0]}
+    return{...s,auto,pts,manual:{},sid:st?st.id:''}}),QS,max:QS.filter(x=>x.t!=='poll').reduce((t,x)=>t+x.pts,0)};hwReview()}
+function hwReview(){const W=window._hwi,c=cls();const open=W.QS.filter(x=>x.t==='open');
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">📥 Hand-ins · ${esc(W.q.title)}</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+   <p class="small muted" style="margin:0 0 10px">${W.subs.length} hand-in${W.subs.length===1?'':'s'}. Multiple choice, true/false, fill-in and ordering are marked for you${open.length?'; give points for the written answers':''}.</p>
+   <div class="hw-list">${W.subs.map((s,i)=>{const tot=s.pts+Object.values(s.manual).reduce((a,b)=>a+(+b||0),0);return `<div class="hw-s"><div class="row"><b style="flex:1">${esc(s.name)}</b>${s.sid?'':`<span class="pill" style="background:var(--orange2);color:#8a5200">not in ${esc(c?c.name:'class')}</span>`}<span class="small muted">${new Date(s.at).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span><b class="hw-tot">${Math.round(tot*10)/10}/${W.max}</b></div>
+     ${open.map(x=>`<div class="hw-open"><div class="small"><b>${esc(x.q.slice(0,90))}</b></div><div class="hw-ans">${esc(s.ans[x.id]||'— no answer —')}</div><label class="small" style="margin:4px 0 0">Points (out of ${x.pts})</label><input type="number" min="0" max="${x.pts}" step="0.5" value="${s.manual[x.id]??''}" style="width:90px" oninput="window._hwi.subs[${i}].manual['${x.id}']=this.value;document.querySelectorAll('.hw-tot')[${i}].textContent=Math.round((window._hwi.subs[${i}].pts+Object.values(window._hwi.subs[${i}].manual).reduce((a,b)=>a+(+b||0),0))*10)/10+'/${W.max}'"></div>`).join('')}
+     ${(s.photos||[]).length?`<div class="ph">${s.photos.map(p=>`<img src="${p}" alt="" onclick="window.open().document.write('<img src=&quot;'+this.src+'&quot; style=&quot;max-width:100%&quot;>')">`).join('')}</div>`:''}</div>`}).join('')}</div>
+   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="hwSave()">Save to gradebook</button></div>`)}
+function hwSave(){const W=window._hwi,c=cls();if(!c)return;const a={id:uid(),name:'Homework: '+W.q.title,cat:(c.cats.find(x=>/homework|written/i.test(x.name))||c.cats[0]||{}).id||'',max:W.max,date:today()};c.asg.push(a);c.scores[a.id]={};let m=0;
+  W.subs.forEach(s=>{if(!s.sid)return;c.scores[a.id][s.sid]=Math.round((s.pts+Object.values(s.manual).reduce((x,y)=>x+(+y||0),0))*10)/10;m++});
+  try{resultsSave('hw',W.q,liveQs(W.q),liveQs(W.q).map(q=>({q,ans:W.subs.map(s=>({nm:s.name,a:s.ans[q.id]}))})))}catch(e){}
+  save();closeModal();toast(`Saved ${m} score${m===1?'':'s'} to “${a.name}”`)}
+
 /* ========== PRACTICE AT HOME (a self-contained page students can open anywhere) ========== */
-function practiceHTML(q){const data=JSON.stringify({t:q.title,qs:liveQs(q)}).replace(/</g,'\\u003c');
+function practiceHTML(q){const data=JSON.stringify({t:q.title,qs:liveQs(q).filter(x=>x.t==='mc')}).replace(/</g,'\\u003c');
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(q.title)} · Practice</title>
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;background:linear-gradient(135deg,#d9f5ea,#dbe9ff 55%,#f6e3ff);color:#1c1c1e;display:flex;justify-content:center;padding:18px}
 .w{width:100%;max-width:620px}.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;color:#555;margin:6px 4px 12px}
@@ -3410,9 +3886,9 @@ function pick(j){if(picked!=null)return;picked=j;const q=D.qs[order[i]],B=app.qu
 function done(){const p=Math.round(ok/order.length*100);app.innerHTML='<div class="card c"><div class="big">'+(p>=90?'🏆':p>=70?'🌟':p>=50?'💪':'📖')+'</div><h1>'+(p>=90?'Amazing!':p>=70?'Great job!':p>=50?'Good effort!':'Keep practising!')+'</h1><div class="sc">'+ok+' / '+order.length+'</div><p>'+p+'% correct</p><button class="btn" onclick="start();next()">Try again</button> <button class="btn g" onclick="intro()">Back to start</button></div>'}
 start();<\/script></body></html>`}
 async function practiceLink(q){if(!window.CompressionStream||ROOMNS)return null;const base=webBase();
-  const raw=new TextEncoder().encode(JSON.stringify({t:q.title,qs:liveQs(q)}));const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());
+  const raw=new TextEncoder().encode(JSON.stringify({t:q.title,qs:liveQs(q).filter(x=>x.t==='mc').map(({img,...r})=>r)}));const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());
   let b='';buf.forEach(x=>b+=String.fromCharCode(x));return base+'#practice='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-async function practiceDialog(qid){const q=getObj('quiz',qid)||curQ();if(!q)return;const n=liveQs(q).length;if(!n){toast('Practice needs multiple-choice or true/false questions');return}
+async function practiceDialog(qid){const q=getObj('quiz',qid)||curQ();if(!q)return;const n=liveQs(q).filter(x=>x.t==='mc').length;if(!n){toast('Practice needs multiple-choice or true/false questions');return}
   const link=await practiceLink(q).catch(()=>null);window._pq=q;
   modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">Practice at home</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
   <p class="small muted" style="margin:0 0 12px">Students practise “${esc(q.title)}” (${n} questions) on their own: instant feedback, the right answer when they miss, a score at the end and unlimited retries. Nothing is recorded.</p>
@@ -3570,7 +4046,7 @@ function vSettings(){
    <p class="small muted">${lm==='auto'?'Auto: light while the sun is up, dark after sunset.':lm==='neon'?'Dark is on for every desk.':'Light is on for every desk.'}</p><label style="margin-top:12px">🌐 Language</label><select class="gd-nolang" onchange="TDLang.set(this.value)">${TDLang.list.map(([k,l])=>`<option value="${k}"${TDLang.pref()===k?' selected':''}>${l}</option>`).join('')}</select><p class="small muted">Menus and buttons change language in every Godensio desk. Your own classes, names and documents stay as you wrote them.</p></div>
   <div class="card"><h2>About you</h2><div class="wz-grid"><div><label>Title</label><select onchange="S.titleP=this.value;S.teacher=[S.titleP,S.teacherName].filter(Boolean).join(' ');save()">${['','Ms.','Mrs.','Mr.','Mx.','Dr.','Prof.'].map(t=>`<option${t===(S.titleP||'')?' selected':''} value="${t}">${t||'(none)'}</option>`).join('')}</select></div>
    <div class="span2">${fld('Your name',S.teacherName||'',`S.teacherName=this.value;S.teacher=[S.titleP,S.teacherName].filter(Boolean).join(' ');save()`)}</div></div>
-   <div style="margin-top:10px">${fld('School',S.school,`setF('S',0,'school',this.value)`)}</div>
+   <div style="margin-top:10px">${fld('School',S.school,`setF('S',0,'school',this.value)`)}</div>${S.deped&&S.deped.on?`<div style="margin-top:10px">${fld('School ID (DepEd)',S.schoolId||'',`setF('S',0,'schoolId',this.value)`)}</div>`:''}
    <div class="grid2" style="margin-top:10px">${fld('Email',S.email||'',`setF('S',0,'email',this.value)`,{type:'email'})}${fld('Phone',S.phone||'',`setF('S',0,'phone',this.value)`)}</div></div>
   <div class="card"><h2>School year</h2>
    ${!y.start?`<div class="sy-empty"><p class="small muted" style="margin:0 0 10px">No school year set yet.</p><button class="btn pri sm" onclick="quickYear()">Fill in this school year</button></div>`:''}
@@ -3578,8 +4054,13 @@ function vSettings(){
    <h3 style="margin-top:16px">Terms</h3>${(y.terms||[]).map((t,i)=>`<div class="sy-term"><input class="sy-name" value="${esc(t.name)}" aria-label="Term name" oninput="S.year.terms[${i}].name=this.value;save()"><div class="sy-dates"><input type="date" value="${t.start}" aria-label="${esc(t.name)} starts" oninput="S.year.terms[${i}].start=this.value;save()"><span>to</span><input type="date" value="${t.end}" aria-label="${esc(t.name)} ends" oninput="S.year.terms[${i}].end=this.value;save()"></div></div>`).join('')||'<p class="small muted">No terms yet. Pick how the year is split below.</p>'}
    <div class="row" style="margin-top:8px"><select style="width:auto" onchange="if(!S.year||!S.year.start)return;S.year.sys=this.value;S.year.terms=makeTerms(S.year.start,S.year.end,this.value);save();render()">${Object.entries(TERMS).map(([k,t])=>`<option value="${k}"${y.sys===k?' selected':''}>${t[0]}</option>`).join('')}</select><span class="small muted">Re-split the year evenly</span></div>
    <div style="margin-top:10px">${fld('Usual lesson length (minutes)',S.lessonLen||50,`S.lessonLen=+this.value||50;save()`,{type:'number'})}</div></div>
-  <div class="card"><h2>Grading</h2><label>Letter grade scale</label><select onchange="S.scale=this.value;save();render()"><option value="std"${(S.scale||'std')==='std'?' selected':''}>A–F</option><option value="pm"${S.scale==='pm'?' selected':''}>A+ to F (plus and minus)</option><option value="pct"${S.scale==='pct'?' selected':''}>Percent only</option></select><p class="small muted">${scaleText()}</p>
-   <label style="margin-top:10px">Default categories for new classes</label><select onchange="S.defWeights=this.value;save()">${Object.entries(WEIGHTS).map(([k,x])=>`<option value="${k}"${(S.defWeights||'b')===k?' selected':''}>${x[0]}</option>`).join('')}</select></div>
+  <div class="card"><h2>Grading</h2><label>Letter grade scale</label><select onchange="S.scale=this.value;save();render()"><option value="std"${(S.scale||'std')==='std'?' selected':''}>A–F</option><option value="pm"${S.scale==='pm'?' selected':''}>A+ to F (plus and minus)</option><option value="pct"${S.scale==='pct'?' selected':''}>Percent only</option>${S.deped&&S.deped.on?`<option value="deped"${S.scale==='deped'?' selected':''}>DepEd (numeric grades)</option>`:''}</select><p class="small muted">${scaleText()}</p>
+   <label style="margin-top:10px">Default categories for new classes</label><select onchange="S.defWeights=this.value;save()">${Object.entries(WEIGHTS).map(([k,x])=>`<option value="${k}"${(S.defWeights||'b')===k?' selected':''}>${x[0]}</option>`).join('')}</select>
+   <div class="deped-box"><label class="row" style="margin:0;gap:8px;font-weight:700;color:var(--ink)"><input type="checkbox" class="switch" ${S.deped&&S.deped.on?'checked':''} onchange="depedEnable(this.checked)"> 🇵🇭 DepEd grading (Philippines)</label>
+    <p class="small muted" style="margin:6px 0 0">DepEd Order No. 15, s. 2026: three terms; Written/Oral Works, Performance Tasks and Examinations weighted by subject; Examinations = Summative Test 1 (30%) + Summative Test 2 (30%) + Term Exam (40%). Name the term exam “Term Exam” in the Gradebook. Adds the class record, SF2 and SF9 (Form 138).</p>
+    ${S.deped&&S.deped.on?`<label style="margin-top:8px">Transmutation</label><select onchange="S.deped.trans=this.value;save();render()">${Object.entries(DEPED_TRANS).map(([k,l])=>`<option value="${k}"${(S.deped.trans||'adj2026')===k?' selected':''}>${l}</option>`).join('')}</select>`:''}</div></div>
+  ${lockSettingsHTML()}
+  ${syncSettingsHTML()}
   <div class="card"><h2>Backup, sync & history</h2>
    <div class="sync-row"><span class="sync-dot ${Cloud.ok?'on':''}"></span><div><b>${Cloud.ok?'Synced to your account':'Saved on this device'}</b><span>${Cloud.ok?'Your work follows you to any device where you open Teacher Desk'+(Cloud.at?' · last sync '+new Date(Cloud.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''):'Open the online Teacher Desk while signed in to sync between devices.'}</span></div></div>
    <label class="row" style="margin:12px 0 0;gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" ${S.autoBackup!==false?'checked':''} onchange="S.autoBackup=this.checked;save()"> Daily backup to the Godensio Library (last 7 kept)</label>
@@ -3595,6 +4076,85 @@ function loadHist(){History.list().then(h=>{const el=document.getElementById('hi
     return `<div class="hist-row"><div><b>${new Date(x.t).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b><span>${esc(x.label||'Automatic')} · ${esc(n)}</span></div><button class="btn sm" onclick="histRestore(${i})">Restore</button></div>`}).join(''):'<p class="small muted">Versions are saved automatically as you work (every 15 minutes).</p>'})}
 function histRestore(i){History.list().then(h=>{const x=h[i];if(!x)return;confirmBox2('Go back to the version from '+new Date(x.t).toLocaleString()+'? Your current work is saved as a version first.','Restore',()=>{History.snap('Before restoring').then(()=>restoreJSON(x.json,'Version restored'))})})}
 function confirmBox2(msg,yesTxt,yes){window._yes=yes;modal(`<h2>${esc(msg)}</h2><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="closeModal();window._yes()">${esc(yesTxt)}</button></div>`)}
+/* ========== LINKED DEVICES: your phone, tablet and computer keep each other up to date while they are open and online ========== */
+const SYNC={peer:null,conns:{},status:'off',last:0,timer:null,
+  get cfg(){try{return JSON.parse(localStorage.getItem('td-sync')||'null')}catch(e){return null}},set cfg(v){try{v?localStorage.setItem('td-sync',JSON.stringify(v)):localStorage.removeItem('td-sync')}catch(e){}},
+  id(dev){const c=this.cfg;return 'godensio-tds-'+(hashStr(c.key)>>>0).toString(36)+'-'+dev},
+  devName(){const u=navigator.userAgent;return window.GDAndroid?(/Tablet|Pad|SM-T|Lenovo TB|Xiaoxin/i.test(u)?'Android tablet':'Android phone'):/iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows PC':'This device'},
+  start(){const c=this.cfg;if(!c||!window.Peer||this.peer||window.PLAYMODE)return;try{this.peer=new Peer(this.id(c.me),Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}},window.GD_PEER_OPTS||{}))}catch(e){return}
+    this.peer.on('open',()=>{this.status='on';this.dial();clearInterval(this.timer);this.timer=setInterval(()=>this.dial(),45000);syncBadge()});
+    this.peer.on('connection',cn=>this.wire(cn));this.peer.on('disconnected',()=>{try{this.peer.reconnect()}catch(e){}});
+    this.peer.on('error',e=>{if(e.type==='unavailable-id'){/* already open in another tab */try{this.peer.destroy()}catch(x){}this.peer=null;this.status='other-tab';syncBadge()}})},
+  stop(){clearInterval(this.timer);try{this.peer&&this.peer.destroy()}catch(e){}this.peer=null;this.conns={};this.status='off'},
+  dial(){const c=this.cfg;if(!c||!this.peer||this.peer.disconnected)return;(c.devs||[]).forEach(d=>{if(d.id===c.me||this.conns[d.id])return;try{const cn=this.peer.connect(this.id(d.id),{reliable:true,metadata:{dev:c.me}});this.wire(cn,d.id)}catch(e){}})},
+  wire(cn,dev){dev=dev||(cn.metadata&&cn.metadata.dev);if(!dev)return;const c=this.cfg;if(!(c.devs||[]).some(d=>d.id===dev)){try{cn.close()}catch(e){}return}
+    cn.on('open',()=>{this.conns[dev]=cn;this.send(cn);syncBadge()});
+    cn.on('data',d=>{if(d&&d.t==='state'&&d.k===hashStr(c.key))this.recv(d,dev)});
+    const gone=()=>{if(this.conns[dev]===cn)delete this.conns[dev];syncBadge()};cn.on('close',gone);cn.on('error',gone)},
+  send(cn){try{const st=JSON.parse(stateJSON());st._t=S._t||0;cn.send({t:'state',k:hashStr(this.cfg.key),from:this.cfg.me,st})}catch(e){}},
+  push(){Object.values(this.conns).forEach(cn=>{if(cn.open)this.send(cn)})},
+  recv(d,dev){const inc=d.st;if(!inc||!Array.isArray(inc.classes))return;if((inc._t||0)<=(S._t||0)+500){return}
+    // the other device has newer work: take it, but keep anything that only exists here
+    const mine=S;['classes','quizzes','lessons','rubrics','syllabi','tpls','events','holidays','results'].forEach(k=>{if(!Array.isArray(mine[k]))return;inc[k]=inc[k]||[];const ids=new Set(inc[k].map(x=>x&&x.id));mine[k].forEach(x=>{if(x&&x.id&&!ids.has(x.id)&&!(inc._del||[]).includes(x.id))inc[k].push(x)})});
+    const keepView={view:S.view,active:S.active,sel:S.sel};window._syncT=inc._t;S=inc;S.classes.forEach(ensureClass);Object.assign(S,keepView);if(!S.classes.some(x=>x.id===S.active))S.active=S.classes[0]?.id||null;
+    this.last=Date.now();const nm=(this.cfg.devs||[]).find(x=>x.id===dev);persist();window._syncT=0;lastView=null;render();toast('🔄 Updated from '+(nm?nm.name:'your other device'))}};
+let syncPushT=null;function syncAfterSave(){if(!SYNC.peer||!Object.keys(SYNC.conns).length||window._syncT)return;clearTimeout(syncPushT);syncPushT=setTimeout(()=>SYNC.push(),2500)}
+function syncBadge(){const e=document.getElementById('syncSt');if(e)e.innerHTML=syncStatusHTML()}
+function syncStatusHTML(){const c=SYNC.cfg;if(!c)return '';const n=Object.keys(SYNC.conns).length;return SYNC.status==='other-tab'?'Linked · syncing in another tab':n?`<span class="sync-dot on"></span> Connected to ${n} device${n===1?'':'s'}${SYNC.last?' · last update '+new Date(SYNC.last).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''}`:'<span class="sync-dot"></span> Waiting for your other devices to open Teacher Desk'}
+function syncSettingsHTML(){const c=SYNC.cfg;return `<div class="card"><h2>🔗 Linked devices</h2><p class="small muted" style="margin-top:0">Link your phone, tablet and computer once. Whenever two of them are open and online, changes on one appear on the other within seconds.</p>
+  ${c?`<div class="small" id="syncSt" style="margin-bottom:8px">${syncStatusHTML()}</div><div class="list">${(c.devs||[]).map(d=>`<div class="hist-row"><div><b>${esc(d.name)}${d.id===c.me?' (this device)':''}</b><span>linked ${new Date(d.t).toLocaleDateString()}</span></div>${d.id!==c.me?`<button class="btn sm ghost danger" onclick="syncForget('${d.id}')">Unlink</button>`:''}</div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" onclick="syncLinkUI()">＋ Link another device</button><button class="btn" onclick="SYNC.dial();SYNC.push();toast('Syncing…')">Sync now</button><button class="btn danger" onclick="if(confirm('Stop syncing this device?')){SYNC.stop();SYNC.cfg=null;render()}">Turn off</button></div>`
+  :`<div class="row"><button class="btn pri" onclick="syncLinkUI()">Link a device</button><button class="btn" onclick="syncJoinUI()">I have a code</button></div>`}</div>`}
+function syncLinkUI(){if(!window.Peer){toast('This browser can’t link devices');return}let c=SYNC.cfg;if(!c){const me=Math.random().toString(36).slice(2,10);c={key:Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>b.toString(36)).join(''),me,devs:[{id:me,name:SYNC.devName(),t:Date.now()}]};SYNC.cfg=c}
+  const code=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');let P;
+  try{P=new Peer('godensio-tdl-'+code.toLowerCase(),Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}},window.GD_PEER_OPTS||{}))}catch(e){toast('Could not start linking');return}
+  modal(`<div class="sheet-h"><i></i></div><h2>Link a device</h2><p class="muted">On your other device open Teacher Desk → Settings → <b>Linked devices</b> → <b>I have a code</b>, and type:</p><div class="lv-code" style="text-align:center;color:var(--green);margin:10px 0">${code}</div><p class="small muted" id="lkSt" style="text-align:center">Waiting…</p><button class="btn" style="width:100%" onclick="closeModal()">Done</button>`);
+  P.on('connection',cn=>{cn.on('data',d=>{if(d&&d.t==='hello'&&d.dev){const cc=SYNC.cfg;if(!cc.devs.some(x=>x.id===d.dev.id))cc.devs.push({id:d.dev.id,name:d.dev.name,t:Date.now()});SYNC.cfg=cc;
+      cn.send({t:'welcome',key:cc.key,devs:cc.devs});const e=document.getElementById('lkSt');if(e)e.innerHTML='✅ <b>'+esc(d.dev.name)+'</b> is linked';setTimeout(()=>{try{P.destroy()}catch(x){}},3000);SYNC.stop();SYNC.start();setTimeout(()=>render(),400)}})});
+  setTimeout(()=>{try{P.destroy()}catch(e){}},10*60000)}
+function syncJoinUI(){modal(`<div class="sheet-h"><i></i></div><h2>Link to your other device</h2><p class="muted">On the device that already has your classes, choose <b>Link a device</b> and type its code here.</p><input id="lkCode" class="pl-code" maxlength="6" placeholder="CODE" style="text-align:center;font-size:30px;letter-spacing:.3em;text-transform:uppercase">
+  <p class="small" id="lkSt" style="min-height:18px;color:var(--red)"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="syncJoin()">Link</button></div>`)}
+function syncJoin(){const code=(document.getElementById('lkCode').value||'').toUpperCase().replace(/[^A-Z]/g,'');const st=m=>{const e=document.getElementById('lkSt');if(e)e.textContent=m};if(code.length!==6){st('Type the 6-letter code');return}
+  const me=Math.random().toString(36).slice(2,10);const P=new Peer(undefined,Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}},window.GD_PEER_OPTS||{}));st('Connecting…');
+  P.on('open',()=>{const cn=P.connect('godensio-tdl-'+code.toLowerCase(),{reliable:true});cn.on('open',()=>cn.send({t:'hello',dev:{id:me,name:SYNC.devName()}}));
+    cn.on('data',d=>{if(d&&d.t==='welcome'){SYNC.cfg={key:d.key,me,devs:d.devs};try{P.destroy()}catch(e){}S._t=0;SYNC.stop();SYNC.start();closeModal();render();toast('🔗 Linked! Your classes will arrive in a moment')}})});
+  P.on('error',e=>st(e.type==='peer-unavailable'?'No device is waiting with that code.':'Could not connect. Check the internet.'))}
+function syncForget(id){const c=SYNC.cfg;c.devs=c.devs.filter(d=>d.id!==id);SYNC.cfg=c;try{SYNC.conns[id]&&SYNC.conns[id].close()}catch(e){}render()}
+setTimeout(()=>{try{SYNC.start()}catch(e){}},2500);
+
+/* ========== SHARE A CLASS WITH A CO-TEACHER ========== */
+function classShareUI(){const c=cls();if(!c)return;modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">👥 Share ${esc(c.name)}</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 12px">Give a co-teacher, adviser or substitute a copy of this class: students, parent contacts, grades and attendance. When they send it back, their new grades and attendance are added to yours.</p>
+  <div class="sheet-list"><button onclick="classSend()"><span>📲</span><b>Send now with a code</b><small>They choose “Receive a class” on their device</small></button>
+   <button onclick="deliver(new Blob([JSON.stringify({godensio:'teacher-desk-class',v:1,t:Date.now(),from:S.teacher||'',class:cls()})],{type:'application/json'}),cls().name+' - class.tdclass.json',false,true)"><span>💾</span><b>Save a class file</b><small>Send it by email or chat</small></button>
+   <button onclick="classReceiveUI()"><span>📥</span><b>Receive a class</b><small>From a code a co-teacher shows you</small></button>
+   <label class="sheet-btn"><span>📂</span><b>Open a class file</b><small>A .tdclass file from a co-teacher</small><input type="file" accept=".json,application/json" style="display:none" onchange="classOpenFile(this.files[0])"></label></div>`)}
+function classSend(){const c=cls();const code=Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+  const P=new Peer('godensio-tdc-'+code.toLowerCase(),Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}},window.GD_PEER_OPTS||{}));
+  modal(`<div class="sheet-h"><i></i></div><h2>Send ${esc(c.name)}</h2><p class="muted">Your co-teacher opens Classes → 👥 Share class → <b>Receive a class</b> and types:</p><div class="lv-code" style="text-align:center;color:var(--green);margin:10px 0">${code}</div><p class="small muted" id="csSt" style="text-align:center">Waiting…</p><button class="btn" style="width:100%" onclick="closeModal()">Close</button>`);
+  P.on('connection',cn=>{cn.on('open',()=>{cn.send({t:'class',p:{godensio:'teacher-desk-class',v:1,t:Date.now(),from:S.teacher||'',class:c}});const e=document.getElementById('csSt');if(e)e.innerHTML='✅ <b>Sent</b>';setTimeout(()=>{try{P.destroy()}catch(x){}},2000)})})}
+function classReceiveUI(){modal(`<div class="sheet-h"><i></i></div><h2>Receive a class</h2><input id="crCode" class="pl-code" maxlength="6" placeholder="CODE" style="text-align:center;font-size:30px;letter-spacing:.3em;text-transform:uppercase"><p class="small" id="crSt" style="min-height:18px;color:var(--red)"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="classReceive()">Receive</button></div>`)}
+function classReceive(){const code=(document.getElementById('crCode').value||'').toUpperCase().replace(/[^A-Z]/g,'');const st=m=>{const e=document.getElementById('crSt');if(e)e.textContent=m};if(code.length!==6){st('Type the 6-letter code');return}
+  const P=new Peer(undefined,Object.assign({debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}},window.GD_PEER_OPTS||{}));st('Connecting…');
+  P.on('open',()=>{const cn=P.connect('godensio-tdc-'+code.toLowerCase(),{reliable:true});cn.on('data',d=>{if(d&&d.t==='class'){try{P.destroy()}catch(e){}classMerge(d.p)}})});P.on('error',e=>st(e.type==='peer-unavailable'?'No class is being sent with that code.':'Could not connect.'))}
+async function classOpenFile(f){if(!f)return;try{const d=JSON.parse(await f.text());if(d.godensio!=='teacher-desk-class')throw 0;classMerge(d)}catch(e){toast('That is not a Teacher Desk class file')}}
+function classMerge(p){const x=p.class;if(!x||!x.id)return;let cur=S.classes.find(c=>c.id===x.id);let added=0;
+  if(!cur){S.classes.push(ensureClass(x));S.active=x.id;added=-1}
+  else{const ids=new Set(cur.students.map(s=>s.id));x.students.forEach(s=>{if(!ids.has(s.id)){cur.students.push(s);cur.seats.order.push(s.id);added++}else{const m=cur.students.find(y=>y.id===s.id);['parent','phone','email','rel','sid','sex','bday'].forEach(k=>{if(s[k]&&!m[k])m[k]=s[k]})}});
+    x.asg.forEach(a=>{if(!cur.asg.some(b=>b.id===a.id)){cur.asg.push(a);added++}cur.scores[a.id]=Object.assign({},x.scores[a.id]||{},cur.scores[a.id]||{})});
+    Object.entries(x.att||{}).forEach(([d,v])=>{cur.att[d]=Object.assign({},v,cur.att[d]||{})});Object.entries(x.beh||{}).forEach(([d,v])=>{cur.beh[d]=Object.assign({},v,cur.beh[d]||{})});
+    x.cats.forEach(k=>{if(!cur.cats.some(y=>y.id===k.id))cur.cats.push(k)})}
+  save();closeModal();lastView=null;go('classes');toast(added<0?`${x.name} added from ${p.from||'your co-teacher'}`:`${x.name} merged · ${added} new item${added===1?'':'s'}`)}
+
+/* ========== iPhone & iPad: install from Safari ========== */
+(function(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios)return;
+  const h=document.head;[['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-status-bar-style','black-translucent'],['apple-mobile-web-app-title','Teacher Desk']].forEach(([n,c])=>{const m=document.createElement('meta');m.name=n;m.content=c;h.appendChild(m)});
+  if(location.protocol==='https:'&&!window.claude){const l=document.createElement('link');l.rel='apple-touch-icon';l.href='icons/icon-192.png';h.appendChild(l)}
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(!standalone&&location.protocol==='https:'&&!window.claude&&!/^#(join|practice|parent|hw)/.test(location.hash)){setTimeout(()=>{try{if(localStorage.getItem('td-ios-tip'))return;localStorage.setItem('td-ios-tip','1')}catch(e){}
+    const d=document.createElement('div');d.className='ios-tip';d.innerHTML=`<b>Install Teacher Desk</b><span>Tap <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg> Share, then <b>Add to Home Screen</b>. It works offline like an app.</span><button aria-label="Close" onclick="this.parentNode.remove()">✕</button>`;document.body.appendChild(d)},6000)}})();
+
 /* ========== MOVE TO ANOTHER DEVICE ========== */
 const MV={code:'',peer:null,inc:true};
 const b64OfBlob=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=j;f.readAsDataURL(b)});
@@ -3839,6 +4399,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
   sp.className='ripple';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
 window.addEventListener('scroll',()=>document.getElementById('top').classList.toggle('scrolled',scrollY>4),{passive:true});
 document.body.dataset.prog='teacher';Look.apply(false);lastJSON=stateJSON();
+if(!/^#(practice|parent|join|play)/.test(location.hash))Lock.show();
 if(/^#practice=/.test(location.hash)){window.PLAYMODE='practice';practiceBoot()}
 else if(/^#parent=/.test(location.hash)){window.PLAYMODE='practice';parentBoot()}
 else if(/^#(join|play)(-[a-z]{4})?$/i.test(location.hash)){window.PLAYMODE=true;const m=location.hash.match(/-([a-z]{4})$/i);playBoot();if(m){PLAY.code=m[1].toUpperCase();playDraw()}}
