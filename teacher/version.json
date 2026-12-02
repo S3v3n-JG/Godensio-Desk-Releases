@@ -1,0 +1,16 @@
+{
+ "version": "1.1.0",
+ "date": "2026-12-03",
+ "notes": [
+  "Report cards",
+  "Move to another device",
+  "Seat-plan attendance",
+  "Live quiz teams, leaderboard and practice-at-home",
+  "Scanned books and photos in quiz import",
+  "Parent progress pages",
+  "Reminders",
+  "Filipino, Español, Français, Português, Deutsch"
+ ],
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-v1.1.0/Teacher-Desk.apk",
+ "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
+}

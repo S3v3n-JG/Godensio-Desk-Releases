@@ -16,6 +16,15 @@ Get the newest version from **[Releases](https://github.com/S3v3n-JG/Godensio-De
 
 Every desk is free for 7 days. After that you need an access token: email plug.in.your.charger@gmail.com with the device code the app shows you.
 
+## Teacher Desk
+
+Lessons, quizzes, grades, attendance and report cards for teachers. Free.
+
+- **Use it in the browser:** https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/ (install it from the browser menu; it works offline)
+- **Android:** `Teacher-Desk.apk` from the [Teacher Desk release](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-v1.1.0)
+
+Teacher Desk checks `teacher/version.json` for updates. To release a new version: put the new files in `teacher/`, create a Release tagged `teacher-vX.Y.Z` with `Teacher-Desk.apk` (do not mark it as the latest release, so Godensio Desk downloads keep working), then raise `version` and the `apk` link in `teacher/version.json`.
+
 ## Updates
 
 The app checks for a new version each time it opens. When one is out, an **Update available** button appears at the top. You can also check any time: open the **Library** (books icon) → **Updates** → **Check for updates**, press ⌘K (Ctrl+K) → **Check for updates**, or use Help → Check for updates in the Mac and Windows app.
