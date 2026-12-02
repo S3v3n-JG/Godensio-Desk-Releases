@@ -1,7 +1,8 @@
 {
- "version": "1.2.0",
+ "version": "1.2.1",
  "date": "2026-12-03",
  "notes": [
+  "New hand-drawn icons with live badges (today’s date, attendance, students at risk)",
   "DepEd grading (DO 15, s. 2026), class record, SF2, SF9 / Form 138, DLP and weekly DLL",
   "App lock with PIN, fingerprint or face",
   "Live exam mode: shuffled per student, timed, leave-screen warnings",

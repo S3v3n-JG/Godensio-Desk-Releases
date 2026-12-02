@@ -938,7 +938,7 @@ html[data-theme=dark] .at,html[data-theme=dark] .hc-empty{background:rgba(255,25
 .pl-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:var(--soft);font-weight:600}.pl-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .dock{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:6px auto 0;padding:12px 16px 10px;width:max-content;max-width:100%;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gline);box-shadow:var(--gshadow)}
 .dk{--s:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0 2px;font:inherit;color:var(--ink);cursor:pointer}
-.dk .app-ic{transform:scale(var(--s));transform-origin:bottom center;transition:transform .15s ease-out}
+
 .dk-t{font-size:11.5px;font-weight:700;white-space:nowrap;transform:translateY(calc((var(--s) - 1)*-30px));transition:transform .15s ease-out}
 @media(max-width:900px){.home-grid2{grid-template-columns:1fr}}
 @media(max-width:760px){.sky-hero{padding:18px 16px 14px;border-radius:24px}.sh-rings{width:100%;justify-content:space-between}.hring{flex:1;padding:8px 4px}.hring .ring{width:64px;height:64px}.sky{width:90%;opacity:.6}
@@ -1012,6 +1012,20 @@ html[data-theme=dark] .lk-card{background:rgba(30,30,32,.92);color:#fff}.lk-card
 .tr-svg{width:100%;height:auto;color:var(--ink)}.tr-leg{display:flex;gap:14px;margin:8px 0;font-size:13px;font-weight:600;color:var(--soft)}.tr-leg i{display:inline-block;width:14px;height:4px;border-radius:4px;margin-right:6px;vertical-align:middle}
 .ios-tip{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:900;display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(28,28,30,.94);color:#fff;font-size:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);animation:pop2 .45s var(--spring) both}
 .ios-tip span{flex:1}.ios-tip b{display:block}.ios-tip svg{vertical-align:-3px}.ios-tip button{border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
+/* ===== Teacher Desk icon tiles ===== */
+.tdi{--a:#1aa37f;--b:#0e6e57;position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(155deg,var(--a) 0%,var(--b) 100%);
+  box-shadow:0 10px 18px -10px var(--b),0 2px 4px -1px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.12);overflow:visible;transform:scale(var(--s,1));transform-origin:bottom center;transition:transform .15s ease-out}
+.tdi::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 60%);pointer-events:none}
+.tdi::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.tdi svg{position:relative;width:34px;height:34px;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.22))}
+.g-green{--a:#4fd68f;--b:#14805e}.g-blue{--a:#62a8ff;--b:#1b5fd1}.g-teal{--a:#3ccbbf;--b:#0f7f86}.g-orange{--a:#ffb65c;--b:#e2661b}.g-violet{--a:#9b8cff;--b:#5b3fd6}.g-red{--a:#ff8a7a;--b:#d7342b}
+.g-sky{--a:#5fd1ff;--b:#1689c9}.g-purple{--a:#cf8bff;--b:#8a3fd1}.g-gold{--a:#ffd95a;--b:#e29a06}.g-pink{--a:#ff8fc7;--b:#d43f86}.g-coral{--a:#ff9f80;--b:#e2533c}.g-indigo{--a:#8a9cff;--b:#3b4fc7}
+.tdi-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff3b30;color:#fff;font:800 11px/20px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--card,#fff),0 3px 6px rgba(0,0,0,.25)}
+.tdi-live{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#34c759;box-shadow:0 0 0 2px var(--card,#fff);animation:pulseDot 1.6s ease-out infinite}
+.dk .tdi{transform:scale(var(--s))}.dk-t{font-size:11.5px;font-weight:650;letter-spacing:.01em;color:var(--ink);opacity:.85}
+.dock{gap:10px;padding:14px 18px 10px;border-radius:30px}
+@media(max-width:760px){.tdi{width:52px;height:52px;border-radius:15px}.tdi svg{width:32px;height:32px}}
+html[data-theme=dark] .tdi-badge,html[data-theme=dark] .tdi-live{box-shadow:0 0 0 2px #1c1c1e}
 /* ===== reminders ===== */
 .rem-b{position:relative}.rem-b i{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:800;display:grid;place-items:center}
 .rem-list{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow:auto}.rem{display:grid;grid-template-columns:110px 1fr;gap:0 12px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--gline);background:var(--card,#fff);font:inherit;color:var(--ink);cursor:pointer}
@@ -1239,7 +1253,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.2.0';
+const TD_VERSION='1.2.1';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1729,6 +1743,23 @@ function renderTop(){
 }
 
 /* ========== HOME ========== */
+/* ========== TEACHER DESK ICON SET: one drawn style for every tool (white line art on glossy tiles) ========== */
+const TDI=(()=>{const W='#fff',F='rgba(255,255,255,.28)',sw='stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  const s=b=>`<svg viewBox="0 0 32 32" aria-hidden="true">${b}</svg>`;
+  return{
+  attendance:()=>s(`<rect x="7" y="6" width="18" height="22" rx="3.5" fill="${F}" ${sw}/><rect x="11.5" y="3.5" width="9" height="5" rx="2" fill="${W}"/><path d="M11.5 17.5l3.2 3.2 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),
+  grades:()=>s(`<path d="M5 26.5h22" ${sw}/><rect x="7" y="17" width="4.4" height="8" rx="1.6" fill="${W}" opacity=".7"/><rect x="13.8" y="12" width="4.4" height="13" rx="1.6" fill="${W}" opacity=".85"/><rect x="20.6" y="6.5" width="4.4" height="18.5" rx="1.6" fill="${W}"/><path d="M7.5 12.5l6-4 4 2.5 6.5-5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 3"/>`),
+  lessons:()=>s(`<path d="M16 9.5C12.5 7 8 6.6 4.5 7.6v17c3.5-1 8-.6 11.5 2 3.5-2.6 8-3 11.5-2v-17C24 6.6 19.5 7 16 9.5z" fill="${F}" ${sw}/><path d="M16 9.5v17" ${sw}/><path d="M20.5 7.3v7l2.2-1.6 2.2 1.6V7.1" fill="${W}"/>`),
+  quizzes:()=>s(`<rect x="7.5" y="4.5" width="17" height="23" rx="3.5" fill="${F}" ${sw}/><path d="M13 12.6a3.1 3.1 0 1 1 4.6 2.7c-1 .6-1.6 1.2-1.6 2.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22.2" r="1.7" fill="${W}"/>`),
+  live:()=>s(`<rect x="6" y="5" width="13" height="22" rx="3.2" fill="${F}" ${sw}/><rect x="8.8" y="10" width="3.2" height="3.2" rx=".9" fill="${W}"/><rect x="13" y="10" width="3.2" height="3.2" rx=".9" fill="${W}" opacity=".7"/><rect x="8.8" y="14.4" width="3.2" height="3.2" rx=".9" fill="${W}" opacity=".7"/><rect x="13" y="14.4" width="3.2" height="3.2" rx=".9" fill="${W}"/><path d="M22.5 12.5a5 5 0 0 1 0 7M25.5 9.5a9 9 0 0 1 0 13" ${sw} fill="none"/>`),
+  calendar:()=>{const d=new Date();return s(`<rect x="5.5" y="6.5" width="21" height="20.5" rx="4" fill="${W}"/><path d="M5.5 10.5a4 4 0 0 1 4-4h13a4 4 0 0 1 4 4v1.8h-21z" fill="rgba(0,0,0,.16)"/><path d="M11 4.5v4M21 4.5v4" ${sw}/><text x="16" y="24" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="10.5" fill="#e0453a">${d.getDate()}</text><text x="16" y="11.2" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="4.2" letter-spacing=".4" fill="#fff">${d.toLocaleDateString(undefined,{month:'short'}).toUpperCase().replace('.','')}</text>`)},
+  students:()=>s(`<circle cx="21.5" cy="11.5" r="3.4" fill="${W}" opacity=".55"/><path d="M16.5 25c.4-4 2.4-6.6 5-6.6s4.6 2.6 5 6.6" fill="${W}" opacity=".55"/><circle cx="12.5" cy="11" r="4.2" fill="${W}"/><path d="M5 26.5c.5-5 3.4-8.4 7.5-8.4s7 3.4 7.5 8.4z" fill="${W}"/>`),
+  rubrics:()=>s(`<rect x="4.5" y="5.5" width="23" height="21" rx="4" fill="${F}" ${sw}/>${[11,16,21].map((y,r)=>`<path d="M8.5 ${y}h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`+[0,1,2].map(c=>`<circle cx="${16.5+c*3.8}" cy="${y}" r="1.55" fill="${W}" opacity="${c<3-r?1:.3}"/>`).join('')).join('')}`),
+  tools:()=>s(`<path d="M8 25L20.5 12.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M18.6 10.6l3.8 3.8" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M24 4.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM12 6l.7 1.6 1.6.7-1.6.7L12 10.6l-.7-1.6-1.6-.7 1.6-.7zM26 17l.6 1.4 1.4.6-1.4.6L26 21l-.6-1.4-1.4-.6 1.4-.6z" fill="${W}"/>`),
+  parents:()=>s(`<path d="M4.5 15.5L16 6l11.5 9.5" fill="none" ${sw}/><path d="M8 13.5V27h16V13.5" fill="${F}" ${sw}/><path d="M16 24.2c-3.6-2.4-5-4-5-5.9 0-1.5 1.1-2.6 2.5-2.6 1 0 1.9.6 2.5 1.5.6-.9 1.5-1.5 2.5-1.5 1.4 0 2.5 1.1 2.5 2.6 0 1.9-1.4 3.5-5 5.9z" fill="${W}"/>`),
+  syllabus:()=>s(`<path d="M7.5 24.5c5 0 3-9 9-9s4-8 8.5-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 3.6"/><circle cx="7.5" cy="24.5" r="2.6" fill="${W}"/><path d="M25 4v9" ${sw}/><path d="M25 4.3h-6.5l1.6 2.4-1.6 2.4H25z" fill="${W}"/><circle cx="16.5" cy="15.5" r="1.8" fill="${W}" opacity=".7"/>`),
+  rewards:()=>s(`<path d="M11 4.5h10l-2.4 7h-5.2z" fill="${W}" opacity=".55"/><circle cx="16" cy="19" r="8" fill="${F}" ${sw}/><path d="M16 14.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="${W}"/>`)}})();
+
 function vHome(){
   const c=cls();const h=new Date().getHours();const T=today();
   const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
@@ -1809,8 +1840,11 @@ function vHome(){
     pulse=`<section class="hc hc-pulse"><div class="hc-h"><h2>Class pulse</h2><div class="seg"><button class="${pm==='grades'?'on':''}" onclick="S.sel.pulse='grades';render()">Grades</button><button class="${pm==='att'?'on':''}" onclick="S.sel.pulse='att';render()">Today</button></div></div>
       <div class="pulse">${bub}</div><div class="pl-leg">${Object.entries(cnt).map(([l,[n,col]])=>`<span><i style="background:${col}"></i>${n} ${esc(l)}</span>`).join('')}</div></section>`}
   /* the dock */
-  const D=[["go('attendance')",'✅','green','Attendance'],["go('grades')",'📊','blue','Gradebook'],["go('lessons')",'📘','green','Lessons'],["go('quizzes')",'✏️','orange','Quizzes'],["S.sel.tool='game';go('tools')",'📱','green','Live Quiz'],["go('calendar')",'📅','red','Calendar'],["go('classes')",'👩‍🏫','blue','Students'],["go('rubrics')",'🧾','purple','Rubrics'],["go('tools')",'🎲','yellow','Class Tools'],["go('messages')",'💌','red','Parents'],["go('syllabus')",'🗓️','blue','Syllabus']];
-  const dock=`<nav class="dock" id="hDock" aria-label="Tools">${D.map(([on,ic,col,t])=>`<button class="dk" onclick="${on}"><span class="app-ic c-${col}">${ic}</span><span class="dk-t">${t}</span></button>`).join('')}</nav>`;
+  const riskN=c?c.students.map(s=>predict(c,s)).filter(p=>p.status==='risk').length:0,liveOn=(typeof LV!=='undefined'&&LV.on)||(typeof EXM!=='undefined'&&EXM.on);
+  const D=[["go('attendance')",'attendance','g-green','Attendance',c&&isSchool&&!attTaken&&c.students.length?'!':''],["go('grades')",'grades','g-blue','Gradebook',riskN?String(riskN):''],["go('lessons')",'lessons','g-teal','Lessons',''],["go('quizzes')",'quizzes','g-orange','Quizzes',''],
+    ["S.sel.tool='game';go('tools')",'live','g-violet','Live Quiz',liveOn?'live':''],["go('calendar')",'calendar','g-red','Calendar',''],["go('classes')",'students','g-sky','Students',''],["go('rubrics')",'rubrics','g-purple','Rubrics',''],
+    ["S.sel.tool='rewards';go('tools')",'rewards','g-gold','Rewards',''],["go('tools')",'tools','g-pink','Class Tools',''],["go('messages')",'parents','g-coral','Parents',''],["go('syllabus')",'syllabus','g-indigo','Syllabus','']];
+  const dock=`<nav class="dock" id="hDock" aria-label="Tools">${D.map(([on,ic,col,t,bd])=>`<button class="dk" onclick="${on}" title="${t}"><span class="tdi ${col}">${TDI[ic]()}${bd==='live'?'<i class="tdi-live"></i>':bd?`<i class="tdi-badge">${bd}</i>`:''}</span><span class="dk-t">${t}</span></button>`).join('')}</nav>`;
   setTimeout(homeWire,0);
   return `${hero}<div class="home-grid2">${stack}${pulse||`<section class="hc hc-pulse"><div class="hc-h"><h2>Class pulse</h2></div><div class="hc-empty">Add students to see your class at a glance.</div></section>`}</div>${dock}`;
 }
