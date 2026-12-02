@@ -21,9 +21,9 @@ Every desk is free for 7 days. After that you need an access token: email plug.i
 Lessons, quizzes, grades, attendance and report cards for teachers. Free.
 
 - **Use it in the browser:** https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/ (install it from the browser menu; it works offline)
-- **Android:** `Teacher-Desk.apk` from the [Teacher Desk release](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-v1.1.0)
+- **Android:** [Teacher-Desk.apk](https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk)
 
-Teacher Desk checks `teacher/version.json` for updates. To release a new version: put the new files in `teacher/`, create a Release tagged `teacher-vX.Y.Z` with `Teacher-Desk.apk` (do not mark it as the latest release, so Godensio Desk downloads keep working), then raise `version` and the `apk` link in `teacher/version.json`.
+Teacher Desk checks `teacher/version.json` for updates. To release a new version: put the new files in `teacher/` and the new app in `teacher/download/Teacher-Desk.apk`, then raise `version` in `teacher/version.json`.
 
 ## Updates
 
