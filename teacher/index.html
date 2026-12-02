@@ -1161,7 +1161,7 @@ body.play-mode main{max-width:640px;padding:20px 14px}
     if(e.key==='Tab'){const m=document.getElementById('modal');if(m&&m.classList.contains('on')){const F=[...m.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]')].filter(x=>x.offsetParent&&!x.disabled);if(!F.length)return;
       if(e.shiftKey&&document.activeElement===F[0]){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&document.activeElement===F[F.length-1]){e.preventDefault();F[0].focus()}}}})})();
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.1.0';
+const TD_VERSION='1.1.1';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -3280,7 +3280,9 @@ const PEERNS=(()=>{if(typeof RTCPeerConnection==='undefined'||!window.Peer)retur
       peer.on('error',e=>{if(e&&e.type==='peer-unavailable'){if(!opened)fail(e,'nohost');else{hostPres=null;fire();setTimeout(connect,2500)}}else fail(e)});
       setTimeout(()=>fail(null,'timeout'),15000)}})}}})();
 const liveNS=()=>ROOMNS||PEERNS;
-function liveLink(){return location.protocol==='file:'||/androidplatform\.net$/.test(location.hostname)?null:location.href.split('#')[0]+'#join-'+LV.code}
+const TD_WEB='https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/';
+const webBase=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude?location.href.split('#')[0]:TD_WEB;
+function liveLink(){return webBase()+'#join-'+LV.code}
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({scalable:true,margin:2})}catch(e){return''}}
 
 const TEAMS=[['Red','#ff3b30'],['Blue','#0a84ff'],['Yellow','#e5a90b'],['Green','#34c759']];
@@ -3407,7 +3409,7 @@ function pick(j){if(picked!=null)return;picked=j;const q=D.qs[order[i]],B=app.qu
   const y=j===q.c;if(y)ok++;document.getElementById('fb').innerHTML='<div class="fb '+(y?'y':'n')+'">'+(y?'🎉 Correct!':'Not quite. The answer is '+String.fromCharCode(65+q.c)+'. '+esc(q.o[q.c]))+'</div><button class="btn" onclick="next()">'+(i+1>=order.length?'See my score':'Next →')+'</button>'}
 function done(){const p=Math.round(ok/order.length*100);app.innerHTML='<div class="card c"><div class="big">'+(p>=90?'🏆':p>=70?'🌟':p>=50?'💪':'📖')+'</div><h1>'+(p>=90?'Amazing!':p>=70?'Great job!':p>=50?'Good effort!':'Keep practising!')+'</h1><div class="sc">'+ok+' / '+order.length+'</div><p>'+p+'% correct</p><button class="btn" onclick="start();next()">Try again</button> <button class="btn g" onclick="intro()">Back to start</button></div>'}
 start();<\/script></body></html>`}
-async function practiceLink(q){if(!window.CompressionStream)return null;const base=liveLink&&location.protocol.startsWith('http')&&!/androidplatform\.net$/.test(location.hostname)&&!ROOMNS?location.href.split('#')[0]:null;if(!base)return null;
+async function practiceLink(q){if(!window.CompressionStream||ROOMNS)return null;const base=webBase();
   const raw=new TextEncoder().encode(JSON.stringify({t:q.title,qs:liveQs(q)}));const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());
   let b='';buf.forEach(x=>b+=String.fromCharCode(x));return base+'#practice='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function practiceDialog(qid){const q=getObj('quiz',qid)||curQ();if(!q)return;const n=liveQs(q).length;if(!n){toast('Practice needs multiple-choice or true/false questions');return}
@@ -3489,7 +3491,7 @@ document.getElementById('app').innerHTML='<div class="hero"><div><div class="k">
 +'<div class="c"><h2>From '+e(D.teacher||'the teacher')+'</h2><div class="com">'+e(D.com)+'</div>'+(D.temail?'<a class="btn" href="mailto:'+e(D.temail)+'?subject='+encodeURIComponent('About '+D.name)+'">✉️ Contact the teacher</a>':'')+'</div>'
 +'<div class="foot">This page is a snapshot from '+e(D.date)+'. Made with Godensio Teacher Desk.</div>';
 <\/script></body></html>`}
-async function parentLink(D){const base=location.protocol.startsWith('http')&&!/androidplatform\.net$/.test(location.hostname)&&!ROOMNS?location.href.split('#')[0]:null;if(!base||!window.CompressionStream)return null;
+async function parentLink(D){if(ROOMNS||!window.CompressionStream)return null;const base=webBase();
   const cs=new Blob([new TextEncoder().encode(JSON.stringify(D))]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());let b='';buf.forEach(x=>b+=String.fromCharCode(x));
   return base+'#parent='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function parentBoot(){try{const h=location.hash.slice(8).replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(h),c=>c.charCodeAt(0));

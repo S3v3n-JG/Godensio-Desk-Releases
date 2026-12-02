@@ -1,7 +1,9 @@
 {
- "version": "1.1.0",
+ "version": "1.1.1",
  "date": "2026-12-03",
  "notes": [
+  "Live quiz QR code now works from the Android app too",
+  "Practice and parent links open the Teacher Desk website",
   "Report cards",
   "Move to another device",
   "Seat-plan attendance",
