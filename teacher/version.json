@@ -1,17 +1,16 @@
 {
- "version": "1.2.1",
+ "version": "1.2.2",
  "date": "2026-12-03",
  "notes": [
+  "Matching icons across the app: bottom bar, More menu, tabs and reminder cards",
+  "More menu is now a grid of tiles",
+  "Teacher/Office switch uses the new icons",
   "New hand-drawn icons with live badges (today’s date, attendance, students at risk)",
   "DepEd grading (DO 15, s. 2026), class record, SF2, SF9 / Form 138, DLP and weekly DLL",
   "App lock with PIN, fingerprint or face",
   "Live exam mode: shuffled per student, timed, leave-screen warnings",
   "Pictures, put-in-order, polls and typed answers in quizzes",
-  "Item analysis of quiz results",
-  "Homework hand-in with photos and automatic marking",
-  "Rewards board, certificates and printables",
-  "Trends over the year",
-  "Linked devices sync automatically; share a class with a co-teacher"
+  "Item analysis of quiz results"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"

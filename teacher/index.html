@@ -1026,6 +1026,16 @@ html[data-theme=dark] .lk-card{background:rgba(30,30,32,.92);color:#fff}.lk-card
 .dock{gap:10px;padding:14px 18px 10px;border-radius:30px}
 @media(max-width:760px){.tdi{width:52px;height:52px;border-radius:15px}.tdi svg{width:32px;height:32px}}
 html[data-theme=dark] .tdi-badge,html[data-theme=dark] .tdi-live{box-shadow:0 0 0 2px #1c1c1e}
+/* ===== line icons & small tiles ===== */
+.mi{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:6px}.tab .mi,.seg .mi{opacity:.75}.tab.on .mi,.seg .on .mi{opacity:1;color:var(--green)}
+.tdi.tdi-s{width:40px;height:40px;border-radius:12px}.tdi.tdi-s svg{width:26px;height:26px}.g-gray{--a:#a7b0bb;--b:#5f6b78}
+.stk-ic .tdi.tdi-s{width:48px;height:48px;border-radius:14px}.stk-ic .tdi.tdi-s svg{width:30px;height:30px}
+.pi .tdi.tdi-s{width:26px;height:26px;border-radius:8px}.pi .tdi.tdi-s svg{width:18px;height:18px}.pi{display:inline-flex}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.more-grid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:1px solid var(--gline);border-radius:18px;background:var(--card,#fff);font:inherit;color:var(--ink);cursor:pointer;transition:transform .2s var(--spring)}
+.more-grid button:active{transform:scale(.95)}.more-grid b{font-size:13px;font-weight:650}.more-grid .tdi.tdi-s{width:48px;height:48px;border-radius:14px}.more-grid .tdi.tdi-s svg{width:30px;height:30px}
+.sheet-list span .mi{margin:0;width:22px;height:22px;color:var(--green)}.sheet-list span.cs-on{background:var(--green2)}
+#tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px}#tabbar .tb-ic{display:grid;place-items:center;width:44px;height:28px;border-radius:999px;transition:background .25s,color .25s}
+#tabbar .tb-ic .mi{margin:0;width:22px;height:22px}#tabbar button.on .tb-ic{background:var(--green2);color:var(--green)}#tabbar button.on .tb-l{color:var(--green);font-weight:750}#tabbar button span.tb-l{font-size:11px;line-height:1.2}
 /* ===== reminders ===== */
 .rem-b{position:relative}.rem-b i{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:800;display:grid;place-items:center}
 .rem-list{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow:auto}.rem{display:grid;grid-template-columns:110px 1fr;gap:0 12px;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--gline);background:var(--card,#fff);font:inherit;color:var(--ink);cursor:pointer}
@@ -1253,7 +1263,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.2.1';
+const TD_VERSION='1.2.2';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1650,7 +1660,7 @@ const GLib=(()=>{
 /* ========== UI helpers ========== */
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
 function modal(h){const m=document.getElementById('modal');if(!m.classList.contains('on'))window._mFocus=document.activeElement;document.getElementById('mbox').innerHTML=h;m.classList.add('on');
-  const t=m.querySelector('h2');m.setAttribute('aria-label',t?t.textContent.trim():'Dialog');setTimeout(()=>{if(m.contains(document.activeElement))return;const f=m.querySelector('input:not([type=hidden]):not([type=file]),select,textarea,button.pri,button');if(f&&!matchMedia('(pointer:coarse)').matches)try{f.focus({preventScroll:true})}catch(e){}},60)}
+  const t=m.querySelector('h2');m.setAttribute('aria-label',t?t.textContent.trim():'Dialog');setTimeout(()=>{if(m.contains(document.activeElement))return;const f=m.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea');if(f&&!matchMedia('(pointer:coarse)').matches)try{f.focus({preventScroll:true})}catch(e){}},60)}
 function closeModal(){document.getElementById('modal').classList.remove('on');const f=window._mFocus;window._mFocus=null;if(f&&f.isConnected)try{f.focus({preventScroll:true})}catch(e){}}
 function confirmBox(msg,yes){window._yes=yes;modal(`<h2>${esc(msg)}</h2><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" style="background:var(--red);border-color:var(--red)" onclick="closeModal();window._yes()">Delete</button></div>`)}
 function go(v){S.view=v;save();render();window.scrollTo(0,0)}
@@ -1712,18 +1722,19 @@ const IC={
 };
 const GD_LOGO=`<svg class="gd-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gdT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9478"/><stop offset="1" stop-color="#1b463b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#gdT)"/><path class="gd-arc" d="M46.16 13.88 A23 23 0 1 0 55.00 32.00" fill="none" stroke="#f3eee2" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f5b63f" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.10" x2="54.69" y2="18.90"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g><g class="gd-needle"><rect x="31" y="29.2" width="17" height="5.6" rx="1.2" fill="#f5b63f"/><rect x="31" y="29.2" width="3.4" height="5.6" rx="1" fill="#e5674f"/><path d="M48 29.2 L55.6 32 L48 34.8 Z" fill="#f3d9b1"/><path d="M53 31.1 L55.6 32 L53 32.9 Z" fill="#2b2b2b"/></g><circle cx="32" cy="32" r="4.2" fill="#f3eee2"/></svg>`;
 const VIEWS={home:'Home',lessons:'Lesson Planner',syllabus:'Syllabus Builder',calendar:'Timetable & Calendar',quizzes:'Quiz & Worksheet Maker',grades:'Gradebook',attendance:'Attendance & Behavior',rubrics:'Rubrics & Grading',tools:'Classroom Tools',messages:'Parent Messages',library:'Library',classes:'Classes & Students',settings:'Settings'};
-const TABS=[['home','⌂','Home'],['lessons','📘','Lessons'],['grades','📊','Grades'],['attendance','✅','Attendance'],['more','☰','More']];
+const TABS=[['home','home','Home'],['lessons','lessons','Lessons'],['grades','grades','Grades'],['attendance','attendance','Attendance'],['more','more','More']];
 function renderTabs(){
   const more=!['home','lessons','grades','attendance'].includes(S.view);
-  document.getElementById('tabbar').innerHTML=TABS.map(([k,ic,n])=>`<button class="${(k===S.view||(k==='more'&&more))?'on':''}" onclick="${k==='more'?'moreSheet()':`go('${k}')`}"><span>${k==='home'?IC.home:ic}</span>${n}</button>`).join('');
+  document.getElementById('tabbar').innerHTML=TABS.map(([k,ic,n])=>`<button class="${(k===S.view||(k==='more'&&more))?'on':''}" onclick="${k==='more'?'moreSheet()':`go('${k}')`}"><span class="tb-ic">${MI(ic)}</span><span class="tb-l">${n}</span></button>`).join('');
 }
 function classSheet(){
   const c=cls();
-  modal(`<div class="sheet-h"><i></i></div><h2>Switch class</h2><div class="sheet-list">${S.classes.map(x=>`<button onclick="closeModal();setActive('${x.id}')" style="${c&&x.id===c.id?'border-color:var(--green);background:#fff':''}"><span>${c&&x.id===c.id?'✓':'👩‍🏫'}</span><b>${esc(x.name)}</b><small>${esc(x.subject||'')}${x.grade?' · Grade '+esc(x.grade):''} · ${x.students.length} students</small></button>`).join('')}<button onclick="closeModal();newClassDialog()"><span>＋</span><b>New class</b><small>Add a class and its students</small></button></div>`);
+  modal(`<div class="sheet-h"><i></i></div><h2>Switch class</h2><div class="sheet-list">${S.classes.map(x=>`<button onclick="closeModal();setActive('${x.id}')" style="${c&&x.id===c.id?'border-color:var(--green);background:#fff':''}"><span class="${c&&x.id===c.id?'cs-on':''}">${c&&x.id===c.id?MI('check'):esc(x.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><b>${esc(x.name)}</b><small>${esc(x.subject||'')}${x.grade?' · Grade '+esc(x.grade):''} · ${x.students.length} students</small></button>`).join('')}<button onclick="closeModal();newClassDialog()"><span>${MI('plus')}</span><b>New class</b><small>Add a class and its students</small></button></div>`);
 }
 function moreSheet(){
-  const it=[['calendar','📅','Timetable & Calendar'],['syllabus','🗓️','Syllabus Builder'],['library','📚','Library'],['quizzes','✏️','Quiz & Worksheet Maker'],['rubrics','🧾','Rubrics & Grading'],['tools','🎲','Classroom Tools'],['messages','💌','Parent Messages'],['classes','👩‍🏫','Classes & Students'],['settings','⚙️','Settings']];
-  modal(`<div class="sheet-h"><i></i></div><h2>More</h2><div class="sheet-list"><button onclick="classSheet()"><span>🔁</span><b>Switch class</b><small>Now: ${esc(cls()?.name||'none')}</small></button>${it.map(([k,ic,n])=>`<button onclick="closeModal();go('${k}')"><span>${ic}</span><b>${n}</b></button>`).join('')}<button onclick="closeModal();newClassDialog()"><span>＋</span><b>New class</b></button></div>`);
+  const it=[['quizzes','quizzes','g-orange','Quizzes'],['calendar','calendar','g-red','Calendar'],['classes','students','g-sky','Students'],['rubrics','rubrics','g-purple','Rubrics'],['tools','tools','g-pink','Class Tools'],['messages','parents','g-coral','Parents'],['syllabus','syllabus','g-indigo','Syllabus'],['library','lessons','g-teal','Library'],['settings','','g-gray','Settings']];
+  modal(`<div class="sheet-h"><i></i></div><h2>More</h2><div class="more-grid">${it.map(([k,ic,col,n])=>`<button onclick="closeModal();go('${k}')">${ic?TILE(ic,col):`<span class="tdi tdi-s ${col}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 5v3.5M16 23.5V27M5 16h3.5M23.5 16H27M8.2 8.2l2.5 2.5M21.3 21.3l2.5 2.5M8.2 23.8l2.5-2.5M21.3 10.7l2.5-2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>`}<b>${n}</b></button>`).join('')}</div>
+   <div class="sheet-list" style="margin-top:12px"><button onclick="classSheet()"><span>${MI('switch')}</span><b>Switch class</b><small>Now: ${esc(cls()?.name||'none')}</small></button><button onclick="closeModal();newClassDialog()"><span>${MI('plus')}</span><b>New class</b><small>Add a class and its students</small></button></div>`);
 }
 function renderTop(){
   renderTabs();
@@ -1732,7 +1743,7 @@ function renderTop(){
   document.getElementById('top').innerHTML=`
    <div class="brand" onclick="switchProg('teacher');go('home')" title="Teacher Desk home">${GD_LOGO}<div class="brand-txt"><b>GODENSIO</b><span>${PROG==='office'?'Office Desk':'Teacher Desk'+(S.view!=='home'?' · '+esc(VIEWS[S.view]||''):'')}</span></div></div>
    <div class="spacer"></div>
-   ${Office.src?`<div class="prog" role="tablist" aria-label="Program"><button role="tab" class="${PROG==='teacher'?'on':''}" onclick="switchProg('teacher')"><span class="pi pi-t">📘</span><b>Teacher<span class="d-only"> Desk</span></b></button><button role="tab" class="${PROG==='office'?'on':''}" onclick="switchProg('office')"><span class="pi pi-o">🗂️</span><b>Office<span class="d-only"> Desk</span></b></button><i class="prog-pill"></i></div><div class="spacer"></div>`:''}
+   ${Office.src?`<div class="prog" role="tablist" aria-label="Program"><button role="tab" class="${PROG==='teacher'?'on':''}" onclick="switchProg('teacher')"><span class="pi">${TILE('lessons','g-green')}</span><b>Teacher<span class="d-only"> Desk</span></b></button><button role="tab" class="${PROG==='office'?'on':''}" onclick="switchProg('office')"><span class="pi"><span class="tdi tdi-s g-violet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10a3 3 0 0 1 3-3h5l2.5 2.5H24a3 3 0 0 1 3 3V23a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 17h12M10 21h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span></span><b>Office<span class="d-only"> Desk</span></b></button><i class="prog-pill"></i></div><div class="spacer"></div>`:''}
    ${S.view!=='home'&&PROG==='teacher'?`<button class="tb-btn d-only" onclick="go('home')" title="Teacher Desk home">${IC.home}<span>Home</span></button>`:''}
    ${PROG==='office'?'':`<select onchange="if(this.value==='__new'){this.value='${c?c.id:''}';newClassDialog()}else setActive(this.value)" title="Current class">${S.classes.map(x=>`<option value="${x.id}"${c&&x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">＋ New class…</option></select>`}
    ${PROG==='teacher'?`<button class="tb-btn icon d-only" id="undoBtn" title="Undo (⌘Z / Ctrl+Z)" aria-label="Undo" onclick="undo()" ${UNDO.length?'':'disabled'}>${IC.undo}</button><button class="tb-btn icon d-only" title="Redo (⇧⌘Z / Ctrl+Y)" aria-label="Redo" onclick="redo()">${IC.redo}</button>`:''}
@@ -1760,6 +1771,35 @@ const TDI=(()=>{const W='#fff',F='rgba(255,255,255,.28)',sw='stroke="#fff" strok
   syllabus:()=>s(`<path d="M7.5 24.5c5 0 3-9 9-9s4-8 8.5-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 3.6"/><circle cx="7.5" cy="24.5" r="2.6" fill="${W}"/><path d="M25 4v9" ${sw}/><path d="M25 4.3h-6.5l1.6 2.4-1.6 2.4H25z" fill="${W}"/><circle cx="16.5" cy="15.5" r="1.8" fill="${W}" opacity=".7"/>`),
   rewards:()=>s(`<path d="M11 4.5h10l-2.4 7h-5.2z" fill="${W}" opacity=".55"/><circle cx="16" cy="19" r="8" fill="${F}" ${sw}/><path d="M16 14.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="${W}"/>`)}})();
 
+/* ========== LINE ICONS for menus and tabs (same drawing style as the tool tiles) ========== */
+const MI=(()=>{const P={
+  home:'<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/>',
+  lessons:'<path d="M12 6.5C9.3 4.8 6 4.5 3.5 5.2v13c2.5-.7 5.8-.4 8.5 1.3 2.7-1.7 6-2 8.5-1.3v-13C18 4.5 14.7 4.8 12 6.5z"/><path d="M12 6.5v13"/>',
+  grades:'<path d="M4 20h16"/><path d="M6.5 16.5v-3M11 16.5V9.5M15.5 16.5v-5M20 16.5V5.5"/>',
+  attendance:'<rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v3H9z"/><path d="M8.8 13.3l2.3 2.3 4.2-4.8"/>',
+  more:'<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>',
+  rewards:'<circle cx="12" cy="14" r="6"/><path d="M8.5 3.5h7l-2 5h-3z"/><path d="M12 11l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 13z"/>',
+  picker:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+  groups:'<circle cx="8.5" cy="9" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3 19c.4-3.5 2.6-5.8 5.5-5.8S13.6 15.5 14 19"/><path d="M14.5 14.2c.6-.4 1.3-.6 2-.6 2.3 0 4 1.9 4.4 5.4"/>',
+  timer:'<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5M9.5 3.5h5M18.5 6.5l1.5-1.5"/>',
+  noise:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  seating:'<rect x="4" y="4.5" width="6" height="5" rx="1.5"/><rect x="14" y="4.5" width="6" height="5" rx="1.5"/><rect x="4" y="14.5" width="6" height="5" rx="1.5"/><rect x="14" y="14.5" width="6" height="5" rx="1.5"/>',
+  game:'<path d="M7.5 4.5h9v4a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3.5M8.5 20h7l-1-3.5h-5z"/>',
+  scores:'<rect x="4" y="4.5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M9.5 9.5v10M14.5 9.5v10"/>',
+  predict:'<path d="M4 18.5l5-5 3.5 3L20 9"/><path d="M15.5 9H20v4.5"/>',
+  standards:'<circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2"/>',
+  report:'<path d="M3 9.5L12 5l9 4.5-9 4.5z"/><path d="M7 11.5v4.2c1.5 1.4 3.2 2.1 5 2.1s3.5-.7 5-2.1v-4.2"/><path d="M21 9.5v5"/>',
+  trend:'<path d="M4 6.5l5.5 5.5 3.5-3 7 7"/><path d="M15.5 16h4.5v-4.5"/>',
+  week:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.5v3M16 3.5v3M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/>',
+  month:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.5v3M16 3.5v3"/><circle cx="12" cy="15" r="1.6"/>',
+  holiday:'<path d="M12 21V10"/><path d="M12 10c-3.5-3.5-7-3-8.5-1.5 2-.2 4.5.6 8.5 1.5zM12 10c3.5-3.5 7-3 8.5-1.5-2-.2-4.5.6-8.5 1.5zM12 10c-1-4-3.5-6-6-6 1.5 1 3.5 3 6 6zM12 10c1-4 3.5-6 6-6-1.5 1-3.5 3-6 6z"/>',
+  list:'<path d="M9 7h11M9 12h11M9 17h11"/><circle cx="5" cy="7" r=".8"/><circle cx="5" cy="12" r=".8"/><circle cx="5" cy="17" r=".8"/>',
+  switch:'<path d="M5 9h13l-3.5-3.5M19 15H6l3.5 3.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>'};
+  const f=(k,cls)=>`<svg class="mi${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[k]||''}</svg>`;f.has=k=>!!P[k];return f})();
+/* a small colour tile with a tool icon: TILE('grades','g-blue') */
+const TILE=(ic,col,size)=>`<span class="tdi tdi-s ${col}"${size?` style="width:${size}px;height:${size}px"`:''}>${TDI[ic]?TDI[ic]():''}</span>`;
+
 function vHome(){
   const c=cls();const h=new Date().getHours();const T=today();
   const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
@@ -1775,20 +1815,20 @@ function vHome(){
   /* ---- needs your attention ---- */
   const A=[];
   if(c){
-    if(isSchool&&!attTaken&&c.students.length)A.push(['✅','green',`Attendance not taken for <b>${esc(c.name)}</b>`,'Take it',"go('attendance')"]);
+    if(isSchool&&!attTaken&&c.students.length)A.push(['attendance','g-green',`Attendance not taken for <b>${esc(c.name)}</b>`,'Take it',"go('attendance')"]);
     const P=c.students.map(s=>predict(c,s));const risk=P.filter(p=>p.status==='risk');
-    if(risk.length)A.push(['⚠️','red',`<b>${risk.length} student${risk.length===1?'':'s'}</b> at risk of failing: ${risk.slice(0,3).map(p=>esc(firstName(p.s.name))).join(', ')}${risk.length>3?'…':''}`,'See why',"GB().tab='predict';go('grades')"]);
+    if(risk.length)A.push(['grades','g-red',`<b>${risk.length} student${risk.length===1?'':'s'}</b> at risk of failing: ${risk.slice(0,3).map(p=>esc(firstName(p.s.name))).join(', ')}${risk.length>3?'…':''}`,'See why',"GB().tab='predict';go('grades')"]);
     const miss=c.students.reduce((t,s)=>t+c.asg.filter(a=>String(c.scores[a.id]?.[s.id]??'').toUpperCase()==='M').length,0);
-    if(miss)A.push(['📭','orange',`<b>${miss} missing assignment${miss===1?'':'s'}</b> marked in the gradebook`,'Review',"GB().tab='scores';go('grades')"]);
+    if(miss)A.push(['quizzes','g-orange',`<b>${miss} missing assignment${miss===1?'':'s'}</b> marked in the gradebook`,'Review',"GB().tab='scores';go('grades')"]);
     const ung=c.asg.filter(a=>(!a.date||a.date<=T)&&c.students.length&&c.students.every(s=>{const v=c.scores[a.id]?.[s.id];return v===''||v==null}));
-    if(ung.length)A.push(['✏️','blue',`<b>${ung.length} assignment${ung.length===1?'':'s'}</b> still to grade: ${esc(ung.slice(0,2).map(a=>a.name).join(', '))}${ung.length>2?'…':''}`,'Grade',"GB().tab='scores';go('grades')"]);
+    if(ung.length)A.push(['rubrics','g-blue',`<b>${ung.length} assignment${ung.length===1?'':'s'}</b> still to grade: ${esc(ung.slice(0,2).map(a=>a.name).join(', '))}${ung.length>2?'…':''}`,'Grade',"GB().tab='scores';go('grades')"]);
     const cut=fd(new Date(Date.now()-30*864e5));const abs=c.students.map(s=>({s,n:Object.entries(c.att).filter(([d,x])=>d>=cut&&x[s.id]==='A').length})).filter(x=>x.n>=3).sort((a,b)=>b.n-a.n);
-    if(abs.length)A.push(['🚩','red',`<b>${abs.map(x=>esc(firstName(x.s.name))+' ('+x.n+')').slice(0,3).join(', ')}</b> absent 3+ times this month`,'Message parent',`S.sel.msgStu='${abs[0].s.id}';go('messages')`]);
+    if(abs.length)A.push(['students','g-coral',`<b>${abs.map(x=>esc(firstName(x.s.name))+' ('+x.n+')').slice(0,3).join(', ')}</b> absent 3+ times this month`,'Message parent',`S.sel.msgStu='${abs[0].s.id}';go('messages')`]);
     const gaps=c.students.filter(s=>stuGaps(s).length).length;
-    if(gaps)A.push(['📇','purple',`<b>${gaps} student${gaps===1?'':'s'}</b> missing parent contact info`,'Fill in',"go('classes');setTimeout(fillMissing,350)"]);
-  }else A.push(['👩‍🏫','blue','Add your first class to start taking attendance and grades','New class','newClassDialog()']);
-  const drafts=S.quizzes.filter(q=>!q.saved&&q.qs.some(x=>x.q));if(drafts.length)A.push(['💾','orange',`<b>${drafts.length} quiz draft${drafts.length===1?'':'s'}</b> not saved yet`,'Open',`S.sel.quiz='${drafts[0].id}';go('quizzes')`]);
-  if(!hasTT)A.push(['📅','red','Add your timetable to see your classes for the day here','Set up',"S.sel.calTab='week';go('calendar')"]);
+    if(gaps)A.push(['parents','g-purple',`<b>${gaps} student${gaps===1?'':'s'}</b> missing parent contact info`,'Fill in',"go('classes');setTimeout(fillMissing,350)"]);
+  }else A.push(['students','g-sky','Add your first class to start taking attendance and grades','New class','newClassDialog()']);
+  const drafts=S.quizzes.filter(q=>!q.saved&&q.qs.some(x=>x.q));if(drafts.length)A.push(['quizzes','g-gold',`<b>${drafts.length} quiz draft${drafts.length===1?'':'s'}</b> not saved yet`,'Open',`S.sel.quiz='${drafts[0].id}';go('quizzes')`]);
+  if(!hasTT)A.push(['calendar','g-red','Add your timetable to see your classes for the day here','Set up',"S.sel.calTab='week';go('calendar')"]);
   /* ===== the creative home ===== */
   const ph=h<5?'night':h<11?'morning':h<17?'day':h<20?'evening':'night';
   const nowMin=new Date().getHours()*60+new Date().getMinutes();const toMin=t=>{const[a,b]=String(t).split(':');return(+a)*60+(+b||0)};
@@ -1828,7 +1868,7 @@ function vHome(){
   const k=Math.min(S.sel.hstack||0,Math.max(0,A.length-1));S.sel.hstack=k;
   const stack=`<section class="hc hc-stack"><div class="hc-h"><h2>Needs your attention</h2>${A.length?`<span class="hc-n">${A.length}</span>`:''}</div>
     ${A.length?`<div class="stk" id="hStk">${A.map((x,i)=>{const d=(i-k+A.length)%A.length;const[ic,col,t,b,on]=x;
-      return `<div class="stk-c c-${col}" style="--d:${d};z-index:${20-d}" ${d?'aria-hidden="true"':''}><div class="stk-ic">${ic}</div><div class="stk-t">${t}</div><div class="stk-a"><button class="btn pri" onclick="${on}">${b}</button><button class="btn ghost" onclick="stkGo(1)">Later →</button></div></div>`}).join('')}</div>
+      return `<div class="stk-c c-${col.replace('g-','')}" style="--d:${d};z-index:${20-d}" ${d?'aria-hidden="true"':''}><div class="stk-ic">${TILE(ic,col)}</div><div class="stk-t">${t}</div><div class="stk-a"><button class="btn pri" onclick="${on}">${b}</button><button class="btn ghost" onclick="stkGo(1)">Later →</button></div></div>`}).join('')}</div>
       <div class="stk-dots">${A.map((_,i)=>`<button class="${i===k?'on':''}" aria-label="Item ${i+1}" onclick="S.sel.hstack=${i};render()"></button>`).join('')}</div>`
     :`<div class="stk-done"><div class="confetti">🎉</div><b>All caught up!</b><span>Nothing needs you right now.</span></div>`}</section>`;
   /* class pulse: every student as a bubble, coloured by grades or by today's attendance */
@@ -2721,7 +2761,7 @@ function nextClass(){const t=TT(),now=new Date(),dn=(now.getDay()+6)%7+1,hm=Stri
     for(const p of t.periods){const sl=t.slots[d+'-'+p.id];if(!sl||!sl.cls)continue;if(k===0&&p.end<=hm)continue;const c=S.classes.find(x=>x.id===sl.cls);if(!c)continue;return{day:k===0?'Today':k===1?'Tomorrow':DAYN[d-1],p,c,room:sl.room||c.room||'',now:k===0&&p.start<=hm}}}return null}
 function vCalendar(){
   TT();const tab=S.sel.calTab||'week';
-  const tabs=`<div class="tabs"><div class="tab${tab==='week'?' on':''}" onclick="S.sel.calTab='week';save();render()">🗓 Timetable</div><div class="tab${tab==='month'?' on':''}" onclick="S.sel.calTab='month';save();render()">📅 Month</div><div class="tab${tab==='hol'?' on':''}" onclick="S.sel.calTab='hol';save();render()">🏖 Holidays & events</div></div>`;
+  const tabs=`<div class="tabs"><div class="tab${tab==='week'?' on':''}" onclick="S.sel.calTab='week';save();render()">${MI('week')}Timetable</div><div class="tab${tab==='month'?' on':''}" onclick="S.sel.calTab='month';save();render()">${MI('month')}Month</div><div class="tab${tab==='hol'?' on':''}" onclick="S.sel.calTab='hol';save();render()">${MI('holiday')}Holidays & events</div></div>`;
   return `<div class="head"><h1>Timetable & Calendar</h1>${tab==='week'?`<button class="btn" onclick="ttDoc('word')">📄 Word</button><button class="btn" onclick="ttDoc('pdf')">🖨️ Print</button>`:''}<button class="btn pri" onclick="evtAdd()">+ Event</button></div>`+tabs+(tab==='month'?vMonth():tab==='hol'?vHolidays():vWeek())}
 function vWeek(){
   const t=TT(),days=schoolDays();const wk=S.sel.calWeek||monday(today());const m=pd(wk);const nc=nextClass();const todayDn=(new Date().getDay()+6)%7+1;
@@ -2778,7 +2818,7 @@ function spark(pts){if(pts.length<2)return'';const w=64,h=20,mx=100;const step=w
 function catAvg(c,sid,cid,term){const cat=c.cats.find(x=>x.id===cid);return cat?catPct(c,sid,cat,term):null}
 function vGrades(){
   const c=cls();if(!c)return `<div class="head"><h1>Gradebook</h1></div>`+noClass();
-  const G=GB();const tabs=`<div class="tabs"><div class="tab${G.tab==='scores'?' on':''}" onclick="GB().tab='scores';save();render()">Scores</div><div class="tab${G.tab==='predict'?' on':''}" onclick="GB().tab='predict';save();render()">📈 Predictions & tally</div><div class="tab${G.tab==='std'?' on':''}" onclick="GB().tab='std';save();render()">🎯 Standards</div><div class="tab${G.tab==='rc'?' on':''}" onclick="GB().tab='rc';save();render()">🎓 Report cards</div><div class="tab${G.tab==='trend'?' on':''}" onclick="GB().tab='trend';save();render()">📉 Trends</div></div>`;
+  const G=GB();const tabs=`<div class="tabs"><div class="tab${G.tab==='scores'?' on':''}" onclick="GB().tab='scores';save();render()">${MI('scores')}Scores</div><div class="tab${G.tab==='predict'?' on':''}" onclick="GB().tab='predict';save();render()">${MI('predict')}Predictions & tally</div><div class="tab${G.tab==='std'?' on':''}" onclick="GB().tab='std';save();render()">${MI('standards')}Standards</div><div class="tab${G.tab==='rc'?' on':''}" onclick="GB().tab='rc';save();render()">${MI('report')}Report cards</div><div class="tab${G.tab==='trend'?' on':''}" onclick="GB().tab='trend';save();render()">${MI('trend')}Trends</div></div>`;
   const head=`<div class="head"><h1>Gradebook <span class="muted small serif">${esc(c.name)}</span></h1>
    ${G.tab==='std'?`<button class="btn" onclick="stdXlsx(false)">📗 Excel</button><button class="btn pri" onclick="stdXlsx(true)">Open in Office Desk</button>`:G.tab==='scores'?`${depedOn(c)?`<button class="btn" onclick="depedRecord()">🇵🇭 Class record</button><button class="btn" onclick="sf9Dialog()">SF9 / Form 138</button>`:''}<button class="btn" onclick="reportComments()">✍️ Report comments</button><button class="btn" onclick="gradesXlsx(false)">📗 Excel</button><button class="btn pri" onclick="gradesXlsx(true)">Open in Office Desk</button>`:`<button class="btn" onclick="predOut('xlsx')">📗 Excel</button><button class="btn" onclick="predOut('word')">📄 Report</button><button class="btn pri" onclick="predOut('office')">Open in Office Desk</button>`}</div>`;
   if(G.tab==='trend')return `<div class="head"><h1>Gradebook <span class="muted small serif">${esc(c.name)}</span></h1></div>`+tabs+vTrends(c);
@@ -3180,7 +3220,7 @@ function vAttendance(){
   <div class="row" style="margin-bottom:12px"><button class="btn pri" onclick="allPresent()">✓ Mark everyone present</button>
    <span class="pill" style="background:var(--green2);color:var(--green)">Present ${counts.P}</span><span class="pill" style="background:var(--red2);color:var(--red)">Absent ${counts.A}</span><span class="pill" style="background:var(--yellow2);color:#9a7400">Late ${counts.L}</span><span class="pill" style="background:var(--blue2);color:var(--blue)">Excused ${counts.E}</span>
    <span class="small muted">P present · A absent · L late · E excused</span></div>
-  <div class="seg" style="margin:0 0 12px;width:max-content"><button class="${S.sel.attView!=='seat'?'on':''}" onclick="S.sel.attView='list';save();render()">☰ List</button><button class="${S.sel.attView==='seat'?'on':''}" onclick="S.sel.attView='seat';save();render()">🪑 Seat plan</button></div>
+  <div class="seg" style="margin:0 0 12px;width:max-content"><button class="${S.sel.attView!=='seat'?'on':''}" onclick="S.sel.attView='list';save();render()">${MI('list')}List</button><button class="${S.sel.attView==='seat'?'on':''}" onclick="S.sel.attView='seat';save();render()">${MI('seating')}Seat plan</button></div>
   ${S.sel.attView==='seat'?attSeatView(c,day):''}<div class="tw attw" ${S.sel.attView==='seat'?'style="display:none"':''}><table class="t attT"><tr><th>Student</th><th>Today</th><th class="num">Behavior</th><th>Note</th><th class="num">Term absences</th><th class="num">Term points</th></tr>
   ${c.students.map(s=>{const v=day[s.id];const b=bday[s.id]||{};return `<tr><td class="an"><b>${esc(s.name)}</b><span class="m-only small muted"> · ${absences(c,s.id)} absent · ${behPts(c,s.id)} pts</span></td>
    <td><div class="att">${['P','A','L','E'].map(k=>`<button class="${k}${v===k?' on':''}" onclick="mark('${s.id}','${k}')">${k}</button>`).join('')}</div>${NP>1&&daily[s.id]?`<div class="small muted" style="margin-top:3px">Day: ${{P:'present',A:'absent',L:'partly present / late',E:'excused'}[daily[s.id]]}</div>`:''}</td>
@@ -3411,7 +3451,7 @@ function rClassXlsx(toOffice){const r=curR(),c=cls(),gg=r.grades[c.id]||{};const
 (S.rubrics||[]).forEach(r=>{r.grades=r.grades||{};if(S.sel&&S.sel.rg)Object.keys(S.sel.rg).forEach(k=>{if(k.startsWith(r.id)){const sid=k.slice(r.id.length);S.classes.forEach(c=>{if(c.students.some(s=>s.id===sid)){r.grades[c.id]=r.grades[c.id]||{};r.grades[c.id][sid]=r.grades[c.id][sid]||S.sel.rg[k]}})}})});
 
 /* ========== CLASSROOM TOOLS ========== */
-const TOOLS={rewards:'⭐ Rewards',picker:'🎯 Name picker',groups:'👥 Groups',timer:'⏱️ Timer',noise:'🔊 Noise meter',seating:'🪑 Seating chart',game:'🏆 Class quiz game'};
+const TOOLS={rewards:'Rewards',picker:'Name picker',groups:'Groups',timer:'Timer',noise:'Noise meter',seating:'Seating chart',game:'Class quiz game'};
 let T={pool:null,picked:'',groups:[],timer:{total:300,left:300,run:false,h:null},noise:{on:false,stream:null,raf:0,lvl:0},game:null};
 function vTools(){
   const tool=S.sel.tool||'picker';const c=cls();
@@ -3448,7 +3488,7 @@ function vTools(){
       <div class="seats${S.sel.seatAtt?' taking':''}" style="grid-template-columns:repeat(${st.cols},minmax(0,1fr))">${st.order.map((id,i)=>{const v=id&&S.sel.seatAtt?seatStatus(c,id):'';return `<div class="seat${id?'':' empty'}${S.sel.seat===i?' pick':''}${v?' s-'+v:''}" onclick="${S.sel.seatAtt?(id?`seatMark('${id}')`:''):`seatTap(${i})`}">${id?esc(name(id)):'empty'}${v?`<span class="seat-st">${{P:'Present',A:'Absent',L:'Late',E:'Excused'}[v]}</span>`:''}</div>`}).join('')}</div>
       <p class="small muted">${S.sel.seatAtt?`Taking attendance for today${(+c.periods||1)>1?' (period '+Math.min(+c.periods,+S.sel.attP||1)+')':''}: tap a desk to change Present → Absent → Late → Excused.`:'Tap one desk, then another, to swap them.'}</p></div>`;
   } else if(tool==='game')body=vGame();
-  return `<div class="head"><h1>Classroom Tools</h1></div><div class="tabs">${Object.entries(TOOLS).map(([k,v])=>`<div class="tab${tool===k?' on':''}" onclick="switchTool('${k}')">${v}</div>`).join('')}</div>${body}`;
+  return `<div class="head"><h1>Classroom Tools</h1></div><div class="tabs">${Object.entries(TOOLS).map(([k,v])=>`<div class="tab${tool===k?' on':''}" onclick="switchTool('${k}')">${MI(k)}${v}</div>`).join('')}</div>${body}`;
 }
 function switchTool(k){if(S.sel.tool==='noise'&&k!=='noise')stopNoise();S.sel.tool=k;save();render()}
 function pickName(){
