@@ -1,18 +1,14 @@
 {
- "version": "1.5.0",
- "date": "2026-12-03",
+ "version": "1.6.0",
  "notes": [
-  "ILAW lesson plans (DepEd Order No. 16, s. 2026), filled from your quiz results",
-  "DepEd Center: promotion, Summer Remedial Class, Academic Excellence and the 20% absence rule (DO 15, s. 2026)",
-  "New forms: SF1, SF5 and SF10",
-  "Key Stage 1 descriptive grades; zero-based grading switches on by itself from SY 2027–2028",
-  "Fixed: the close button in Office Desk's Style menu did nothing",
-  "Office Desk inside Teacher Desk now matches your style exactly, with readable labels in every style",
-  "Office Desk now follows your style: pick it in either desk and both switch",
-  "Fixed: Office Desk could open to a blank page",
-  "New XP style: blue title bars, beige windows, Tahoma and a blue taskbar",
-  "Clear all: empty the example text in rubrics, lesson plans, quizzes, syllabi and parent messages"
- ],
- "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
- "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
+  "Table of Specifications builder (60-30-10) that makes the test from your quizzes",
+  "Least-mastered competencies (MPS) report",
+  "Week view of lesson plans with copy-forward and competencies covered",
+  "Intervention log and weekly early-warning list",
+  "Learners tap their name from the class list to join live quizzes and exams",
+  "SF3 books and SF4 monthly movement",
+  "Private anecdotal records and parent-teacher conference sheet",
+  "Key Stage 1 checklist assessment",
+  "PMES / IPCRF evidence folder"
+ ]
 }
