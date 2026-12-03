@@ -1539,7 +1539,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.4.2';
+const TD_VERSION='1.4.3';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1672,7 +1672,7 @@ const Look=(()=>{
     return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(ha))/R}
   const rd=()=>{try{return JSON.parse(localStorage.getItem('gd-ui')||'{}')}catch(e){return{}}};
   const mode=()=>{const t=rd().theme;return['neon','light','auto'].includes(t)?t:'light'};
-  const dark=()=>{if(localStorage.getItem('td-skin')==='pro')return true;if(localStorage.getItem('td-skin')==='xp')return false;const m=mode();return m==='neon'?true:m==='light'?false:sunAlt()<=0};
+  const dark=()=>{const sk=(()=>{try{return localStorage.getItem('gd-skin')||localStorage.getItem('td-skin')}catch(e){return null}})();if(sk==='pro')return true;if(sk==='xp')return false;const m=mode();return m==='neon'?true:m==='light'?false:sunAlt()<=0};
   let bc=null;try{bc='BroadcastChannel' in window?new BroadcastChannel('godensio-suite'):null}catch(e){}
   function apply(anim){const H=document.documentElement,d=dark(),v=d?'dark':'light';if(H.dataset.theme===v)return;
     if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('th-fade');setTimeout(()=>H.classList.remove('th-fade'),700)}
@@ -1689,15 +1689,19 @@ const Look=(()=>{
 
 /* ===== Styles (skins) ===== */
 const Skin=(()=>{const L=[['calm','Calm','Clean white cards, one accent colour'],['metro','Metro','Flat colour tiles, Windows 11 glass'],['classroom','Classroom','Paper, chalkboard and sticker colours'],['pro','Pro Dark','Navy dashboard with neon lines'],['xp','XP','Blue title bars, beige windows, Tahoma'],['original','Original','The colourful glass look']];
-  const get=()=>{const v=localStorage.getItem('td-skin');return L.some(x=>x[0]===v)?v:'calm'};
+  const get=()=>{let v=null;try{v=localStorage.getItem('gd-skin')||localStorage.getItem('td-skin')}catch(e){}return L.some(x=>x[0]===v)?v:'calm'};
   function apply(){const H=document.documentElement,v=get();if(v==='original')delete H.dataset.skin;else H.dataset.skin=v;
     const m=document.querySelector('meta[name=theme-color]');if(m&&v==='pro')m.content='#070b16'}
-  function set(v){try{localStorage.setItem('td-skin',v)}catch(e){}apply();if(typeof Look!=='undefined'){document.documentElement.dataset.theme='';Look.apply(false)}
+  function set(v){try{localStorage.setItem('gd-skin',v);localStorage.setItem('td-skin',v)}catch(e){}try{Skin._bc&&Skin._bc.postMessage({skin:v})}catch(e){}apply();if(typeof Look!=='undefined'){document.documentElement.dataset.theme='';Look.apply(false)}
     if(typeof renderTop==='function'&&document.getElementById('top')?.innerHTML)renderTop();if(typeof render==='function')render()}
   function cards(){const c=get();return `<div class="sk-grid">${L.map(([k,n,d])=>`<button class="sk-c sk-${k}${c===k?' on':''}" onclick="Skin.set('${k}')"><i></i><b>${n}${c===k?' ✓':''}</b><small>${d}</small></button>`).join('')}</div>`}
-  function pick(){modal(`<div class="sheet-h"><i></i></div><h2>Style</h2><p class="muted small" style="margin-top:0">Pick how Teacher Desk looks. Light and dark still follow your usual setting (Pro Dark is always dark, XP is always light).</p><div id="skPick">${cards()}</div>`);
+  function pick(){modal(`<div class="sheet-h"><i></i></div><h2>Style</h2><p class="muted small" style="margin-top:0">Pick how Teacher Desk and Office Desk look. Light and dark still follow your usual setting (Pro Dark is always dark, XP is always light).</p><div id="skPick">${cards()}</div>`);
     document.getElementById('skPick').addEventListener('click',()=>setTimeout(()=>{const e=document.getElementById('skPick');if(e)e.innerHTML=cards()},0))}
-  apply();return{get,set,apply,cards,pick,list:L}})();
+  let bc=null;try{bc='BroadcastChannel' in window?new BroadcastChannel('godensio-suite'):null}catch(e){}
+  const follow=()=>{const H=document.documentElement,was=H.dataset.skin||'original';if(was===get())return;apply();if(typeof Look!=='undefined'){document.documentElement.dataset.theme='';Look.apply(false)}if(typeof renderTop==='function'&&document.getElementById('top')?.innerHTML)renderTop();if(typeof render==='function')render()};
+  if(bc)bc.addEventListener('message',e=>{if(e.data&&e.data.skin)follow()});
+  addEventListener('storage',e=>{if(e.key==='gd-skin'||e.key==='td-skin')follow()});
+  apply();return{get,set,apply,cards,pick,list:L,_bc:bc}})();
 /* Office Desk as a second main program inside Teacher Desk */
 let PROG='teacher';
 const Office={

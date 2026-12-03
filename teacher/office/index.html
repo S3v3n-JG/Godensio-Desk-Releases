@@ -3,8 +3,8 @@
 <head>
 <script>/* inside Teacher Desk: no access token needed; one theme with Teacher Desk (unset = Light, Teacher Desk's default) */ try { if (window.name === 'gd-in-teacher' && window.parent !== window) { window.GOF_NO_GATE = true;
   window.GD_THEME_OWNER = function (animate) { var T = window.GDSuite && GDSuite.Theme, m; try { m = (JSON.parse(localStorage.getItem('gd-ui') || '{}')).theme; } catch (e) { }
-    if (!T) { var l0 = m !== 'neon'; document.documentElement.classList.toggle('gd-light', l0); if (document.body) document.body.dataset.theme = l0 ? 'light' : 'dark'; return; }
-    T.apply(m === 'auto' ? T.want() : m !== 'neon', animate); }; } } catch (e) { }</script>
+    var sk0; try { sk0 = localStorage.getItem('gd-skin') || localStorage.getItem('td-skin'); } catch (e) { } if (sk0 === 'pro') m = 'neon'; else if (sk0 === 'xp') m = 'light'; if (!T) { var l0 = m !== 'neon'; document.documentElement.classList.toggle('gd-light', l0); if (document.body) document.body.dataset.theme = l0 ? 'light' : 'dark'; return; }
+    T.apply(sk0 === 'pro' ? false : sk0 === 'xp' ? true : m === 'auto' ? T.want() : m !== 'neon', animate); }; } } catch (e) { }</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07050f">
@@ -755,7 +755,70 @@ body.navmini .navscroll { scrollbar-width: none; } body.navmini .navscroll::-web
 /* hidden overlays don't blur the screen behind them (that was redone every frame) */
 .dropall:not(.on), .pop:not(.on), .modal:not(.on):not(.open) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 </style>
-</head>
+<style id="gd-skins">/* ================= Godensio styles, shared with Teacher Desk (gd-skin): calm · metro · classroom · pro · xp ================= */
+html[data-skin] .viz,html[data-skin] body::after{display:none!important}
+html[data-skin] .lt-face{transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+/* CALM */
+html[data-skin=calm] body{background:#0f1113!important}
+html[data-skin=calm] body[data-theme=light]{background:#f5f6f8!important;--line:#e6e8eb;--line-2:#d9dce1;--well:#fff;--fill:rgba(16,24,40,.04);--fill-2:rgba(16,24,40,.07)}
+html[data-skin=calm] .glass{background:#17191c!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 1px 2px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-skin=calm] body[data-theme=light] .glass{background:#fff!important;border:1px solid #e6e8eb!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07)!important}
+html[data-skin=calm] .btn{background:#1f6f5c!important;color:#fff!important;box-shadow:none!important}
+html[data-skin=calm] .lt-face{background:var(--c)!important;box-shadow:none!important}
+html[data-skin=calm] .navi[aria-current=page]::before{background:#1f6f5c;box-shadow:none}
+html[data-skin=calm] .tb[aria-pressed=true],html[data-skin=calm] .tb.on{background:rgba(31,111,92,.14)!important;border-color:rgba(31,111,92,.45)!important;color:inherit!important}
+/* METRO */
+html[data-skin=metro]{--font-body:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--font-display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+html[data-skin=metro] body{background:linear-gradient(160deg,#1d2026,#202020 50%,#1b1d22)!important}
+html[data-skin=metro] body[data-theme=light]{background:linear-gradient(160deg,#e6ecf3,#eef0f5 50%,#e9edf2)!important}
+html[data-skin=metro] .glass{border-radius:8px!important;background:rgba(43,43,43,.82)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 2px 4px rgba(0,0,0,.3)!important}
+html[data-skin=metro] body[data-theme=light] .glass{background:rgba(255,255,255,.8)!important;border:1px solid rgba(0,0,0,.07)!important;box-shadow:0 2px 4px rgba(0,0,0,.04)!important}
+html[data-skin=metro] :is(.btn,.ghost,.icon-btn,.tb,.chip,.navi){border-radius:4px!important}
+html[data-skin=metro] .btn{background:#0067c0!important;color:#fff!important;box-shadow:none!important;font-weight:600!important}
+html[data-skin=metro] :is(h1,h2){font-weight:300!important;letter-spacing:-.01em!important}
+html[data-skin=metro] .lt,html[data-skin=metro] .lt-face{border-radius:3px!important}
+html[data-skin=metro] .lt-face{background:var(--c)!important;box-shadow:none!important}
+html[data-skin=metro] .navi[aria-current=page]::before{background:#0067c0;box-shadow:none}
+/* CLASSROOM */
+html[data-skin=classroom]{--font-body:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,sans-serif;--font-display:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,sans-serif}
+html[data-skin=classroom] body{background:#1c1914 radial-gradient(circle,#2f2a21 1.1px,transparent 1.4px) 0 0/22px 22px!important}
+html[data-skin=classroom] body[data-theme=light]{background:#fbf5e9 radial-gradient(circle,#e7d9bd 1.1px,transparent 1.4px) 0 0/22px 22px!important}
+html[data-skin=classroom] .glass{background:#26221b!important;border:2px solid #3a3328!important;box-shadow:0 3px 0 #120f0b!important;border-radius:22px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-skin=classroom] body[data-theme=light] .glass{background:#fffdf7!important;border-color:#eee1c8!important;box-shadow:0 3px 0 #eadcc0!important}
+html[data-skin=classroom] .btn{background:#ef7d57!important;color:#fff!important;box-shadow:0 3px 0 #c35a37!important;border-radius:14px!important}
+html[data-skin=classroom] .lt{border-radius:20px!important;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000)}
+html[data-skin=classroom] .lt-face{border-radius:20px!important;background:color-mix(in srgb,var(--c) 78%,#fff)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)!important}
+html[data-skin=classroom] .navi[aria-current=page]::before{background:#ef7d57;box-shadow:none}
+/* PRO DARK */
+html[data-skin=pro] body{background:#070b16 linear-gradient(rgba(96,130,255,.055) 1px,transparent 1px) 0 0/34px 34px!important;background-color:#070b16!important}
+html[data-skin=pro] body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(96,130,255,.055) 1px,transparent 1px) 0 0/34px 34px,radial-gradient(60% 40% at 80% 0%,rgba(34,211,238,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(167,139,250,.1),transparent 70%)}
+html[data-skin=pro] .glass{background:rgba(14,20,36,.86)!important;border:1px solid rgba(110,140,255,.16)!important;box-shadow:inset 0 1px 0 rgba(34,211,238,.14),0 12px 30px rgba(0,0,0,.45)!important;border-radius:14px!important}
+html[data-skin=pro] .btn{background:linear-gradient(90deg,#06b6d4,#3b82f6)!important;color:#fff!important;box-shadow:0 0 18px -4px rgba(34,211,238,.6)!important}
+html[data-skin=pro] .lt-face{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#0b1222),#0b1222 75%)!important;box-shadow:inset 3px 0 0 var(--c),0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)!important}
+html[data-skin=pro] .navi[aria-current=page]::before{background:#22d3ee;box-shadow:0 0 10px #22d3ee}
+/* XP */
+html[data-skin=xp]{--font-body:Tahoma,"Segoe UI",Verdana,sans-serif;--font-display:Tahoma,"Segoe UI",Verdana,sans-serif;--xpbar:linear-gradient(180deg,#0a5fe8 0%,#3d95ff 7%,#0a5fe8 22%,#0058e6 55%,#0054e3 88%,#003fb8 100%)}
+html[data-skin=xp] body{--ink:#000;--muted:#3f3f3f;--faint:#6b6b6b;--line:#c5c2b2;--line-2:#a9a593;--well:#fff;--fill:rgba(0,0,0,.04);--fill-2:rgba(0,0,0,.08);--fill-3:rgba(0,0,0,.12);
+  background:radial-gradient(60% 18% at 22% 18%,rgba(255,255,255,.85),transparent 70%),radial-gradient(140% 75% at 28% 108%,#6fbf3f 0 54%,transparent 54.5%),radial-gradient(120% 70% at 92% 112%,#4f9f2c 0 52%,transparent 52.5%),linear-gradient(180deg,#2f6fdc 0%,#5d9cf0 40%,#9ccaf7 62%,#cfe6fb 70%)!important}
+html[data-skin=xp] .glass{background:#ece9d8!important;border:3px solid #0831d9!important;border-radius:8px 8px 0 0!important;box-shadow:2px 3px 8px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-skin=xp] .topbar.glass{background:var(--xpbar)!important;border:0!important;border-radius:0!important;color:#fff}
+html[data-skin=xp] .topbar :is(.brand,.brand *,.tb,#title){color:#fff!important}
+html[data-skin=xp] .nav.glass{background:linear-gradient(90deg,#d6dff7,#c2d3f5)!important;border-radius:0 8px 8px 0!important}
+html[data-skin=xp] :is(.ghost,.icon-btn,.chip){background:linear-gradient(180deg,#fff,#ece9d8 85%,#d6d0bf)!important;border:1px solid #003c74!important;border-radius:3px!important;color:#000!important}
+html[data-skin=xp] .topbar .icon-btn{color:#000!important}
+html[data-skin=xp] :is(.ghost,.icon-btn,.tb):hover{box-shadow:inset 0 0 0 2px #f8b636!important}
+html[data-skin=xp] .btn{background:linear-gradient(180deg,#5aa0f7,#2a6fe0 55%,#1d55c4)!important;border:1px solid #0a3d91!important;border-radius:3px!important;color:#fff!important;box-shadow:none!important}
+html[data-skin=xp] :is(input,select,textarea){border:1px solid #7f9db9!important;border-radius:0!important}
+html[data-skin=xp] .lt,html[data-skin=xp] .lt-face{border-radius:4px!important}
+html[data-skin=xp] .lt-face{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 55%,#fff) 0%,var(--c) 22%,color-mix(in srgb,var(--c) 75%,#000) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px color-mix(in srgb,var(--c) 60%,#000)!important}
+html[data-skin=xp] .navi[aria-current=page]{background:#316ac5!important;color:#fff!important}
+html[data-skin=xp] .navi[aria-current=page] *{color:#fff!important}
+html[data-skin=xp] .navi[aria-current=page]::before{display:none}
+/* style picker */
+.gd-skin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gd-skin-c{border:2px solid var(--line-2);border-radius:14px;padding:0;overflow:hidden;background:var(--fill);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.gd-skin-c.on{border-color:var(--g2,#3d7bff)}.gd-skin-c i{display:block;height:58px}.gd-skin-c b{display:block;padding:7px 10px 0;font-size:13px}.gd-skin-c small{display:block;padding:0 10px 8px;color:var(--muted);font-size:11px;line-height:1.3}
+</style></head>
 <body data-app="home" data-ptool="select">
 <div class="splash" id="splash" aria-label="Godensio Office Desk is loading" role="status">
   <div class="sp-glow"></div>
@@ -784,7 +847,7 @@ body.navmini .navscroll { scrollbar-width: none; } body.navmini .navscroll::-web
       <button class="icon-btn" id="keysBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg data-i="keyboard"></svg></button>
       <button class="icon-btn" id="setBtn" title="Settings" aria-label="Settings"><svg data-i="gear"></svg></button>
       <button class="icon-btn" id="histBtn" title="Version history" aria-label="Version history"><svg data-i="history"></svg></button>
-      <button class="icon-btn" id="themeBtn" title="Light / dark" aria-label="Switch light or dark"></button>
+      <button class="icon-btn" id="skinBtn" title="Style" aria-label="Change style"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2.1a3.9 3.9 0 0 0 4-4C20.5 6.3 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></svg></button> <button class="icon-btn" id="themeBtn" title="Light / dark" aria-label="Switch light or dark"></button>
       <button class="icon-btn" id="closeBtn" data-ctx title="Close this file" aria-label="Close this file"><svg data-i="x"></svg></button>
       <button class="icon-btn" id="startBtn" title="Start menu" aria-label="Start menu"><svg data-i="apps"></svg></button>
       <button class="icon-btn" id="openBtn" title="Open a file (Ctrl+O)" aria-label="Open a file"><svg data-i="folder"></svg></button>
@@ -1381,7 +1444,7 @@ const Theme = (() => {
   }
   let autoDay = null, busy = null, pending = null, scene = null; const lastPt = { x: 0, y: 0, t: 0 };
   addEventListener('pointerdown', e => { lastPt.x = e.clientX; lastPt.y = e.clientY; lastPt.t = Date.now(); }, true);
-  function want() { const m = mode(); if (m === 'light') return true; if (m !== 'auto') return false; let alt = null; try { const A = window.NCAstro && NCAstro.now(); if (A) alt = A.sun.alt; } catch (e) { } if (alt == null) alt = sunAlt(); autoDay = autoDay == null ? alt > 0 : autoDay ? alt > -3 : alt > 3; return autoDay; }
+  function want() { try { const sk = localStorage.getItem('gd-skin') || localStorage.getItem('td-skin'); if (sk === 'pro') return false; if (sk === 'xp') return true; } catch (e) { } const m = mode(); if (m === 'light') return true; if (m !== 'auto') return false; let alt = null; try { const A = window.NCAstro && NCAstro.now(); if (A) alt = A.sun.alt; } catch (e) { } if (alt == null) alt = sunAlt(); autoDay = autoDay == null ? alt > 0 : autoDay ? alt > -3 : alt > 3; return autoDay; }
   const isLight = () => H.classList.contains('gd-light');
   function paintNow(light) {
     H.classList.add('gd-swap'); requestAnimationFrame(() => requestAnimationFrame(() => H.classList.remove('gd-swap')));   /* no slow colour transitions during the swap */
@@ -1898,7 +1961,7 @@ function commands() {
   if (APP !== 'menu' && deskLocal()) add('Switch desk', () => { const b = document.querySelector('.gd-deskbtn'); b && deskDock(b); }, 'Go');
   if (APP !== 'menu') { const setA = v => { let u = {}; try { u = JSON.parse(localStorage.getItem('gd-ui') || '{}'); } catch (e) { } u.deskAccent = u.deskAccent || {}; if (v) u.deskAccent[APP] = v; else delete u.deskAccent[APP]; localStorage.setItem('gd-ui', JSON.stringify(u)); Theme.accent(); toast(v ? 'Accent for this desk: ' + v : 'This desk uses your main accent again'); };
     ['pink', 'cyan', 'amber', 'violet'].forEach(v => add('Accent for this desk: ' + v[0].toUpperCase() + v.slice(1), () => setA(v), 'This desk')); add('Accent for this desk: same as everywhere', () => setA(''), 'This desk'); }
-  add('Theme: Neon', () => Theme.set('neon'), 'Every desk'); add('Theme: Light', () => Theme.set('light'), 'Every desk'); add('Theme: Auto (light while the sun is up)', () => Theme.set('auto'), 'Every desk');
+  try { (window.GDSkin ? GDSkin.list : []).forEach(([k, n]) => add('Style: ' + n, () => window.GDSkin && GDSkin.set(k), 'Every desk')); } catch (e) { } add('Theme: Neon', () => Theme.set('neon'), 'Every desk'); add('Theme: Light', () => Theme.set('light'), 'Every desk'); add('Theme: Auto (light while the sun is up)', () => Theme.set('auto'), 'Every desk');
   if (inSuite()) { add('Main menu', () => location.href = APP === 'menu' ? 'index.html' : '../index.html', 'Go'); DESKS.forEach(([k, n]) => k !== APP && add('Open ' + n, () => location.href = (APP === 'menu' ? '' : '../') + k + '/index.html', 'Go')); }
   const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const sect = el => { const s = el.closest('section, .pg, .panel, .card, [data-page], [data-step]'); const h = s && s.querySelector('h1,h2,h3,h4'); return h ? h.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) : ''; };
@@ -2918,13 +2981,15 @@ html.gd-light .gd-cp,html.theme-light .gd-cp{background:#f6f5fb;border-color:rgb
     if (motion() === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return true;   // Motion: Off (main menu → Look) stills every desk
     return document.hidden || offscreen() || !document.hasFocus() || (motion() !== 'on' && Date.now() - lastIn > IDLE);
   }
-  function check() { const r = resting(); if (r !== was) { was = r; H.classList.toggle('gd-rest', r); if (!r) wakers.splice(0).forEach(f => { try { f(); } catch (e) { } }); } return r; }
+  /* pause only looping, decorative animations while resting. One-time entrances (fade-ins) always finish, so a desk never stays invisible when it loads without focus or with Reduce Motion on */
+  const loops = () => { try { return document.getAnimations().filter(x => { const t = x.effect && x.effect.getTiming && x.effect.getTiming(); return t && t.iterations === Infinity; }); } catch (e) { return []; } };
+  function check() { const r = resting(); if (r) loops().forEach(x => { try { if (x.playState === 'running') { x.pause(); x._gdRest = 1; } } catch (e) { } }); if (r !== was) { was = r; H.classList.toggle('gd-rest', r); if (!r) { loops().forEach(x => { try { if (x._gdRest) { x.play(); x._gdRest = 0; } } catch (e) { } }); wakers.splice(0).forEach(f => { try { f(); } catch (e) { } }); } } return r; }
   const wake = () => { lastIn = Date.now(); if (was) check(); };
   for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(ev, wake, { passive: true, capture: true });
   addEventListener('focus', wake); addEventListener('blur', () => setTimeout(check, 60)); document.addEventListener('visibilitychange', () => { if (!document.hidden) lastIn = Date.now(); check(); });
   setInterval(check, 2000);
   window.GDAmbient = { resting: check, onWake: f => { if (!wakers.includes(f)) wakers.push(f); }, still: () => motion() === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches };
-  const st = document.createElement('style'); st.textContent = 'html.gd-rest *, html.gd-rest *::before, html.gd-rest *::after { animation-play-state: paused !important; }'; (document.head || H).append(st);
+  const st = document.createElement('style'); st.textContent = ''; (document.head || H).append(st);
 })();
 /* ---------------- Language: menus and buttons in Filipino, Español, Français, Português or Deutsch (Settings → Language). Your own content is never changed. ---------------- */
 (function language() {
@@ -6835,5 +6900,25 @@ body.in-teacher[data-theme=dark] .td-pill{background:rgba(255,255,255,.17);box-s
 })();
 }
 </script>
-</body>
+<script>/* ---------------- one style for every desk (shared with Teacher Desk): Calm, Metro, Classroom, Pro Dark, XP or Original ---------------- */
+(function gdSkin(){
+  const L=[['calm','Calm','Clean white cards, one accent colour','#f5f6f8','#1d4a40'],['metro','Metro','Flat colour tiles, Windows 11 glass','#e6ecf3','#0067c0'],['classroom','Classroom','Paper, chalkboard and sticker colours','#fbf5e9','#2e4b3c'],['pro','Pro Dark','Navy dashboard with neon lines','#070b16','#22d3ee'],['xp','XP','Blue title bars, beige windows, Tahoma','#9ccaf7','#0058e6'],['original','Original','The colourful glass look','#f3f1fb','#8a5cff']];
+  const H=document.documentElement;
+  const get=()=>{let v=null;try{v=localStorage.getItem('gd-skin')||localStorage.getItem('td-skin')}catch(e){}return L.some(x=>x[0]===v)?v:'calm'};
+  let cur=null;
+  function apply(){const v=get();if(v===cur)return;cur=v;if(v==='original')delete H.dataset.skin;else H.dataset.skin=v;try{const T=window.GDSuite&&GDSuite.Theme;if(T&&T.refresh)T.refresh(false);else if(typeof window.GD_THEME_OWNER==='function')GD_THEME_OWNER(false)}catch(e){}}
+  let bc=null;try{bc='BroadcastChannel' in window?new BroadcastChannel('godensio-suite'):null}catch(e){}
+  function set(v){try{localStorage.setItem('gd-skin',v);localStorage.setItem('td-skin',v)}catch(e){}try{bc&&bc.postMessage({skin:v})}catch(e){}apply()}
+  if(bc)bc.addEventListener('message',e=>{if(e.data&&e.data.skin)apply()});
+  addEventListener('storage',e=>{if(e.key==='gd-skin'||e.key==='td-skin')apply()});
+  function cards(){const c=get();return L.map(([k,n,d,a,b])=>`<button class="gd-skin-c${c===k?' on':''}" data-skin="${k}"><i style="background:linear-gradient(180deg,${b} 0 34%,${a} 34%)"></i><b>${n}${c===k?' ✓':''}</b><small>${d}</small></button>`).join('')}
+  function pick(){if(document.getElementById('gdSkinEl'))return;const s=document.createElement('div');s.className='scrim';s.id='gdSkinEl';
+    s.innerHTML=`<div class="modal glass" role="dialog" aria-modal="true" aria-label="Style"><div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">Style</h2><button class="icon-btn" data-x aria-label="Close">✕</button></div><p style="margin:0;color:var(--muted);font-size:13px">Every Godensio desk follows the style you pick here, including Teacher Desk. Light and dark still follow your usual setting (Pro Dark is always dark, XP is always light).</p><div class="gd-skin-grid">${cards()}</div></div>`;
+    s.addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b){set(b.dataset.skin);s.querySelector('.gd-skin-grid').innerHTML=cards();return}if(e.target===s||e.target.closest('[data-x]'))s.remove()});
+    addEventListener('keydown',function k(e){if(e.key==='Escape'){s.remove();removeEventListener('keydown',k)}});document.body.append(s)}
+  window.GDSkin={get,set,apply,pick,list:L};
+  apply();
+  const wire=()=>{const b=document.getElementById('skinBtn');if(b&&!b._w){b._w=1;b.onclick=pick}};wire();document.addEventListener('DOMContentLoaded',wire);
+})();
+</script></body>
 </html>
