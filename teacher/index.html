@@ -1188,6 +1188,153 @@ html[data-theme=dark] #tabbar.metro .mt:not(.on) .mt-face{color:color-mix(in srg
 body[data-prog=office] #tabbar.metro,body.is-locked #tabbar.metro{display:none!important}
 @media print{#tabbar.metro{display:none!important}}
 @media(prefers-reduced-motion:reduce){.lt,#tabbar.metro .mt{animation:none!important;transition:none}}
+/* ================= STYLES (skins): calm · metro · classroom · pro ================= */
+/* computers: the tile bar becomes a slim rail on the left (every style) */
+@media(min-width:1100px){
+  #tabbar.metro{left:14px;right:auto;margin:0;top:50%;bottom:auto;transform:translateY(-50%);width:92px;flex-direction:column;padding:8px;gap:8px;border-radius:22px}
+  #tabbar.metro .mt{flex:none;min-height:70px;width:100%}#tabbar.metro .mt:has(.tb-l.lg){flex:none}
+  body:has(#tabbar.metro){padding-bottom:0;padding-left:114px}
+  #tabbar.metro .mt .tb-l,#tabbar.metro .mt .tb-l.lg{font-size:9.6px;letter-spacing:-.03em}
+  body:has(#tabbar.metro) #top{margin-left:-114px}
+}
+#tabbar.metro .mt.on .tb-ic{background:none!important;color:#fff!important}
+html[data-theme=dark] .attT tr{background:var(--glass2)}html[data-skin] .attT tr{background:var(--glass);border-color:var(--gline)}
+html[data-skin] #wall i{display:none}
+html[data-skin] .sky-hero[class*=ph-]{animation:pop2 .45s var(--spring) both}
+html[data-skin] .lt-face::before{display:none}
+
+/* ---------- 1. CALM & PREMIUM ---------- */
+html[data-skin=calm]{--paper:#f5f6f8;--glass:#fff;--glass2:#fff;--gline:#e6e8eb;--gshadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--blur:none;--acc:#1f6f5c}
+html[data-skin=calm][data-theme=dark]{--paper:#0f1113;--glass:#17191c;--glass2:#1c1f23;--gline:rgba(255,255,255,.07);--gshadow:0 1px 2px rgba(0,0,0,.45);--acc:#3fbf98}
+html[data-skin=calm] #wall{background:var(--paper)!important}
+html[data-skin=calm] :is(.hc,.card,.tile){background:var(--glass)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--gline)!important;box-shadow:var(--gshadow)!important;border-radius:16px!important}
+html[data-skin=calm] :is(.card,.tile)::after,html[data-skin=calm] .tile::before{display:none!important}
+html[data-skin=calm] #top{background:rgba(255,255,255,.88)!important;border-bottom:1px solid var(--gline)!important}
+html[data-skin=calm][data-theme=dark] #top{background:rgba(15,17,19,.88)!important}
+html[data-skin=calm] .sky-hero[class*=ph-]{background:linear-gradient(160deg,#1d4a40,#16362f)!important;box-shadow:0 1px 2px rgba(16,24,40,.08)!important;border-radius:20px}
+html[data-skin=calm][data-theme=dark] .sky-hero[class*=ph-]{background:linear-gradient(160deg,#16261f,#111b17)!important;border:1px solid var(--gline)}
+html[data-skin=calm] .sky{opacity:.22!important;filter:grayscale(.6)}
+html[data-skin=calm] :is(.btn.pri,.pri){background:var(--acc)!important;box-shadow:none!important;border-color:var(--acc)!important}
+html[data-skin=calm] .btn{box-shadow:none!important}
+html[data-skin=calm] .lt{border:0;border-radius:14px;box-shadow:none}
+html[data-skin=calm] .lt-face{background:var(--b)!important;box-shadow:none!important}
+html[data-skin=calm] .lt-wall{gap:8px}
+html[data-skin=calm] #tabbar.metro{background:var(--glass)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--gline);box-shadow:0 6px 20px rgba(16,24,40,.08)}
+html[data-skin=calm] #tabbar.metro::before{display:none}
+html[data-skin=calm] #tabbar.metro .mt{--c:var(--acc)!important}
+html[data-skin=calm] #tabbar.metro .mt:not(.on) .mt-face{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--soft)}
+html[data-skin=calm] #tabbar.metro .mt.on .mt-face{background:var(--acc)!important;box-shadow:none!important}
+html[data-skin=calm] #tabbar.metro .mt.on .mt-face::before{display:none}
+
+/* ---------- 2. BOLD METRO / WINDOWS 11 ---------- */
+html[data-skin=metro]{--sys:"Segoe UI Variable Text","Segoe UI",'Inter TD',system-ui,sans-serif;--sysd:"Segoe UI Variable Display","Segoe UI",'Inter TD',system-ui,sans-serif;--acc:#0067c0;
+  --glass:rgba(255,255,255,.8);--gline:rgba(0,0,0,.07);--gshadow:0 2px 4px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.02);--blur:saturate(160%) blur(30px)}
+html[data-skin=metro][data-theme=dark]{--acc:#4cc2ff;--glass:rgba(43,43,43,.82);--gline:rgba(255,255,255,.07);--gshadow:0 2px 4px rgba(0,0,0,.3)}
+html[data-skin=metro] #wall{background:linear-gradient(160deg,#e6ecf3,#eef0f5 50%,#e9edf2)!important}
+html[data-skin=metro][data-theme=dark] #wall{background:linear-gradient(160deg,#1d2026,#202020 50%,#1b1d22)!important}
+html[data-skin=metro] h1{font-weight:300!important;letter-spacing:-.01em!important}
+html[data-skin=metro] :is(h2,h3){font-weight:600!important;letter-spacing:0!important}
+html[data-skin=metro] :is(.hc,.card,.tile){border-radius:8px!important;background:var(--glass)!important;border:1px solid var(--gline)!important;box-shadow:var(--gshadow)!important}
+html[data-skin=metro] :is(.card,.tile)::after{display:none!important}
+html[data-skin=metro] #top{background:rgba(243,243,243,.82)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+html[data-skin=metro][data-theme=dark] #top{background:rgba(32,32,32,.82)!important;border-bottom-color:rgba(255,255,255,.06)!important}
+html[data-skin=metro] :is(.btn,.tb-btn,#top select,input,select,textarea){border-radius:4px!important}
+html[data-skin=metro] .btn{background:rgba(255,255,255,.75)!important;border:1px solid rgba(0,0,0,.07)!important;border-bottom-color:rgba(0,0,0,.16)!important;box-shadow:none!important}
+html[data-skin=metro][data-theme=dark] .btn{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.08)!important}
+html[data-skin=metro] :is(.btn.pri,.pri){background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;box-shadow:none!important}
+html[data-skin=metro][data-theme=dark] :is(.btn.pri,.pri){color:#001a2c!important}
+html[data-skin=metro] .tabs{background:transparent!important;padding:0!important;gap:4px!important;border-bottom:1px solid var(--gline);border-radius:0!important}
+html[data-skin=metro] .tab{border-radius:0!important;background:transparent!important;box-shadow:none!important;border-bottom:3px solid transparent!important;padding:8px 12px!important}
+html[data-skin=metro] .tab.on{border-bottom-color:var(--acc)!important;color:var(--ink)!important}
+html[data-skin=metro] .sky-hero[class*=ph-]{background:var(--acc)!important;border-radius:8px!important;box-shadow:none!important}
+html[data-skin=metro][data-theme=dark] .sky-hero[class*=ph-]{background:#005a9e!important}
+html[data-skin=metro] .sky-hero h1{font-weight:300!important}
+html[data-skin=metro] .sky{opacity:.3!important}
+html[data-skin=metro] .lt-wall{gap:6px}
+html[data-skin=metro] .lt{border:0;border-radius:3px;box-shadow:none}
+html[data-skin=metro] .lt-face{background:var(--b)!important;box-shadow:none!important}
+html[data-skin=metro] .lt-n{font-weight:500;font-size:14px;text-shadow:none}
+html[data-skin=metro] .lt-big{font-weight:300;font-size:30px;text-shadow:none}
+html[data-skin=metro] #tabbar.metro{border-radius:8px;background:rgba(243,243,243,.82);border:1px solid rgba(0,0,0,.08)}
+html[data-skin=metro][data-theme=dark] #tabbar.metro{background:rgba(32,32,32,.85);border-color:rgba(255,255,255,.08)}
+html[data-skin=metro] #tabbar.metro::before{display:none}
+html[data-skin=metro] #tabbar.metro .mt .mt-face{border-radius:4px!important}
+html[data-skin=metro] #tabbar.metro .mt:not(.on) .mt-face{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-skin=metro] #tabbar.metro .mt:not(.on):hover .mt-face{background:rgba(0,0,0,.05)!important}
+html[data-skin=metro] #tabbar.metro .mt.on .mt-face{background:var(--c)!important;box-shadow:none!important}
+html[data-skin=metro] #tabbar.metro .mt.on .mt-face::before{display:none}
+
+/* ---------- 3. WARM & PLAYFUL CLASSROOM ---------- */
+html[data-skin=classroom]{--sys:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",'Inter TD',system-ui,sans-serif;--sysd:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",'Inter TD',system-ui,sans-serif;
+  --paper:#fbf5e9;--glass:#fffdf7;--gline:#eee1c8;--gshadow:0 3px 0 #eadcc0;--blur:none;--acc:#ef7d57;--edge:#eadcc0}
+html[data-skin=classroom][data-theme=dark]{--paper:#1c1914;--glass:#26221b;--gline:#3a3328;--gshadow:0 3px 0 #120f0b;--edge:#120f0b}
+html[data-skin=classroom] #wall{background:var(--paper) radial-gradient(circle,#e7d9bd 1.1px,transparent 1.4px) 0 0/22px 22px!important}
+html[data-skin=classroom][data-theme=dark] #wall{background:var(--paper) radial-gradient(circle,#2f2a21 1.1px,transparent 1.4px) 0 0/22px 22px!important}
+html[data-skin=classroom] :is(.hc,.card,.tile){background:var(--glass)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:2px solid var(--gline)!important;box-shadow:var(--gshadow)!important;border-radius:22px!important}
+html[data-skin=classroom] :is(.card,.tile)::after,html[data-skin=classroom] .tile::before{display:none!important}
+html[data-skin=classroom] #top{background:rgba(251,245,233,.92)!important;border-bottom:2px solid var(--gline)!important}
+html[data-skin=classroom][data-theme=dark] #top{background:rgba(28,25,20,.92)!important}
+html[data-skin=classroom] h1{font-weight:800!important}
+html[data-skin=classroom] .sky-hero[class*=ph-]{background:radial-gradient(120% 90% at 30% 20%,#3b5d4b,#2b4537 70%)!important;border:10px solid #a87445;border-radius:18px!important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 4px 0 #7c5330!important}
+html[data-skin=classroom] .sky-hero h1{color:#fbfbf0!important;text-shadow:0 0 1px rgba(255,255,255,.6),0 0 8px rgba(255,255,255,.15)!important}
+html[data-skin=classroom] .sky{opacity:.45!important;filter:grayscale(1) brightness(1.6)}
+html[data-skin=classroom] :is(.btn.pri,.pri){background:var(--acc)!important;border:0!important;color:#fff!important;box-shadow:0 3px 0 #c35a37!important;border-radius:14px!important}
+html[data-skin=classroom] .btn{background:var(--glass)!important;border:2px solid var(--gline)!important;box-shadow:0 2px 0 var(--edge)!important;border-radius:14px!important}
+html[data-skin=classroom] .tabs{background:#f3e8d2!important;border-radius:14px!important}
+html[data-skin=classroom][data-theme=dark] .tabs{background:#2f2a21!important}
+html[data-skin=classroom] .tab.on{background:var(--glass)!important;box-shadow:0 2px 0 var(--edge)!important}
+html[data-skin=classroom] .lt-wall{gap:12px}
+html[data-skin=classroom] .lt{border:0;border-radius:20px;box-shadow:0 5px 0 color-mix(in srgb,var(--b) 70%,#000)}
+html[data-skin=classroom] .lt-face{background:color-mix(in srgb,var(--a) 55%,var(--b))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)!important}
+html[data-skin=classroom] .lt.press,html[data-skin=classroom] .lt:active{--lp:1;transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--b) 70%,#000)}
+html[data-skin=classroom] .lt-n,html[data-skin=classroom] .lt-big{font-weight:800}
+html[data-skin=classroom] #tabbar.metro{background:var(--glass)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:2px solid var(--gline);box-shadow:0 4px 0 var(--edge);border-radius:24px}
+html[data-skin=classroom] #tabbar.metro::before{display:none}
+html[data-skin=classroom] #tabbar.metro .mt .mt-face{border-radius:16px!important;border:0!important}
+html[data-skin=classroom] #tabbar.metro .mt:not(.on) .mt-face{background:color-mix(in srgb,var(--c) 12%,var(--glass))!important;box-shadow:none!important}
+html[data-skin=classroom] #tabbar.metro .mt.on .mt-face{background:var(--c)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)!important}
+html[data-skin=classroom] #tabbar.metro .mt.on .mt-face::before{display:none}
+
+/* ---------- 4. DARK PRO DASHBOARD ---------- */
+html[data-skin=pro]{color-scheme:dark;background:#070b16;--paper:#070b16;--ink:#e6ebf5;--soft:#8b95ab;--line:rgba(120,150,255,.14);
+  --glass:rgba(14,20,36,.86);--glass2:rgba(18,26,46,.9);--gline:rgba(110,140,255,.16);--gshadow:0 0 0 1px rgba(110,140,255,.06),0 12px 30px rgba(0,0,0,.45);--blur:saturate(140%) blur(18px);
+  --acc:#22d3ee;--green:#2ee6a8;--blue:#60a5fa;--purple:#a78bfa;--orange:#fbbf24;--red:#fb7185}
+html[data-skin=pro] #wall{background:#070b16 linear-gradient(rgba(96,130,255,.055) 1px,transparent 1px) 0 0/34px 34px,#070b16 linear-gradient(90deg,rgba(96,130,255,.055) 1px,transparent 1px) 0 0/34px 34px!important;
+  background-color:#070b16!important}
+html[data-skin=pro] #wall::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 0%,rgba(34,211,238,.12),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(167,139,250,.1),transparent 70%)}
+html[data-skin=pro] :is(.hc,.card,.tile){background:var(--glass)!important;border:1px solid var(--gline)!important;box-shadow:inset 0 1px 0 rgba(34,211,238,.14),var(--gshadow)!important;border-radius:14px!important}
+html[data-skin=pro] :is(.card,.tile)::after{display:none!important}
+html[data-skin=pro] #top{background:rgba(7,11,22,.84)!important;border-bottom:1px solid var(--gline)!important}
+html[data-skin=pro] .sky-hero[class*=ph-]{background:linear-gradient(135deg,#0d1530,#101b3d 60%,#0b1328)!important;border:1px solid rgba(110,140,255,.25);border-radius:16px!important;
+  box-shadow:inset 0 1px 0 rgba(34,211,238,.25),0 0 40px -10px rgba(34,211,238,.25)!important}
+html[data-skin=pro] .sky-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,#a78bfa,transparent);opacity:.8}
+html[data-skin=pro] .sky{opacity:.25!important;filter:hue-rotate(160deg) saturate(.6)}
+html[data-skin=pro] :is(.hs-v,.lt-big,.lt-peek,.r-txt b,.big){font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace!important;letter-spacing:-.03em}
+html[data-skin=pro] :is(.btn.pri,.pri){background:linear-gradient(90deg,#06b6d4,#3b82f6)!important;border:0!important;color:#fff!important;box-shadow:0 0 18px -4px rgba(34,211,238,.6)!important}
+html[data-skin=pro] .btn{background:rgba(110,140,255,.08)!important;border:1px solid var(--gline)!important;color:var(--ink)!important}
+html[data-skin=pro] .tab.on{background:rgba(34,211,238,.12)!important;color:#a5f3fc!important}
+html[data-skin=pro] .lt-wall{gap:8px}
+html[data-skin=pro] .lt{border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:12px;background:#0b1222;box-shadow:0 0 22px -12px var(--a)}
+html[data-skin=pro] .lt-face{background:linear-gradient(160deg,color-mix(in srgb,var(--b) 30%,#0b1222),#0b1222 75%)!important;box-shadow:inset 3px 0 0 var(--a)!important}
+html[data-skin=pro] .lt-big,html[data-skin=pro] .lt-peek{color:color-mix(in srgb,var(--a) 55%,#fff)}
+html[data-skin=pro] #tabbar.metro{background:rgba(7,11,22,.85)!important;border:1px solid var(--gline);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(34,211,238,.15)}
+html[data-skin=pro] #tabbar.metro::before{display:none}
+html[data-skin=pro] #tabbar.metro .mt:not(.on) .mt-face{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:color-mix(in srgb,var(--c) 55%,#fff)}
+html[data-skin=pro] #tabbar.metro .mt.on .mt-face{background:color-mix(in srgb,var(--c) 22%,#0b1222)!important;border:1px solid var(--c)!important;box-shadow:0 0 16px -4px var(--c)!important}
+html[data-skin=pro] #tabbar.metro .mt.on .mt-face::before{display:none}
+
+/* style picker */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 2px}
+.sk-c{border:2px solid var(--gline,#ddd);border-radius:16px;padding:0;overflow:hidden;background:var(--glass,#fff);cursor:pointer;font:inherit;color:var(--ink);text-align:left;transition:transform .15s,border-color .2s}
+.sk-c:active{transform:scale(.97)}.sk-c.on{border-color:var(--green)}
+.sk-c i{display:block;height:74px;position:relative}.sk-c b{display:block;padding:8px 10px 0;font-size:13.5px}.sk-c small{display:block;padding:0 10px 9px;color:var(--soft);font-size:11.5px;line-height:1.3}
+.sk-c i::before,.sk-c i::after{content:"";position:absolute}
+.sk-calm i{background:#f5f6f8}.sk-calm i::before{left:10px;right:10px;top:10px;height:26px;border-radius:7px;background:#1d4a40}.sk-calm i::after{left:10px;width:45%;top:42px;height:22px;border-radius:7px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1),calc(100% + 8px) 0 0 #fff}
+.sk-metro i{background:#e6ecf3}.sk-metro i::before{left:10px;top:10px;width:58px;height:54px;background:#0067c0;box-shadow:62px 0 0 #e81123,62px 28px 0 #00a300}.sk-metro i::after{left:134px;top:10px;width:26px;height:26px;background:#ff8c00;box-shadow:0 28px 0 #6b3fa0}
+.sk-classroom i{background:#fbf5e9 radial-gradient(circle,#e7d9bd 1px,transparent 1.3px) 0 0/10px 10px}.sk-classroom i::before{left:10px;right:10px;top:8px;height:32px;border-radius:6px;background:#2e4b3c;border:4px solid #a87445;box-sizing:border-box}.sk-classroom i::after{left:10px;top:46px;width:40px;height:20px;border-radius:9px;background:#f7a8a0;box-shadow:46px 0 0 #9fd8c4,92px 0 0 #ffd77a,0 3px 0 #d78880}
+.sk-pro i{background:#070b16 linear-gradient(rgba(96,130,255,.12) 1px,transparent 1px) 0 0/12px 12px}.sk-pro i::before{left:10px;right:10px;top:10px;height:28px;border-radius:6px;border:1px solid rgba(110,140,255,.35);background:linear-gradient(135deg,#0d1530,#101b3d)}.sk-pro i::after{left:10px;right:10px;top:46px;height:2px;background:linear-gradient(90deg,#22d3ee,#a78bfa);box-shadow:0 10px 0 rgba(34,211,238,.35)}
+.sk-original i{background:linear-gradient(135deg,#ffb36b,#f7836b 40%,#5fb6c9)}.sk-original i::before{left:10px;top:40px;width:40px;height:24px;border-radius:8px;background:#1fa684;box-shadow:46px 0 0 #3b82f6,92px 0 0 #8b5cf6}
 </style>
 </head>
 <body>
@@ -1340,7 +1487,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.3.3';
+const TD_VERSION='1.4.0';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1473,7 +1620,7 @@ const Look=(()=>{
     return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(ha))/R}
   const rd=()=>{try{return JSON.parse(localStorage.getItem('gd-ui')||'{}')}catch(e){return{}}};
   const mode=()=>{const t=rd().theme;return['neon','light','auto'].includes(t)?t:'light'};
-  const dark=()=>{const m=mode();return m==='neon'?true:m==='light'?false:sunAlt()<=0};
+  const dark=()=>{if(localStorage.getItem('td-skin')==='pro')return true;const m=mode();return m==='neon'?true:m==='light'?false:sunAlt()<=0};
   let bc=null;try{bc='BroadcastChannel' in window?new BroadcastChannel('godensio-suite'):null}catch(e){}
   function apply(anim){const H=document.documentElement,d=dark(),v=d?'dark':'light';if(H.dataset.theme===v)return;
     if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches){H.classList.add('th-fade');setTimeout(()=>H.classList.remove('th-fade'),700)}
@@ -1487,6 +1634,18 @@ const Look=(()=>{
   return{mode,dark,set,apply,toggle(){set(dark()?'light':'neon')}};
 })();
 
+
+/* ===== Styles (skins) ===== */
+const Skin=(()=>{const L=[['calm','Calm','Clean white cards, one accent colour'],['metro','Metro','Flat colour tiles, Windows 11 glass'],['classroom','Classroom','Paper, chalkboard and sticker colours'],['pro','Pro Dark','Navy dashboard with neon lines'],['original','Original','The colourful glass look']];
+  const get=()=>{const v=localStorage.getItem('td-skin');return L.some(x=>x[0]===v)?v:'calm'};
+  function apply(){const H=document.documentElement,v=get();if(v==='original')delete H.dataset.skin;else H.dataset.skin=v;
+    const m=document.querySelector('meta[name=theme-color]');if(m&&v==='pro')m.content='#070b16'}
+  function set(v){try{localStorage.setItem('td-skin',v)}catch(e){}apply();if(typeof Look!=='undefined'){document.documentElement.dataset.theme='';Look.apply(false)}
+    if(typeof renderTop==='function'&&document.getElementById('top')?.innerHTML)renderTop();if(typeof render==='function')render()}
+  function cards(){const c=get();return `<div class="sk-grid">${L.map(([k,n,d])=>`<button class="sk-c sk-${k}${c===k?' on':''}" onclick="Skin.set('${k}')"><i></i><b>${n}${c===k?' ✓':''}</b><small>${d}</small></button>`).join('')}</div>`}
+  function pick(){modal(`<div class="sheet-h"><i></i></div><h2>Style</h2><p class="muted small" style="margin-top:0">Pick how Teacher Desk looks. Light and dark still follow your usual setting (Pro Dark is always dark).</p><div id="skPick">${cards()}</div>`);
+    document.getElementById('skPick').addEventListener('click',()=>setTimeout(()=>{const e=document.getElementById('skPick');if(e)e.innerHTML=cards()},0))}
+  apply();return{get,set,apply,cards,pick,list:L}})();
 /* Office Desk as a second main program inside Teacher Desk */
 let PROG='teacher';
 const Office={
@@ -1829,7 +1988,7 @@ function renderTop(){
    ${PROG==='teacher'?`<button class="tb-btn icon d-only" id="undoBtn" title="Undo (⌘Z / Ctrl+Z)" aria-label="Undo" onclick="undo()" ${UNDO.length?'':'disabled'}>${IC.undo}</button><button class="tb-btn icon d-only" title="Redo (⇧⌘Z / Ctrl+Y)" aria-label="Redo" onclick="redo()">${IC.redo}</button>`:''}
    ${PROG==='teacher'?`<button class="tb-btn icon rem-b" title="Reminders" aria-label="Reminders" onclick="remPanel()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="remBadge" style="display:none"></i></button>`:''}
    ${PROG==='teacher'?`<button class="tb-btn${S.view==='library'?' on':''}" title="Library: everything you made in any Godensio desk" onclick="go('library')">${IC.lib}<span class="d-only">Library</span></button>`:''}
-   <button class="tb-btn icon th-btn" title="${Look.dark()?'Switch every desk to Light':'Switch every desk to Dark'}" aria-label="Switch light or dark" onclick="Look.toggle()">${Look.dark()?IC.sun:IC.moon}</button>
+   <button class="tb-btn icon" title="Style" aria-label="Change style" onclick="Skin.pick()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2.1a3.9 3.9 0 0 0 4-4C20.5 6.3 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></svg></button><button class="tb-btn icon th-btn" title="${Look.dark()?'Switch every desk to Light':'Switch every desk to Dark'}" aria-label="Switch light or dark" onclick="Look.toggle()">${Look.dark()?IC.sun:IC.moon}</button>
    <button class="tb-btn icon${S.view==='settings'?' on':''}" title="Settings" aria-label="Settings" onclick="go('settings')">${IC.gear}</button>`;
 }
 
@@ -4226,7 +4385,7 @@ function vSettings(){
   return `<div class="head"><h1>Settings</h1><button class="btn" onclick="showSetup()">↺ Run setup again</button></div><div class="grid2 set-grid">
   <div class="card"><h2>Appearance</h2><p class="small muted" style="margin-top:0">One setting for every Godensio desk on this device: Teacher Desk, Office Desk and the rest change together.</p>
    <div class="tabs" style="display:flex"><div class="tab${lm==='light'?' on':''}" style="flex:1;text-align:center" onclick="Look.set('light')">☀️ Light</div><div class="tab${lm==='neon'?' on':''}" style="flex:1;text-align:center" onclick="Look.set('neon')">🌙 Dark</div><div class="tab${lm==='auto'?' on':''}" style="flex:1;text-align:center" onclick="Look.set('auto')">🌗 Auto</div></div>
-   <p class="small muted">${lm==='auto'?'Auto: light while the sun is up, dark after sunset.':lm==='neon'?'Dark is on for every desk.':'Light is on for every desk.'}</p><h3 style="margin:16px 0 6px;font-size:15px">Home tiles</h3><div class="tabs" style="display:flex"><div class="tab${localStorage.getItem('td-tiles')!=='still'?' on':''}" style="flex:1;text-align:center" onclick="localStorage.removeItem('td-tiles');ltStart();render()">Live (slide to show details)</div><div class="tab${localStorage.getItem('td-tiles')==='still'?' on':''}" style="flex:1;text-align:center" onclick="localStorage.setItem('td-tiles','still');ltStart();render()">Still</div></div><p class="small muted">${localStorage.getItem('td-tiles')==='still'?'Tiles stay still. Wide tiles still show their main number.':'One tile at a time slides up to show its details, and they pause while you are scrolling or tapping.'}</p><label style="margin-top:12px">🌐 Language</label><select class="gd-nolang" onchange="TDLang.set(this.value)">${TDLang.list.map(([k,l])=>`<option value="${k}"${TDLang.pref()===k?' selected':''}>${l}</option>`).join('')}</select><p class="small muted">Menus and buttons change language in every Godensio desk. Your own classes, names and documents stay as you wrote them.</p></div>
+   <p class="small muted">${lm==='auto'?'Auto: light while the sun is up, dark after sunset.':lm==='neon'?'Dark is on for every desk.':'Light is on for every desk.'}</p><h3 style="margin:16px 0 6px;font-size:15px">Style</h3>${Skin.cards()}<h3 style="margin:16px 0 6px;font-size:15px">Home tiles</h3><div class="tabs" style="display:flex"><div class="tab${localStorage.getItem('td-tiles')!=='still'?' on':''}" style="flex:1;text-align:center" onclick="localStorage.removeItem('td-tiles');ltStart();render()">Live (slide to show details)</div><div class="tab${localStorage.getItem('td-tiles')==='still'?' on':''}" style="flex:1;text-align:center" onclick="localStorage.setItem('td-tiles','still');ltStart();render()">Still</div></div><p class="small muted">${localStorage.getItem('td-tiles')==='still'?'Tiles stay still. Wide tiles still show their main number.':'One tile at a time slides up to show its details, and they pause while you are scrolling or tapping.'}</p><label style="margin-top:12px">🌐 Language</label><select class="gd-nolang" onchange="TDLang.set(this.value)">${TDLang.list.map(([k,l])=>`<option value="${k}"${TDLang.pref()===k?' selected':''}>${l}</option>`).join('')}</select><p class="small muted">Menus and buttons change language in every Godensio desk. Your own classes, names and documents stay as you wrote them.</p></div>
   <div class="card"><h2>About you</h2><div class="wz-grid"><div><label>Title</label><select onchange="S.titleP=this.value;S.teacher=[S.titleP,S.teacherName].filter(Boolean).join(' ');save()">${['','Ms.','Mrs.','Mr.','Mx.','Dr.','Prof.'].map(t=>`<option${t===(S.titleP||'')?' selected':''} value="${t}">${t||'(none)'}</option>`).join('')}</select></div>
    <div class="span2">${fld('Your name',S.teacherName||'',`S.teacherName=this.value;S.teacher=[S.titleP,S.teacherName].filter(Boolean).join(' ');save()`)}</div></div>
    <div style="margin-top:10px">${fld('School',S.school,`setF('S',0,'school',this.value)`)}</div>${S.deped&&S.deped.on?`<div style="margin-top:10px">${fld('School ID (DepEd)',S.schoolId||'',`setF('S',0,'schoolId',this.value)`)}</div>`:''}
