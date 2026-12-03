@@ -1402,8 +1402,9 @@ html[data-skin=xp] #mbox{background:var(--xpbar) top/100% 28px no-repeat,#ece9d8
 .iv-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:10px}.ew-r{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.ew-r span{flex:1;font-size:13px;opacity:.8}
 .bk label{display:flex;flex-direction:column;font-size:11px;gap:2px}.bk input,.bk select{font-size:12px;padding:4px}.an-r{padding:10px;border-radius:10px;background:var(--glass);margin:8px 0}
 .ck-b{min-width:38px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;color:inherit}.ck-CO{background:#34c75933}.ck-DV{background:#ffcc0033}.ck-BG{background:#ff3b3022}
-.pm-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.pm-n{margin-left:auto;font-size:12px;opacity:.7}.pm-e{display:flex;gap:8px;align-items:center;padding:4px 0}.pm-e a{flex:1}
+.pm-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.pm-h select,.pm-h input{width:auto!important;flex:0 0 auto}.pm-n{margin-left:auto;font-size:12px;opacity:.7}.pm-e{display:flex;gap:8px;align-items:center;padding:4px 0}.pm-e a{flex:1}
 .pl-ros{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;max-height:55vh;overflow:auto}.pl-ros .btn{justify-content:center;font-size:16px;padding:12px}
+@media(max-width:520px){#tabbar.six .tb-l,#tabbar.six .tb-l.lg{font-size:10.5px!important;letter-spacing:-.25px;max-width:100%;overflow:visible;text-overflow:clip;white-space:nowrap}#tabbar.six .mt{min-width:0}#tabbar.six .mt-face{padding-left:0!important;padding-right:0!important}#tabbar.six .mt.on .tb-l{font-size:12px!important}#tabbar.six .tb-l{width:auto!important;text-align:center}#tabbar.six{gap:2px!important}}
 </style>
 </head>
 <body>
@@ -2052,18 +2053,18 @@ const GD_LOGO=`<svg class="gd-mark" viewBox="0 0 64 64" aria-hidden="true"><defs
 const VIEWS={home:'Home',lessons:'Lesson Planner',syllabus:'Syllabus Builder',calendar:'Timetable & Calendar',quizzes:'Quiz & Worksheet Maker',grades:'Gradebook',attendance:'Attendance & Behavior',rubrics:'Rubrics & Grading',tools:'Classroom Tools',messages:'Parent Messages',library:'Library',classes:'Classes & Students',settings:'Settings',deped:'DepEd Center',tos:'Table of Specifications',pmes:'PMES Evidence'};
 const TABS=[['home','home','Home'],['lessons','lessons','Lessons'],['grades','grades','Grades'],['attendance','attendance','Attendance'],['more','more','More']];
 function renderTabs(){
-  const more=!['home','lessons','grades','attendance'].includes(S.view);
-  const TC={home:'#0f9d75',lessons:'#0a84ff',grades:'#7a4cf0',attendance:'#f08a00',more:'#5f6b78'};
+  const dv=S.deped&&S.deped.on&&['deped','tos','pmes'].includes(S.view); const more=!dv&&!['home','lessons','grades','attendance'].includes(S.view);
+  const TC={home:'#0f9d75',lessons:'#0a84ff',grades:'#7a4cf0',attendance:'#f08a00',deped:'#3949ab',more:'#5f6b78'};
   const tb=document.getElementById('tabbar');tb.classList.add('metro');
-  const act=more?'more':S.view,flip=tb._last&&tb._last!==act;tb._last=act;
-  tb.innerHTML=TABS.map(([k,ic,n])=>`<button class="mt${k===act?' on'+(flip?' flip':''):''}" style="--c:${TC[k]}" onclick="${k==='more'?'moreSheet()':`go('${k}')`}" aria-label="${n}"><span class="mt-face"><span class="tb-ic">${MI(ic)}</span><span class="tb-l${n.length>8?' lg':''}">${n}</span><b class="mt-ind"></b></span></button>`).join('');
+  const act=dv?'deped':more?'more':S.view,flip=tb._last&&tb._last!==act;tb._last=act;
+  const DT=S.deped&&S.deped.on,TB=DT?[...TABS.slice(0,4),['deped','report','DepEd'],TABS[4]]:TABS; tb.classList.toggle('six',!!DT); tb.innerHTML=TB.map(([k,ic,n])=>`<button class="mt${k===act?' on'+(flip?' flip':''):''}" style="--c:${TC[k]}" onclick="${k==='more'?'moreSheet()':`go('${k}')`}" aria-label="${n}"><span class="mt-face"><span class="tb-ic">${MI(ic)}</span><span class="tb-l${n.length>8?' lg':''}">${n}</span><b class="mt-ind"></b></span></button>`).join('');
 }
 function classSheet(){
   const c=cls();
   modal(`<div class="sheet-h"><i></i></div><h2>Switch class</h2><div class="sheet-list">${S.classes.map(x=>`<button onclick="closeModal();setActive('${x.id}')" style="${c&&x.id===c.id?'border-color:var(--green);background:#fff':''}"><span class="${c&&x.id===c.id?'cs-on':''}">${c&&x.id===c.id?MI('check'):esc(x.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><b>${esc(x.name)}</b><small>${esc(x.subject||'')}${x.grade?' · Grade '+esc(x.grade):''} · ${x.students.length} students</small></button>`).join('')}<button onclick="closeModal();newClassDialog()"><span>${MI('plus')}</span><b>New class</b><small>Add a class and its students</small></button></div>`);
 }
 function moreSheet(){
-  const it=[...(S.deped&&S.deped.on?[['deped','report','g-indigo','DepEd Center'],['tos','quizzes','g-teal','TOS'],['pmes','report','g-green','PMES evidence']]:[]),['quizzes','quizzes','g-orange','Quizzes'],['calendar','calendar','g-red','Calendar'],['classes','students','g-sky','Students'],['rubrics','rubrics','g-purple','Rubrics'],['tools','tools','g-pink','Class Tools'],['messages','parents','g-coral','Parents'],['syllabus','syllabus','g-indigo','Syllabus'],['library','lessons','g-teal','Library'],['settings','','g-gray','Settings']];
+  const it=[...([]),['quizzes','quizzes','g-orange','Quizzes'],['calendar','calendar','g-red','Calendar'],['classes','students','g-sky','Students'],['rubrics','rubrics','g-purple','Rubrics'],['tools','tools','g-pink','Class Tools'],['messages','parents','g-coral','Parents'],['syllabus','syllabus','g-indigo','Syllabus'],['library','lessons','g-teal','Library'],['settings','','g-gray','Settings']];
   modal(`<div class="sheet-h"><i></i></div><h2>More</h2><div class="more-grid">${it.map(([k,ic,col,n])=>`<button onclick="closeModal();go('${k}')">${ic?TILE(ic,col):`<span class="tdi tdi-s ${col}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 5v3.5M16 23.5V27M5 16h3.5M23.5 16H27M8.2 8.2l2.5 2.5M21.3 21.3l2.5 2.5M8.2 23.8l2.5-2.5M21.3 10.7l2.5-2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>`}<b>${n}</b></button>`).join('')}</div>
    <div class="sheet-list" style="margin-top:12px"><button onclick="classSheet()"><span>${MI('switch')}</span><b>Switch class</b><small>Now: ${esc(cls()?.name||'none')}</small></button><button onclick="closeModal();newClassDialog()"><span>${MI('plus')}</span><b>New class</b><small>Add a class and its students</small></button></div>`);
 }

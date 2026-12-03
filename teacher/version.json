@@ -1,6 +1,7 @@
 {
  "version": "1.6.0",
  "notes": [
+  "DepEd Center now has its own tab in the main menu",
   "Table of Specifications builder (60-30-10) that makes the test from your quizzes",
   "Least-mastered competencies (MPS) report",
   "Week view of lesson plans with copy-forward and competencies covered",
