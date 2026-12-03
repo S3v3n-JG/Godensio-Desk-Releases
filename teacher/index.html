@@ -1026,6 +1026,15 @@ html[data-theme=dark] .lk-card{background:rgba(30,30,32,.92);color:#fff}.lk-card
 .dock{gap:10px;padding:14px 18px 10px;border-radius:30px}
 @media(max-width:760px){.tdi{width:52px;height:52px;border-radius:15px}.tdi svg{width:32px;height:32px}}
 html[data-theme=dark] .tdi-badge,html[data-theme=dark] .tdi-live{box-shadow:0 0 0 2px #1c1c1e}
+.dc-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.dc-sum div{background:var(--glass2,rgba(0,0,0,.03));border:1px solid var(--gline);border-radius:12px;padding:8px 10px}.dc-sum small{display:block;color:var(--soft);font-size:11px}.dc-sum b{font-size:15px}
+.dc-t{width:100%;border-collapse:collapse;font-size:13px}.dc-t th{text-align:left;font-size:11.5px;color:var(--soft);font-weight:650;padding:6px 8px;border-bottom:1px solid var(--gline)}.dc-t td{padding:8px;border-bottom:1px solid var(--gline);vertical-align:top}
+.dc-rcm{display:flex;gap:6px;align-items:center;margin:2px 0}.dc-rcm span:first-child{min-width:70px;font-size:12px}.dc-rcm input{width:70px;padding:4px 6px}
+.dc-flag{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 6px;margin-left:4px}
+.dc-ab{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--gline)}.dc-ab>span:first-child{flex:1}.dc-j{display:flex!important;gap:4px;align-items:center}.dc-j input{width:auto!important}
+.dc-aw{margin:0;padding-left:20px;columns:2}.dc-forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.dc-forms .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto;padding:10px 12px;text-align:left}.dc-forms b{font-size:15px}.dc-forms small{color:var(--soft);font-size:11.5px;font-weight:500}
+.grid2[hidden],hr[hidden]{display:none!important}.ilaw-ai{display:grid!important;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin-top:12px}.ilaw-ai input{width:18px!important;height:18px;margin:2px 0 0}
+.ilaw-note{background:var(--green2,#e6f4ef);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45}
+.ilaw-h{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:16px}.ilaw-h span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:800;font-size:15px}
 /* ===== line icons & small tiles ===== */
 .mi{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:6px}.tab .mi,.seg .mi{opacity:.75}.tab.on .mi,.seg .on .mi{opacity:1;color:var(--green)}
 .tdi.tdi-s{width:40px;height:40px;border-radius:12px}.tdi.tdi-s svg{width:26px;height:26px}.g-gray{--a:#a7b0bb;--b:#5f6b78}
@@ -1539,7 +1548,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.4.5';
+const TD_VERSION='1.5.0';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1960,7 +1969,7 @@ function clearRubricUI(){modal(`<div class="sheet-h"><i></i></div><h2>Clear this
   <button onclick="closeModal();clearRubric(false)"><span>🧹</span><b>Clear the descriptions</b><small>Empty every level box. Keep the criteria, weights and points.</small></button>
   <button onclick="closeModal();clearRubric(true)"><span>🗑️</span><b>Clear everything</b><small>Empty the title, criteria names and every description. Keep the levels and points.</small></button></div>`)}
 function clearRubric(all){const r=curR();if(!r)return;r.crit.forEach(c=>{c.desc=r.levels.map(()=>'');if(all)c.name=''});if(all)r.title='';save();render();toast(all?'Rubric cleared':'Descriptions cleared')}
-function clearLesson(){const l=getObj('lesson',S.sel.lesson);if(!l)return;['objectives','standards','materials','vocab','diff','assess','homework','notes','content','reflection','topic'].forEach(k=>{if(typeof l[k]==='string')l[k]=''});(l.steps||[]).forEach(x=>x.desc='');save();render();toast('Lesson plan cleared')}
+function clearLesson(){const l=getObj('lesson',S.sel.lesson);if(!l)return;['objectives','standards','materials','vocab','diff','assess','homework','notes','content','reflection','topic','perfStd','lc','integ','wfRemed','wfMastered','wfEnrich','wfNext','wfCounts'].forEach(k=>{if(typeof l[k]==='string')l[k]=''});(l.steps||[]).forEach(x=>x.desc='');save();render();toast('Lesson plan cleared')}
 function clearQuiz(){const q=curQ();if(!q)return;q.instructions='';q.qs=[];addQ('mc',1);save();render();toast('Quiz cleared')}
 function clearSyllabus(){const sy=curSyl();if(!sy)return;['desc','book','author','materials','grading','expectations','attendance','late','honesty','hours','contact'].forEach(k=>{if(typeof sy[k]==='string')sy[k]=''});sy.extras=[];sy.units=[];save();render();toast('Syllabus cleared')}
 function clearTpl(){const t=getObj('tpl',S.sel.tpl)||S.tpls[0];if(!t)return;t.subject='';t.body='';save();render();toast('Message cleared')}
@@ -2013,7 +2022,7 @@ function stuFinal(c,sid,term){
   if(wsum===0){const p=catPct(c,sid,null,term);return p}
   return tot/wsum}
 const PM=[[97,'A+'],[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-']];
-const letter=p=>{if(p==null)return '–';if(S.scale==='deped')return String(Math.round(p));if(S.scale==='pct')return Math.round(p)+'%';if(S.scale==='pm'){const r=PM.find(x=>p>=x[0]);return r?r[1]:'F'}return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'};
+const letter=p=>{if(p==null)return '–';if(S.scale==='deped'){const c0=typeof cls==='function'&&cls();return c0&&typeof depedOn==='function'&&depedOn(c0)?gradeShow(c0,p):String(Math.round(p))}if(S.scale==='pct')return Math.round(p)+'%';if(S.scale==='pm'){const r=PM.find(x=>p>=x[0]);return r?r[1]:'F'}return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'};
 const scaleText=()=>S.scale==='deped'?'DepEd: numeric grades. Advancing 90–100 · Benchmarking 80–89 · Connecting 75–79 · Developing 65–74 · Emerging below 65. Passing 75.':S.scale==='pct'?'Percent only (no letter grades)':S.scale==='pm'?'A+ 97 · A 93 · A− 90 · B+ 87 · B 83 · B− 80 · C+ 77 · C 73 · C− 70 · D+ 67 · D 63 · D− 60 · F below 60':'A 90+ · B 80–89 · C 70–79 · D 60–69 · F below 60';
 const fmtP=p=>p==null?'–':p.toFixed(1)+'%';
 function classAvg(c){const v=c.students.map(s=>stuFinal(c,s.id)).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
@@ -2032,7 +2041,7 @@ const IC={
  gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 const GD_LOGO=`<svg class="gd-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gdT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9478"/><stop offset="1" stop-color="#1b463b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#gdT)"/><path class="gd-arc" d="M46.16 13.88 A23 23 0 1 0 55.00 32.00" fill="none" stroke="#f3eee2" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f5b63f" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.10" x2="54.69" y2="18.90"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g><g class="gd-needle"><rect x="31" y="29.2" width="17" height="5.6" rx="1.2" fill="#f5b63f"/><rect x="31" y="29.2" width="3.4" height="5.6" rx="1" fill="#e5674f"/><path d="M48 29.2 L55.6 32 L48 34.8 Z" fill="#f3d9b1"/><path d="M53 31.1 L55.6 32 L53 32.9 Z" fill="#2b2b2b"/></g><circle cx="32" cy="32" r="4.2" fill="#f3eee2"/></svg>`;
-const VIEWS={home:'Home',lessons:'Lesson Planner',syllabus:'Syllabus Builder',calendar:'Timetable & Calendar',quizzes:'Quiz & Worksheet Maker',grades:'Gradebook',attendance:'Attendance & Behavior',rubrics:'Rubrics & Grading',tools:'Classroom Tools',messages:'Parent Messages',library:'Library',classes:'Classes & Students',settings:'Settings'};
+const VIEWS={home:'Home',lessons:'Lesson Planner',syllabus:'Syllabus Builder',calendar:'Timetable & Calendar',quizzes:'Quiz & Worksheet Maker',grades:'Gradebook',attendance:'Attendance & Behavior',rubrics:'Rubrics & Grading',tools:'Classroom Tools',messages:'Parent Messages',library:'Library',classes:'Classes & Students',settings:'Settings',deped:'DepEd Center'};
 const TABS=[['home','home','Home'],['lessons','lessons','Lessons'],['grades','grades','Grades'],['attendance','attendance','Attendance'],['more','more','More']];
 function renderTabs(){
   const more=!['home','lessons','grades','attendance'].includes(S.view);
@@ -2046,7 +2055,7 @@ function classSheet(){
   modal(`<div class="sheet-h"><i></i></div><h2>Switch class</h2><div class="sheet-list">${S.classes.map(x=>`<button onclick="closeModal();setActive('${x.id}')" style="${c&&x.id===c.id?'border-color:var(--green);background:#fff':''}"><span class="${c&&x.id===c.id?'cs-on':''}">${c&&x.id===c.id?MI('check'):esc(x.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span><b>${esc(x.name)}</b><small>${esc(x.subject||'')}${x.grade?' · Grade '+esc(x.grade):''} · ${x.students.length} students</small></button>`).join('')}<button onclick="closeModal();newClassDialog()"><span>${MI('plus')}</span><b>New class</b><small>Add a class and its students</small></button></div>`);
 }
 function moreSheet(){
-  const it=[['quizzes','quizzes','g-orange','Quizzes'],['calendar','calendar','g-red','Calendar'],['classes','students','g-sky','Students'],['rubrics','rubrics','g-purple','Rubrics'],['tools','tools','g-pink','Class Tools'],['messages','parents','g-coral','Parents'],['syllabus','syllabus','g-indigo','Syllabus'],['library','lessons','g-teal','Library'],['settings','','g-gray','Settings']];
+  const it=[...(S.deped&&S.deped.on?[['deped','report','g-indigo','DepEd Center']]:[]),['quizzes','quizzes','g-orange','Quizzes'],['calendar','calendar','g-red','Calendar'],['classes','students','g-sky','Students'],['rubrics','rubrics','g-purple','Rubrics'],['tools','tools','g-pink','Class Tools'],['messages','parents','g-coral','Parents'],['syllabus','syllabus','g-indigo','Syllabus'],['library','lessons','g-teal','Library'],['settings','','g-gray','Settings']];
   modal(`<div class="sheet-h"><i></i></div><h2>More</h2><div class="more-grid">${it.map(([k,ic,col,n])=>`<button onclick="closeModal();go('${k}')">${ic?TILE(ic,col):`<span class="tdi tdi-s ${col}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 5v3.5M16 23.5V27M5 16h3.5M23.5 16H27M8.2 8.2l2.5 2.5M21.3 21.3l2.5 2.5M8.2 23.8l2.5-2.5M21.3 10.7l2.5-2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>`}<b>${n}</b></button>`).join('')}</div>
    <div class="sheet-list" style="margin-top:12px"><button onclick="classSheet()"><span>${MI('switch')}</span><b>Switch class</b><small>Now: ${esc(cls()?.name||'none')}</small></button><button onclick="closeModal();newClassDialog()"><span>${MI('plus')}</span><b>New class</b><small>Add a class and its students</small></button></div>`);
 }
@@ -2131,7 +2140,7 @@ function vHome(){
   if(c){
     if(isSchool&&!attTaken&&c.students.length)A.push(['attendance','g-green',`Attendance not taken for <b>${esc(c.name)}</b>`,'Take it',"go('attendance')"]);
     const P=c.students.map(s=>predict(c,s));const risk=P.filter(p=>p.status==='risk');
-    if(risk.length)A.push(['grades','g-red',`<b>${risk.length} student${risk.length===1?'':'s'}</b> at risk of failing: ${risk.slice(0,3).map(p=>esc(firstName(p.s.name))).join(', ')}${risk.length>3?'…':''}`,'See why',"GB().tab='predict';go('grades')"]);
+    {const ab=c.students.filter(s=>{const x=absInfo(c,s);return (x.over&&!x.ok)||x.near});if(ab.length)A.push(['attendance','g-orange',`<b>${ab.length} learner${ab.length===1?'':'s'}</b> near or over the 20% absence limit: ${ab.slice(0,3).map(s=>esc(firstName(s.name))).join(', ')}${ab.length>3?'…':''}`,'Check',"go('deped')"])} if(risk.length)A.push(['grades','g-red',`<b>${risk.length} student${risk.length===1?'':'s'}</b> at risk of failing: ${risk.slice(0,3).map(p=>esc(firstName(p.s.name))).join(', ')}${risk.length>3?'…':''}`,'See why',"GB().tab='predict';go('grades')"]);
     const miss=c.students.reduce((t,s)=>t+c.asg.filter(a=>String(c.scores[a.id]?.[s.id]??'').toUpperCase()==='M').length,0);
     if(miss)A.push(['quizzes','g-orange',`<b>${miss} missing assignment${miss===1?'':'s'}</b> marked in the gradebook`,'Review',"GB().tab='scores';go('grades')"]);
     const ung=c.asg.filter(a=>(!a.date||a.date<=T)&&c.students.length&&c.students.every(s=>{const v=c.scores[a.id]?.[s.id];return v===''||v==null}));
@@ -2358,7 +2367,7 @@ function stuSheet(id,missing){SS={id,missing:!!missing};const c=cls(),s=c.studen
    <div class="row" style="gap:6px;margin:0 0 10px"><span id="ssAct" class="row" style="gap:6px;margin:0">${stuActs(s)}</span><button class="btn sm pri" onclick="parentShare('${s.id}')">📤 Share progress</button></div>
    <div class="ss-sec"><h3>Student</h3><div class="grid2">${F('Full name','name',s.name)}${F('Student ID / LRN','sid',s.sid)}${F('Birthday','bday',s.bday,'date')}<div><label>Sex</label><select onchange="stuSet('sex',this.value)"><option value="">—</option><option value="M"${s.sex==='M'?' selected':''}>Male</option><option value="F"${s.sex==='F'?' selected':''}>Female</option></select></div>${F('Nickname','nick',s.nick,'text','What they like to be called')}</div></div>
    <div class="ss-sec" id="ssG"><h3>Parent / guardian</h3><div class="grid2">${F('Name','parent',s.parent,'text','e.g. Rosa Lopez')}${R('rel',s.rel)}${F('Mobile','phone',s.phone,'tel','e.g. 0917 123 4567','tel')}${F('Email','email',s.email,'email','name@example.com','email')}</div></div>
-   <details class="ss-sec"${p2.name||p2.phone?' open':''}><summary><h3 style="display:inline">Second contact</h3> <span class="small muted">optional</span></summary><div class="grid2">${F('Name','p2.name',p2.name)}${R('p2.rel',p2.rel)}${F('Mobile','p2.phone',p2.phone,'tel')}${F('Email','p2.email',p2.email,'email')}</div></details>
+   <details class="ss-sec"${s.mt||s.addr?' open':''}><summary><h3 style="display:inline">DepEd details</h3> <span class="small muted">for SF1</span></summary><div class="grid2">${F('Mother tongue','mt',s.mt)}${F('IP / ethnic group','ip',s.ip)}${F('Religion','relig',s.relig)}${F('Address','addr',s.addr)}${F("Father's name",'father',s.father)}${F("Mother's maiden name",'mother',s.mother)}</div></details> <details class="ss-sec"${p2.name||p2.phone?' open':''}><summary><h3 style="display:inline">Second contact</h3> <span class="small muted">optional</span></summary><div class="grid2">${F('Name','p2.name',p2.name)}${R('p2.rel',p2.rel)}${F('Mobile','p2.phone',p2.phone,'tel')}${F('Email','p2.email',p2.email,'email')}</div></details>
    <details class="ss-sec"${s.addr||s.notes?' open':''}><summary><h3 style="display:inline">Address & notes</h3> <span class="small muted">optional</span></summary><div><label>Home address</label><input value="${esc(s.addr||'')}" oninput="stuSet('addr',this.value)"></div><div style="margin-top:8px"><label>Notes for the teacher (allergies, support needs, pick-up)</label><textarea rows="2" oninput="stuSet('notes',this.value)">${esc(s.notes||'')}</textarea></div></details>
    <div class="row" style="margin-top:12px"><button class="btn sm" onclick="stuStep(-1)" ${i?'':'disabled'}>← ${i?esc(firstName(c.students[i-1].name)):'Previous'}</button><div class="spacer"></div><span class="small muted">${i+1} of ${c.students.length}</span><div class="spacer"></div>
     ${SS.missing?`<button class="btn pri sm" onclick="stuNextMissing()">Next missing →</button>`:`<button class="btn sm" onclick="stuStep(1)" ${i<c.students.length-1?'':'disabled'}>${i<c.students.length-1?esc(firstName(c.students[i+1].name)):'Next'} →</button>`}</div>`);
@@ -2386,21 +2395,67 @@ function pasteUpdate(){const t=document.getElementById('bulk').value;const c=cls
   save();render();toast(up?`Updated ${up} student${up===1?'':'s'} (only empty fields are filled)`:'No matching students found — names must match the class list')}
 
 /* ========== LESSON PLANNER ========== */
-const LTPL={
+const LTPL={'DepEd ILAW (DO 16, s. 2026)':[['Introduction and activation',5,'Connect to what learners know; share today\'s intention.'],['Explicit teaching / modelling',15,'Show and explain; think aloud.'],['Guided practice',15,'Work through examples together; check understanding.'],['Independent practice / application',15,'Learners apply it on their own or in groups.'],['Closing and synthesis',5,'Learners sum up what they learned.']],
  'Gradual release (I do, We do, You do)':[['Warm-up',10,'Quick review question or starter on the board.'],['I do — teacher models',20,'Explain and model the new skill step by step, thinking aloud.'],['We do — guided practice',25,'Work through examples together; students answer on mini whiteboards.'],['You do — independent practice',30,'Students practise on their own while the teacher checks in.'],['Closure & exit ticket',15,'Students answer 1–2 questions to show what they learned.']],
  '5E inquiry':[['Engage',10,'Hook: a question, demo or surprising fact.'],['Explore',25,'Students investigate in pairs or groups.'],['Explain',20,'Students share findings; teacher introduces key vocabulary.'],['Elaborate',30,'Apply the idea to a new situation.'],['Evaluate',15,'Check understanding with a short task.']],
  'Science lab':[['Safety & set-up',10,'Safety rules, equipment check, groups.'],['Question & hypothesis',10,'Students write what they predict and why.'],['Experiment',45,'Follow the method and record observations.'],['Results & analysis',25,'Tables, graphs, and discussion of results.'],['Clean-up & exit ticket',10,'Tidy stations; one conclusion question.']],
  'Reading & discussion':[['Hook',10,'Picture, quote or question to spark interest.'],['Read',25,'Shared or independent reading with a focus question.'],['Small-group talk',30,'Groups discuss prompts and take notes.'],['Whole-class discussion',25,'Groups share; teacher draws out key ideas.'],['Exit ticket',10,'Short written response.']],
- 'DepEd Daily Lesson Plan (DLP)':[['A. Reviewing the previous lesson / presenting the new lesson',5,''],['B. Establishing a purpose for the lesson',5,''],['C. Presenting examples / instances of the new lesson',5,''],['D. Discussing new concepts and practising new skills #1',10,''],['E. Discussing new concepts and practising new skills #2',5,''],['F. Developing mastery (leads to formative assessment)',5,''],['G. Finding practical applications in daily living',5,''],['H. Making generalisations and abstractions',3,''],['I. Evaluating learning',5,''],['J. Additional activities for application or remediation',2,'']],
+ 'DepEd DLP (old, until end of Term 1)':[['A. Reviewing the previous lesson / presenting the new lesson',5,''],['B. Establishing a purpose for the lesson',5,''],['C. Presenting examples / instances of the new lesson',5,''],['D. Discussing new concepts and practising new skills #1',10,''],['E. Discussing new concepts and practising new skills #2',5,''],['F. Developing mastery (leads to formative assessment)',5,''],['G. Finding practical applications in daily living',5,''],['H. Making generalisations and abstractions',3,''],['I. Evaluating learning',5,''],['J. Additional activities for application or remediation',2,'']],
  'Blank plan':[['Opening',10,''],['Main activity',35,''],['Closing',15,'']]
 };
 function newLesson(tpl){
-  const c=cls();const steps=LTPL[tpl].map(s=>({id:uid(),name:s[0],min:s[1],desc:s[2]}));
+  const c=cls();if(!LTPL[tpl])tpl=/DLP|Daily Lesson Plan/i.test(tpl||'')?'DepEd DLP (old, until end of Term 1)':/ILAW/i.test(tpl||'')?ILAW_KEY:Object.keys(LTPL)[0];const steps=LTPL[tpl].map(s=>({id:uid(),name:s[0],min:s[1],desc:s[2]}));
   let total=steps.reduce((t,s)=>t+s.min,0);
   if(S.lessonLen&&+S.lessonLen!==total){const D=+S.lessonLen;let acc=0;steps.forEach((s,i)=>{if(i===steps.length-1)s.min=Math.max(0,D-acc);else{s.min=Math.max(1,Math.round(s.min*D/total));acc+=s.min}});total=D}
   const l={id:uid(),title:'New lesson',subject:c?.subject||'',grade:c?.grade||'',className:c?.name||'',date:today(),duration:total,model:tpl,objectives:'',standards:'',materials:'',vocab:'',steps,diff:'',assess:'',homework:'',notes:''};
   S.lessons.unshift(l);S.sel.lesson=l.id;save();render();
 }
+/* ===== ILAW lesson planning (DepEd Order No. 16, s. 2026): Intentions · Learning Experience · Assessing Learning · Ways Forward ===== */
+const ILAW_KEY='DepEd ILAW (DO 16, s. 2026)';
+const isILAW=l=>/ILAW/.test(l?.model||'');
+/* learners' scores (0–100) from the newest result of the quiz linked to this plan, for this class */
+function ilawScores(l){const R=(S.results||[]).find(r=>r.quizId===l.quizId&&(!l.quizCls||r.cls===l.quizCls));if(!R)return null;
+  const gq=R.qs.filter(q=>q.t!=='poll'),max=gq.reduce((t,q)=>t+(q.pts||1),0)||1;
+  const rows=Object.keys(R.ans).map(nm=>({nm,p:Math.round(100*gq.reduce((t,q)=>t+(liveOK(q,R.ans[nm][q.id])?(q.pts||1):0),0)/max)})).sort((a,b)=>b.p-a.p);
+  return{R,rows,avg:rows.length?Math.round(rows.reduce((t,r)=>t+r.p,0)/rows.length):0}}
+function ilawFill(){const l=getObj('lesson',S.sel.lesson);if(!l)return;const sc=ilawScores(l);if(!sc){toast('Link a quiz that has results first');return}
+  const g=(a,b)=>sc.rows.filter(r=>r.p>=a&&r.p<b).map(r=>`${r.nm} (${r.p}%)`).join(', ')||'None';
+  l.wfEnrich=g(90,101);l.wfMastered=g(75,90);l.wfRemed=g(0,75);
+  l.wfCounts=`${sc.rows.length} learners · class average ${sc.avg}% · ${sc.rows.filter(r=>r.p>=75).length} reached 75% · ${sc.rows.filter(r=>r.p<75).length} need remediation`;
+  save();render();toast('Ways Forward filled from the quiz results')}
+function ilawPanel(l){const id=l.id,F=(lab,k,o={})=>fld(lab,l[k]||'',`setF('lesson','${id}','${k}',this.value)`,o);
+  const qopts=(S.quizzes||[]).map(q=>`<option value="${q.id}"${l.quizId===q.id?' selected':''}>${esc(q.title||'Untitled quiz')}</option>`).join('');
+  const sc=l.quizId?ilawScores(l):null;
+  return `<div class="ilaw-note">📘 <b>ILAW</b> follows <b>DepEd Order No. 16, s. 2026</b>. Full use starts in Term 2 (from September 16, 2026); the old DLP/DLL may still be used until the end of Term 1. Write more detail for new or complex content; keep it short when you know it well.</div>
+  <div class="grid2" style="margin-top:10px"><div><label>Term</label><select onchange="setF('lesson','${id}','term',this.value)">${['','1','2','3'].map(t=>`<option value="${t}"${(l.term||'')===t?' selected':''}>${t?'Term '+t:'—'}</option>`).join('')}</select></div>${F('Week','week',{ph:'e.g. 3'})}${F('Number of sessions','sessions',{ph:'e.g. 1'})}${F('Time','time',{ph:'e.g. 7:30–8:20'})}</div>
+  <h3 class="ilaw-h"><span>I</span>Intentions</h3>
+  <div class="grid2">${F('Content standard','standards',{area:1})}${F('Performance standard','perfStd',{area:1})}${F('Learning competency (with code)','lc',{area:1,ph:'e.g. Compare fractions using models (M4NS-IIIa-1)'})}${F('Learning objectives: what learners will be able to do today (one per line)','objectives',{area:1,ph:'Compare two fractions using fraction strips\nExplain which fraction is greater'})}</div>
+  <h3 class="ilaw-h"><span>L</span>Learning Experience</h3>
+  <div class="grid2">${F('Resources and references (one per line)','materials',{area:1,ph:'Learner\'s Material pp. 45–47\nFraction strips'})}${F('Integration and contextualization','integ',{area:1,ph:'Link to local market prices; values: sharing fairly'})}${F('Support for learners who need it (and a simpler option if class is disrupted)','diff',{area:1})}${F('Key vocabulary','vocab',{area:1})}</div>`}
+function ilawPanel2(l){const id=l.id,F=(lab,k,o={})=>fld(lab,l[k]||'',`setF('lesson','${id}','${k}',this.value)`,o);
+  const qopts=(S.quizzes||[]).map(q=>`<option value="${q.id}"${l.quizId===q.id?' selected':''}>${esc(q.title||'Untitled quiz')}</option>`).join('');
+  const sc=l.quizId?ilawScores(l):null;
+  return `<h3 class="ilaw-h"><span>A</span>Assessing Learning</h3>
+  <div class="grid2">${F('Formative checks during the lesson (at least two: one after modelling, one before closing)','assess',{area:1,ph:'After modelling: thumbs up/down on 3 quick items\nBefore closing: exit ticket, 3 items'})}
+  <div><label>Quiz used to check learning (optional)</label><select onchange="setF('lesson','${id}','quizId',this.value);setF('lesson','${id}','quizCls',cls()?.id||'');render()"><option value="">None</option>${qopts}</select>
+  <p class="small muted" style="margin:6px 0 0">${l.quizId?(sc?`Latest result: <b>${sc.rows.length}</b> learners, class average <b>${sc.avg}%</b>, <b>${sc.rows.filter(r=>r.p<75).length}</b> below 75%.`:'No results yet for this quiz. Run it live, as an exam or as homework and they appear here.'):'Link a quiz and Ways Forward can be filled from its results.'}</p></div></div>
+  <h3 class="ilaw-h"><span>W</span>Ways Forward</h3>
+  <div class="row" style="margin:-2px 0 8px"><button class="btn sm" onclick="ilawFill()"${sc?'':' disabled'}>Fill from quiz results</button><span class="small muted">${esc(l.wfCounts||'')}</span></div>
+  <div class="grid2">${F('Reflection: what worked, what to change','reflection',{area:1})}${F('Reteach / remediation (below 75%)','wfRemed',{area:1})}${F('On track (75–89%)','wfMastered',{area:1})}${F('Enrichment / extension (90% and above)','wfEnrich',{area:1})}${F('Next steps for the next session','wfNext',{area:1})}</div>
+  <label class="ilaw-ai"><input type="checkbox" ${l.aiUsed?'checked':''} onchange="setF('lesson','${id}','aiUsed',this.checked)"> <span class="small">I used AI only as a helper (rephrasing, grammar, formatting, translation) and reviewed everything myself. The objectives, learning experience and decisions about my learners are my own. <span class="muted">(DO 16, s. 2026 does not allow fully AI-generated plans.)</span></span></label>`}
+function ilawDoc(l){const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean),L=s=>lines(s).length?lines(s):[''];
+  const b=[{t:'title',x:'LESSON PLAN (ILAW)'},{t:'meta',items:[['School',S.school],['Teacher',S.teacher],['Learning area',l.subject],['Grade & section',[l.grade,l.className].filter(Boolean).join(' – ')],['Term',l.term?'Term '+l.term:''],['Week',l.week||''],['Date',l.date],['Time',l.time||(l.duration?l.duration+' minutes':'')],['Sessions',l.sessions||'']]},
+  {t:'h',x:'I. INTENTIONS'},{t:'p',x:'Content standard',b:1},{t:'ul',items:L(l.standards)},{t:'p',x:'Performance standard',b:1},{t:'ul',items:L(l.perfStd)},{t:'p',x:'Learning competency',b:1},{t:'ul',items:L(l.lc)},{t:'p',x:'Learning objectives',b:1},{t:'ul',items:L(l.objectives)},
+  {t:'h',x:'L. LEARNING EXPERIENCE'},{t:'p',x:'Resources and references',b:1},{t:'ul',items:L(l.materials)},
+  {t:'table',rows:[['Part of the lesson','What the teacher and learners do','Minutes'],...l.steps.map(s=>[s.name,s.desc||'',s.min])]},
+  {t:'p',x:'Integration and contextualization',b:1},{t:'p',x:l.integ||''},{t:'p',x:'Support for learners',b:1},{t:'p',x:l.diff||''},
+  {t:'h',x:'A. ASSESSING LEARNING'},{t:'ul',items:L(l.assess)}];
+  const sc=l.quizId?ilawScores(l):null;if(sc)b.push({t:'p',x:`Quiz: ${sc.R.title} (${sc.R.date}) · ${sc.rows.length} learners · class average ${sc.avg}% · ${sc.rows.filter(r=>r.p>=75).length} reached 75%`});
+  b.push({t:'h',x:'W. WAYS FORWARD'},{t:'p',x:'Reflection',b:1},{t:'p',x:l.reflection||''},{t:'table',rows:[['Group','Learners'],['Reteach / remediation',l.wfRemed||''],['On track',l.wfMastered||''],['Enrichment / extension',l.wfEnrich||'']]},{t:'p',x:'Next steps',b:1},{t:'p',x:l.wfNext||''});
+  if(l.aiUsed)b.push({t:'p',x:'AI declaration: AI was used only as an auxiliary tool (e.g. rephrasing, formatting, translation). The teacher reviewed and validated all content, per DepEd Order No. 16, s. 2026.'});
+  b.push({t:'p',x:' '},{t:'p',x:'Prepared by: ____________________________     Checked by: ____________________________'});
+  return{title:'ILAW - '+(l.title||'Lesson'),blocks:b}}
+
 function dlpDoc(l){const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const b=[{t:'title',x:'DAILY LESSON PLAN'},{t:'meta',items:[['School',S.school],['Teacher',S.teacher],['Learning area',l.subject],['Grade level',l.grade],['Section',l.className],['Date',l.date],['Time allotment',l.duration?l.duration+' minutes':'']]},
    {t:'h',x:'I. OBJECTIVES'},{t:'p',x:'A. Content standards',b:1},{t:'ul',items:lines(l.standards).length?lines(l.standards):['']},{t:'p',x:'B. Performance standards',b:1},{t:'ul',items:lines(l.perfStd).length?lines(l.perfStd):['']},{t:'p',x:'C. Learning competencies / objectives',b:1},{t:'ul',items:lines(l.objectives).length?lines(l.objectives):['']},
@@ -2410,7 +2465,7 @@ function dlpDoc(l){const lines=s=>String(s||'').split('\n').map(x=>x.trim()).fil
    {t:'ul',items:['A. No. of learners who earned 80% in the evaluation: ____','B. No. of learners who require additional activities for remediation: ____','C. Did the remedial lessons work? No. of learners who caught up: ____','D. No. of learners who continue to require remediation: ____','E. Which teaching strategies worked well? Why?','F. What difficulties did I encounter that my principal or supervisor can help me solve?','G. What innovation or localised materials did I use or discover to share with other teachers?']},
    {t:'p',x:' '},{t:'p',x:'Prepared by: ____________________________        Checked by: ____________________________'}];
   return{title:'DLP - '+(l.title||'Lesson'),blocks:b}}
-function lessonDoc(l){if(/DepEd/.test(l.model||''))return dlpDoc(l);
+function lessonDoc(l){if(isILAW(l))return ilawDoc(l);if(/DepEd/.test(l.model||''))return dlpDoc(l);
   const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
   const b=[{t:'title',x:l.title||'Lesson plan'},{t:'meta',items:[['Teacher',S.teacher],['School',S.school],['Class',l.className],['Subject',l.subject],['Grade',l.grade],['Date',l.date],['Duration',l.duration?l.duration+' minutes':''],['Model',l.model]]}];
   if(lines(l.objectives).length)b.push({t:'h',x:'Learning objectives'},{t:'p',x:'By the end of this lesson, students will be able to:',i:1},{t:'ul',items:lines(l.objectives)});
@@ -2433,7 +2488,7 @@ function vLessons(){
   if(l){
     const total=l.steps.reduce((t,s)=>t+(+s.min||0),0);
     ed=`<div class="card"><div class="head"><h2 style="flex:1;margin:0">${esc(l.model||'Lesson')}</h2>
-      <button class="btn sm" onclick="doOut('lesson','preview')">👁 Preview</button>${exportBtns('lesson')}${(S.deped&&S.deped.on)||/DepEd/.test(l.model||'')?`<button class="btn sm" onclick="dllOut('word')" title="Daily Lesson Log for this week, from the lessons you planned">📅 Weekly DLL</button>`:''}</div>
+      <button class="btn sm" onclick="doOut('lesson','preview')">👁 Preview</button>${exportBtns('lesson')}${!isILAW(l)&&((S.deped&&S.deped.on)||/DepEd/.test(l.model||''))?`<button class="btn sm" onclick="dllOut('word')" title="Daily Lesson Log for this week, from the lessons you planned">📅 Weekly DLL</button>`:''}</div>
      ${fld('Lesson title',l.title,`setF('lesson','${l.id}','title',this.value)`,{ph:'e.g. Introduction to fractions'})}
      <div class="grid2" style="margin-top:10px">
       ${fld('Class',l.className,`setF('lesson','${l.id}','className',this.value)`)}
@@ -2442,26 +2497,26 @@ function vLessons(){
       ${fld('Date',l.date,`setF('lesson','${l.id}','date',this.value)`,{type:'date'})}
       ${fld('Lesson length (minutes)',l.duration,`setF('lesson','${l.id}','duration',this.value,1)`,{type:'number',min:5})}
      </div><hr>
-     <div class="grid2">
+     ${isILAW(l)?ilawPanel(l):''}<div class="grid2"${isILAW(l)?' hidden':''}>
       ${fld('Learning objectives (one per line)',l.objectives,`setF('lesson','${l.id}','objectives',this.value)`,{area:1,ph:'Identify the numerator and denominator\nCompare two fractions'})}
       ${fld(/DepEd/.test(l.model)?'Content standards':'Standards (optional)',l.standards,`setF('lesson','${l.id}','standards',this.value)`,{area:1})}
       ${/DepEd/.test(l.model)?fld('Performance standards',l.perfStd||'',`setF('lesson','${l.id}','perfStd',this.value)`,{area:1})+fld('Content (topic)',l.content||'',`setF('lesson','${l.id}','content',this.value)`)+fld('Reflection',l.reflection||'',`setF('lesson','${l.id}','reflection',this.value)`,{area:1}):''}
       ${fld('Materials (one per line)',l.materials,`setF('lesson','${l.id}','materials',this.value)`,{area:1,ph:'Fraction strips\nMini whiteboards'})}
       ${fld('Key vocabulary',l.vocab,`setF('lesson','${l.id}','vocab',this.value)`,{area:1})}
      </div><hr>
-     <div class="head"><h3 style="flex:1;margin:0">Lesson sequence</h3><span class="small" id="ltot" style="color:${total===+l.duration?'var(--green)':'var(--orange)'}">${total} of ${l.duration||0} min planned</span>
+     <div class="head"><h3 style="flex:1;margin:0">${isILAW(l)?'Lesson flow':'Lesson sequence'}</h3><span class="small" id="ltot" style="color:${total===+l.duration?'var(--green)':'var(--orange)'}">${total} of ${l.duration||0} min planned</span>
       <button class="btn sm" onclick="fitLesson()">Fit to lesson length</button><button class="btn sm" onclick="addStep()">+ Add stage</button></div>
      ${l.steps.map((s,i)=>`<div class="step"><input value="${esc(s.name)}" oninput="setStep(${i},'name',this.value)" placeholder="Stage name">
        <input type="number" min="0" value="${esc(s.min)}" oninput="setStep(${i},'min',this.value)" title="Minutes">
        <div class="row" style="gap:2px"><button class="btn sm ghost" onclick="moveStep(${i},-1)" title="Move up">↑</button><button class="btn sm ghost" onclick="moveStep(${i},1)" title="Move down">↓</button><button class="btn sm ghost danger" onclick="delStep(${i})">✕</button></div>
        <textarea oninput="setStep(${i},'desc',this.value)" placeholder="What the teacher and students do">${esc(s.desc)}</textarea></div>`).join('')}
-     <hr><div class="grid2">
+     ${isILAW(l)?ilawPanel2(l):''}<hr${isILAW(l)?' hidden':''}><div class="grid2"${isILAW(l)?' hidden':''}>
       ${fld('Differentiation (support & stretch)',l.diff,`setF('lesson','${l.id}','diff',this.value)`,{area:1,ph:'Support: fraction strips and sentence starters\nStretch: compare three fractions'})}
       ${fld('Assessment',l.assess,`setF('lesson','${l.id}','assess',this.value)`,{area:1,ph:'Mini whiteboard checks\nExit ticket'})}
       ${fld('Homework',l.homework,`setF('lesson','${l.id}','homework',this.value)`,{area:1})}
       ${fld('Reflection & notes',l.notes,`setF('lesson','${l.id}','notes',this.value)`,{area:1})}
      </div><hr><div class="row"><button class="btn sm" onclick="dupLesson()">Duplicate</button><button class="btn sm" onclick="confirmBox('Clear this lesson plan?',clearLesson,'Clear all',CLR_UNDO+' The stages and minutes stay; all the text inside is emptied.')">🧹 Clear all</button><div class="spacer"></div><button class="btn sm danger" onclick="confirmBox('Delete this lesson plan?',delLesson)">Delete plan</button></div></div>`;
-  } else ed=`<div class="card"><h2>Start a new lesson plan</h2><p class="muted">Pick a teaching model. Each one gives you timed stages you can edit.</p><div class="row">${tpls}</div></div>`;
+  } else ed=`<div class="card"><h2>Start a new lesson plan</h2><p class="muted">Pick a teaching model. Each one gives you timed stages you can edit. For DepEd schools, <b>ILAW</b> (DO 16, s. 2026) replaces the DLP and DLL from Term 2.</p><div class="row">${tpls}</div></div>`;
   return `<div class="head"><h1>Lesson Planner</h1></div><div class="split"><div class="card side"><h3>New plan</h3><div class="list" style="margin-bottom:12px">${Object.keys(LTPL).map(k=>`<div class="li" onclick="newLesson('${k}')"><b>+ ${esc(k)}</b></div>`).join('')}</div><h3>Saved plans</h3><div class="list">${list||'<p class="small muted">None yet.</p>'}</div></div><div>${ed}</div></div>`;
 }
 function curL(){return getObj('lesson',S.sel.lesson)}
@@ -3357,9 +3412,9 @@ const DEPED_GROUPS={
  shsres:['SHS Research electives, Design & Innovation',40,60,0],shstech:['SHS TechPro electives',15,65,20],shswi:['SHS Work Immersion',20,80,0],
  do8lang:['DO 8 s. 2015 · Languages, AP, EsP',30,50,20],do8sci:['DO 8 s. 2015 · Science, Math',40,40,20],do8mapeh:['DO 8 s. 2015 · MAPEH, EPP/TLE',20,60,20],
  do8core:['DO 8 s. 2015 · SHS core subjects',25,50,25],do8acad:['DO 8 s. 2015 · SHS academic track, other subjects',25,45,30],do8imm:['DO 8 s. 2015 · SHS immersion / research / exhibit',35,40,25],do8tvl:['DO 8 s. 2015 · SHS TVL / sports / arts, other subjects',20,60,20]};
-const DEPED_TRANS={adj2026:'Adjusted table for SY 2026–2027 (DO 15, s. 2026: 70 → 75)',zero:'Zero-based, no transmutation (from SY 2027–2028)',do8:'DO 8, s. 2015 table (60 → 75)'};
+const DEPED_TRANS={auto:'Automatic by school year (DO 15, s. 2026 schedule)',adj2026:'Adjusted table for SY 2026–2027 (DO 15, s. 2026: 70 → 75)',zero:'Zero-based, no transmutation (from SY 2027–2028)',do8:'DO 8, s. 2015 table (60 → 75)'};
 const depedOn=c=>!!(S.deped&&S.deped.on&&c&&c.deped&&DEPED_GROUPS[c.deped]);
-function transmute(ig,mode){if(ig==null)return null;ig=Math.max(0,Math.min(100,+ig));const m=mode||(S.deped&&S.deped.trans)||'adj2026';
+function transmute(ig,mode){if(ig==null)return null;ig=Math.max(0,Math.min(100,+ig));let m=mode||(S.deped&&S.deped.trans)||'auto';if(m==='auto')m=autoTrans();
   if(m==='zero')return Math.round(ig);
   if(m==='do8'){if(ig>=100)return 100;if(ig>=60)return Math.min(99,75+Math.floor((ig-60)/1.6+1e-9));return 60+Math.floor(ig/4+1e-9)}
   if(ig>=99.5)return 100;if(ig>=70)return Math.min(99,75+Math.floor((ig-70)/1.18+1e-9));return Math.max(60,74-Math.floor((70-ig)/(14/3)-1e-9))}
@@ -3375,14 +3430,14 @@ function depedComp(c,sid,term){const tm=term==null||term==='year'?null:+term;con
   const g=DEPED_GROUPS[c.deped];let ig=0,w=0;[['ww',g[1]],['pt',g[2]],['ex',g[3]]].forEach(([key,wt])=>{if(wt&&out[key]!=null){ig+=out[key]*wt/100;w+=wt}});
   out.ig=w?ig*100/w:null;out.tg=transmute(out.ig);return out}
 function depedFinal(c,sid,term){if(term!=null&&term!=='year')return depedComp(c,sid,term).tg;const T=terms();if(!T.length)return depedComp(c,sid,null).tg;
-  const v=T.map((t,i)=>depedComp(c,sid,i+1).tg).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+  const v=T.map((t,i)=>depedComp(c,sid,i+1).tg).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
 {const f0=stuFinal;stuFinal=function(c,sid,term){return depedOn(c)?depedFinal(c,sid,term):f0(c,sid,term)}}
 {const f1=catPct;catPct=function(c,sid,cat,term){if(depedOn(c)&&cat&&c.cats.indexOf(cat)===2){const r=depedComp(c,sid,term);return r.ex}return f1(c,sid,cat,term)}}
 function depedSetGroup(cid,key){const c=S.classes.find(x=>x.id===cid);if(!c)return;if(!key){delete c.deped;save();render();return}const g=DEPED_GROUPS[key];c.deped=key;
   const names=['Written/Oral Works (WW)','Performance Tasks (PT)','Examinations (EX)'];const old=c.cats;const find=re=>old.find(x=>re.test(x.name));
   const cats=[find(/written|ww|quiz|homework|class/i)||{id:uid()},find(/perf|pt|project|task/i)||{id:uid()},find(/exam|test|ex\b|quarter|period/i)||{id:uid()}].map((x,i)=>({id:x.id,name:names[i],weight:g[i+1]}));
   const ids=new Set(cats.map(x=>x.id));c.asg.forEach(a=>{if(!ids.has(a.cat))a.cat=/exam|test/i.test(a.name)?cats[2].id:/project|task|perf/i.test(a.name)?cats[1].id:cats[0].id});c.cats=cats;save();render();toast('DepEd weights set: WW '+g[1]+'% · PT '+g[2]+'% · EX '+g[3]+'%')}
-function depedEnable(on){S.deped=Object.assign({trans:'adj2026'},S.deped||{},{on});if(on){S.scale='deped';S.yearCalc='avg';if(!S.year||!(S.year.terms||[]).length||S.year.terms.length!==3){const d=new Date(),y=d.getMonth()>=5?d.getFullYear():d.getFullYear()-1;S.year=Object.assign({label:`${y}–${y+1}`,start:`${y}-06-15`,end:`${y+1}-03-31`,days:[1,2,3,4,5]},S.year||{},{sys:'term'});S.year.terms=makeTerms(S.year.start,S.year.end,'term')}
+function depedEnable(on){S.deped=Object.assign({trans:'auto'},S.deped||{},{on});if(on){S.scale='deped';S.yearCalc='avg';if(!S.year||!(S.year.terms||[]).length||S.year.terms.length!==3){const d=new Date(),y=d.getMonth()>=5?d.getFullYear():d.getFullYear()-1;S.year=Object.assign({label:`${y}–${y+1}`,start:`${y}-06-15`,end:`${y+1}-03-31`,days:[1,2,3,4,5]},S.year||{},{sys:'term'});S.year.terms=makeTerms(S.year.start,S.year.end,'term')}
     S.classes.forEach(c=>{if(!c.deped)depedSetGroup(c.id,/mapeh|tle|epp|music|arts|p\.?e\.?|health/i.test(c.subject||c.name)?'tle':'core')})}else if(S.scale==='deped')S.scale='std';save();render()}
 /* class record (Excel) in the DepEd layout, one sheet per term */
 function depedRecord(){const c=cls();if(!depedOn(c)){toast('Turn on DepEd grading in Settings and pick a subject group for this class first');return}const g=DEPED_GROUPS[c.deped],T=terms();const B=v=>({v,b:1});
@@ -3416,6 +3471,109 @@ function sf2Xlsx(ym){const c=cls();const[y,m]=ym.split('-').map(Number);const da
   const enrolled=L.length,avg=days.length?days.reduce((t,d,i)=>t+tally.M.p[i]+tally.F.p[i],0)/days.length:0;
   rows.push([],[B('Summary for the month')],['Registered learners',enrolled,'Male',L.filter(s=>s.sex!=='F').length,'Female',L.filter(s=>s.sex==='F').length],['School days',days.length,'Average daily attendance',Math.round(avg*100)/100,'Percentage of attendance',enrolled?Math.round(avg/enrolled*10000)/100+'%':''],[],['Prepared by',S.teacher||'','','Attested by','School Head']);
   deliver(makeXlsx([{name:'SF2 '+ym,rows,widths:[30,...days.map(()=>4),9,8,14]}]),`SF2 - ${c.name} - ${ym}.xlsx`,false)}
+/* ===== DepEd Center (DO 15, s. 2026): promotion, remediation, awards, 20% absence rule, SF1 · SF5 · SF10 ===== */
+const syYear=()=>{const y=parseInt(String((S.year&&S.year.start)||'').slice(0,4));if(y)return y;const d=new Date();return d.getMonth()>=5?d.getFullYear():d.getFullYear()-1};
+const autoTrans=()=>syYear()>=2027?'zero':'adj2026';
+/* Key Stage from the class grade: 0 = Kindergarten */
+function gradeNo(c){const g=String(c&&c.grade||'').toLowerCase().trim();if(/^k|kinder/.test(g))return 0;const n=parseInt(g.replace(/[^0-9]/g,''));return isNaN(n)?null:n}
+const keyStage=c=>{const n=gradeNo(c);return n==null?null:n<=3?1:n<=6?2:n<=10?3:4};
+/* KS1 descriptive grading schedule: K and G1 now; G2 from SY 2027–28; G3 from SY 2028–29 */
+function isDescriptive(c){const n=gradeNo(c),y=syYear();if(n==null)return false;if(n<=1)return true;if(n===2)return y>=2027;if(n===3)return y>=2028;return false}
+function gradeShow(c,g){if(g==null||g==='')return'';g=Math.round(+g);if(!c||!isDescriptive(c))return String(g);if(gradeNo(c)===0)return g>=80?'CO':g>=65?'DV':'BG';return g>=90?'A':g>=80?'B':g>=75?'C':g>=65?'D':'E'}
+const MAPEH_RE=/^\s*(music|arts?|physical\s*education|p\.?\s*e\.?|health)\b/i;
+/* every learning area of one learner (classes matched by name); MAPEH parts become one area */
+function learnerAreas(name){const nm=String(name).toLowerCase(),T=terms(),out=[],mapeh=[];
+  S.classes.forEach(x=>{const st=x.students.find(y=>y.name.toLowerCase()===nm);if(!st)return;const f=stuFinal(x,st.id);
+    const row={area:x.subject||x.name,cls:x,sid:st.id,final:f==null?null:Math.round(f),terms:T.map((t,k)=>{const v=stuFinal(x,st.id,k+1);return v==null?null:Math.round(v)})};
+    (MAPEH_RE.test(row.area)?mapeh:out).push(row)});
+  if(mapeh.length){const fv=mapeh.map(r=>r.final).filter(v=>v!=null);const tv=T.map((t,k)=>{const v=mapeh.map(r=>r.terms[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null});
+    out.push({area:'MAPEH',parts:mapeh,cls:mapeh[0].cls,final:fv.length?Math.round(fv.reduce((a,b)=>a+b,0)/fv.length):null,terms:tv})}
+  return out}
+const srcGet=(nm,area)=>((S.src||{})[nm.toLowerCase()]||{})[area];
+function srcSet(nm,area,v){S.src=S.src||{};const k=nm.toLowerCase();S.src[k]=S.src[k]||{};if(v===''||v==null)delete S.src[k][area];else S.src[k][area]=Math.max(0,Math.min(100,+v));save();render()}
+/* school days in the school year, and this learner's absences, for the 20% rule */
+function prescribedDays(){if(!(S.year&&S.year.start&&S.year.end))return 0;let n=0;const d=pd(S.year.start),e=pd(S.year.end),SD=schoolDays();for(;d<=e;d.setDate(d.getDate()+1)){const dn=(d.getDay()+6)%7+1;if(SD.includes(dn)&&!holidayOn(fd(d)))n++}return n}
+function absInfo(c,s){let a=0,rec=0;Object.values(c.att||{}).forEach(v=>{const x=v[s.id];if(x){rec++;if(x==='A')a++}});const pres=prescribedDays()||rec;const allowed=Math.floor(pres*0.2);return{abs:a,rec,pres,allowed,over:a>allowed&&allowed>0,near:allowed>0&&a>=Math.ceil(allowed*0.75)&&a<=allowed,ok:!!(S.absOK||{})[s.name.toLowerCase()]}}
+function absToggle(nm,on){S.absOK=S.absOK||{};if(on)S.absOK[nm.toLowerCase()]=true;else delete S.absOK[nm.toLowerCase()];save();render()}
+/* promotion status per DO 15, s. 2026 */
+function promo(c,s){const A=learnerAreas(s.name),ks=keyStage(c),fins=A.filter(a=>a.final!=null);
+  const rows=A.map(a=>{const rcm=a.final!=null&&a.final<75?srcGet(s.name,a.area):undefined;const rfg=rcm!=null?Math.round((a.final+rcm)/2):null;return Object.assign({},a,{rcm,rfg})});
+  const ga=fins.length?Math.round(fins.reduce((t,a)=>t+a.final,0)/fins.length):null;
+  const fail=rows.filter(a=>a.final!=null&&a.final<75),ab=absInfo(c,s);
+  let st,tone;
+  if(!fins.length){st='No grades yet';tone='muted'}
+  else if(ks===1){st=fail.length?'Promoted · needs support':'Promoted';tone=fail.length?'orange':'green'}
+  else if(!fail.length){st='Promoted';tone='green'}
+  else if(fail.length>2){st='Retained';tone='red'}
+  else if(fail.every(a=>a.rfg!=null)){st=fail.every(a=>a.rfg>=75)?'Promoted after SRC':'Retained';tone=st==='Retained'?'red':'green'}
+  else{st='Summer Remedial Class';tone='orange'}
+  const award=ks!==1&&ga!=null&&ga>=90&&fins.every(a=>a.final>=80)&&fins.length===A.length;
+  return{rows,ga,fail,st,tone,award,ab,ks}}
+function vDeped(){const c=cls();if(!c)return `<div class="head"><h1>DepEd Center</h1></div><div class="card"><p>Add a class first.</p></div>`;
+  const L=c.students.slice().sort((a,b)=>a.name.localeCompare(b.name)),P=L.map(s=>({s,p:promo(c,s)}));
+  const tm=(S.deped&&S.deped.trans)||'auto',mode=tm==='auto'?autoTrans():tm,yr=syYear(),ks=keyStage(c);
+  const cnt=k=>P.filter(x=>x.p.st===k).length;
+  const tone=t=>t==='green'?'var(--green)':t==='red'?'var(--red)':t==='orange'?'var(--orange)':'var(--soft)';
+  const rowsH=P.map(({s,p})=>`<tr><td><b>${esc(s.name)}</b>${p.ab.over&&!p.ab.ok?' <span class="dc-flag" title="Absences over 20% of school days">20%+ absent</span>':''}</td><td>${p.ga==null?'–':gradeShow(c,p.ga)}</td><td>${p.fail.length?p.fail.map(a=>`${esc(a.area)} <b>${gradeShow(c,a.final)}</b>`).join('<br>'):'<span class="muted">–</span>'}</td><td>${ks!==1&&p.fail.length&&p.fail.length<=2?p.fail.map(a=>`<div class="dc-rcm"><span>${esc(a.area)}</span><input type="number" min="0" max="100" placeholder="RCM" value="${a.rcm??''}" onchange="srcSet('${esc(s.name).replace(/'/g,"\\'")}','${esc(a.area).replace(/'/g,"\\'")}',this.value)">${a.rfg!=null?`<span class="small">RFG <b style="color:${a.rfg>=75?'var(--green)':'var(--red)'}">${a.rfg}</b></span>`:''}</div>`).join(''):'<span class="muted">–</span>'}</td><td><b style="color:${tone(p.tone)}">${p.st}</b>${p.award?'<br><span class="small">🏅 Academic Excellence</span>':''}</td></tr>`).join('');
+  const aw=P.filter(x=>x.p.award).map(x=>x.s.name).sort((a,b)=>a.localeCompare(b));
+  const abs=P.filter(x=>x.p.ab.over||x.p.ab.near);
+  return `<div class="head"><h1>DepEd Center <span class="muted small serif">${esc(c.name)}</span></h1></div>
+  <div class="card"><div class="dc-sum">
+   <div><small>School year</small><b>${yr}–${yr+1}</b></div>
+   <div><small>Key stage</small><b>${ks?('KS'+ks):'Set the grade level'}</b></div>
+   <div><small>Grading</small><b>${isDescriptive(c)?(gradeNo(c)===0?'Descriptive (CO · DV · BG)':'Descriptive (A–E)'):mode==='zero'?'Zero-based, no transmutation':mode==='do8'?'DO 8, s. 2015 table':'Adjusted transmutation (70 → 75)'}</b></div>
+   <div><small>Promoted</small><b style="color:var(--green)">${cnt('Promoted')+cnt('Promoted after SRC')+cnt('Promoted · needs support')}</b></div>
+   <div><small>Summer Remedial</small><b style="color:var(--orange)">${cnt('Summer Remedial Class')}</b></div>
+   <div><small>Retained</small><b style="color:var(--red)">${cnt('Retained')}</b></div></div>
+   <p class="small muted" style="margin:10px 0 0">Follows <b>DepEd Order No. 15, s. 2026</b>. ${tm==='auto'?'Grading switches by itself: adjusted transmutation in SY 2026–2027, zero-based from SY 2027–2028.':'Grading mode is set by hand in Settings.'} Learning areas come from every class the learner is in (matched by name); Music, Arts, PE and Health are combined as <b>MAPEH</b> and pass at an average of 75.</p></div>
+  <div class="card"><div class="head"><h2 style="flex:1;margin:0">Promotion &amp; Summer Remedial Class</h2></div>
+   <p class="small muted" style="margin-top:0">${ks===1?'Key Stage 1: promotion is developmental and non-punitive; learners are not retained on grades alone.':'Pass all learning areas → promoted. Fail one or two → Summer Remedial Class: type the Remedial Class Mark (RCM) and the Recomputed Final Grade (RFG = average of Final Grade and RCM) is worked out; 75 or higher passes. Fail more than two → retained.'}</p>
+   <div style="overflow:auto"><table class="dc-t"><thead><tr><th>Learner</th><th>Gen. average</th><th>Below 75</th><th>Summer Remedial (RCM → RFG)</th><th>Status</th></tr></thead><tbody>${rowsH}</tbody></table></div></div>
+  <div class="grid2">
+   <div class="card"><h2>🏅 Academic Excellence</h2>${ks===1?'<p class="small muted">No academic awards in Key Stage 1. Non-academic recognition is allowed.</p>':`<p class="small muted" style="margin-top:0">General average of 90 or higher with no Final Grade below 80. Listed alphabetically.</p>${aw.length?`<ol class="dc-aw">${aw.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`:'<p class="small">No learner qualifies yet.</p>'}`}</div>
+   <div class="card"><h2>Absence watch (20% rule)</h2><p class="small muted" style="margin-top:0">Absences above 20% of the ${prescribedDays()||'recorded'} school days mean a failing grade and no credit unless justified. The school head may exempt a learner with documentation.</p>
+    ${abs.length?abs.map(({s,p})=>`<div class="dc-ab"><span><b>${esc(s.name)}</b> · ${p.ab.abs} absent of ${p.ab.allowed} allowed</span><span class="small" style="color:${p.ab.over?'var(--red)':'var(--orange)'}">${p.ab.over?'Over the limit':'Near the limit'}</span>${p.ab.over?`<label class="small dc-j"><input type="checkbox" ${p.ab.ok?'checked':''} onchange="absToggle('${esc(s.name).replace(/'/g,"\\'")}',this.checked)"> Justified</label>`:''}</div>`).join(''):'<p class="small">✓ No learner is near the limit.</p>'}</div></div>
+  <div class="card"><h2>School forms</h2><p class="small muted" style="margin-top:0">For your advisory class. These match the DepEd layouts for checking and printing; your school's LIS stays the official system, so upload or encode from these.</p>
+   <div class="dc-forms">
+    <button class="btn" onclick="sf1Xlsx()"><b>SF1</b><small>School Register</small></button>
+    <button class="btn" onclick="sf2Dialog()"><b>SF2</b><small>Daily Attendance</small></button>
+    <button class="btn" onclick="sf5Xlsx()"><b>SF5</b><small>Promotion report</small></button>
+    <button class="btn" onclick="sf9Dialog()"><b>SF9</b><small>Report Card</small></button>
+    <button class="btn" onclick="sf10Xlsx()"><b>SF10</b><small>Permanent Record</small></button>
+    <button class="btn" onclick="depedRecord()"><b>Class record</b><small>Excel, by term</small></button></div>
+   <p class="small muted">For SF1, add mother tongue, religion, address and parents' names under each learner's record (Students → tap a learner → DepEd details).</p></div>`}
+const lastFirst=n=>{const p=String(n).trim().split(/\s+/);return p.length>1?p.slice(-1)+', '+p.slice(0,-1).join(' '):n};
+const ageOct31=b=>{if(!b)return'';const d=pd(b),r=new Date(syYear(),9,31);let a=r.getFullYear()-d.getFullYear();if(r<new Date(r.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+function sf1Xlsx(){const c=cls(),B=v=>({v,b:1});const L=c.students.slice().sort((a,b)=>((a.sex||'')==='F')-((b.sex||'')==='F')||a.name.localeCompare(b.name));
+  const rows=[[B('SCHOOL FORM 1 (SF1) SCHOOL REGISTER')],['School',S.school||'','School ID',S.schoolId||'','School year',(S.year&&S.year.label)||''],['Grade level',c.grade||'','Section',c.name,'Adviser',S.teacher||''],[],
+   ['LRN','Name (Last, First, Middle)','Sex','Birth date','Age as of Oct 31','Mother tongue','IP / ethnic group','Religion','Address','Father','Mother','Guardian','Relationship','Contact number','Remarks'].map(B)];
+  L.forEach(s=>rows.push([s.sid||'',lastFirst(s.name),s.sex||'',s.bday||'',ageOct31(s.bday),s.mt||'',s.ip||'',s.relig||'',s.addr||'',s.father||'',s.mother||'',s.guardian||s.parent||'',s.rel||'',s.phone||'',s.remark||'']));
+  rows.push([],[B('Summary'),'Male',L.filter(s=>s.sex!=='F').length,'Female',L.filter(s=>s.sex==='F').length,'Total',L.length],[],['Prepared by',S.teacher||'','','Certified correct','School Head']);
+  deliver(makeXlsx([{name:'SF1',rows,widths:[14,30,5,12,8,12,12,12,26,20,20,20,12,15,14]}]),`SF1 - ${c.name}.xlsx`,false)}
+function sf5Xlsx(){const c=cls(),B=v=>({v,b:1});const L=c.students.slice().sort((a,b)=>((a.sex||'')==='F')-((b.sex||'')==='F')||a.name.localeCompare(b.name));
+  const rows=[[B('SCHOOL FORM 5 (SF5) REPORT ON PROMOTION AND LEARNING PROGRESS & ACHIEVEMENT')],['School',S.school||'','School ID',S.schoolId||'','School year',(S.year&&S.year.label)||''],['Grade level',c.grade||'','Section',c.name,'Adviser',S.teacher||''],[],
+   ['LRN','Learner’s name (Last, First, Middle)','Sex','General average','Action taken','Did not meet expectations (learning areas)'].map(B)];
+  const T={},act=p=>/Promoted/.test(p.st)?'PROMOTED':p.st==='Summer Remedial Class'?'CONDITIONAL':p.st==='Retained'?'RETAINED':'';const DS=['Advancing','Benchmarking','Connecting','Developing','Emerging'],lv={};
+  L.forEach(s=>{const p=promo(c,s),sx=s.sex==='F'?'F':'M',a=act(p);rows.push([s.sid||'',lastFirst(s.name),s.sex||'',p.ga??'',a,p.fail.map(x=>x.area+' ('+x.final+')').join(', ')]);
+    if(a){T[a]=T[a]||{M:0,F:0};T[a][sx]++}if(p.ga!=null){const d=depedDesc(p.ga);lv[d]=lv[d]||{M:0,F:0};lv[d][sx]++}});
+  rows.push([],[B('Summary'),B('Male'),B('Female'),B('Total')]);['PROMOTED','CONDITIONAL','RETAINED'].forEach(k=>{const v=T[k]||{M:0,F:0};rows.push([k,v.M,v.F,v.M+v.F])});
+  rows.push([],[B('Level of progress & achievement'),B('Male'),B('Female'),B('Total')]);DS.forEach(k=>{const v=lv[k]||{M:0,F:0};rows.push([k,v.M,v.F,v.M+v.F])});
+  rows.push([],['Prepared by',S.teacher||'','','Certified correct','School Head']);
+  deliver(makeXlsx([{name:'SF5',rows,widths:[14,32,6,12,14,40]}]),`SF5 - ${c.name}.xlsx`,false)}
+function sf10Xlsx(){const c=cls(),B=v=>({v,b:1}),T=terms(),used=new Set();
+  const sheets=c.students.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(s=>{const p=promo(c,s);
+    const rows=[[B('LEARNER’S PERMANENT ACADEMIC RECORD (SF10)')],['Name',lastFirst(s.name),'LRN',s.sid||''],['Birth date',s.bday||'','Sex',s.sex||''],[],
+     [B('SCHOLASTIC RECORD')],['School',S.school||'','School ID',S.schoolId||''],['Grade level',c.grade||'','Section',c.name,'School year',(S.year&&S.year.label)||''],['Adviser',S.teacher||''],[],
+     [B('Learning area'),...T.map(t=>B(t.name)),B('Final grade'),B('Remarks')]];
+    p.rows.forEach(a=>rows.push([a.area,...a.terms.map(v=>v==null?'':gradeShow(c,v)),a.final==null?'':gradeShow(c,a.final),a.final==null?'':a.final>=75?'Passed':'Failed']));
+    rows.push([B('General average'),...T.map(()=>''),p.ga==null?'':gradeShow(c,p.ga),p.st]);
+    if(p.fail.length){rows.push([],[B('Remedial classes'),B('Final grade'),B('Remedial class mark'),B('Recomputed final grade'),B('Remarks')]);p.rows.filter(a=>a.final!=null&&a.final<75).forEach(a=>rows.push([a.area,a.final,a.rcm??'',a.rfg??'',a.rfg==null?'':a.rfg>=75?'Passed':'Failed']))}
+    rows.push([],['Certified true and correct','',S.teacher||'','','School Head']);
+    let nm=lastFirst(s.name).replace(/[\\/?*\[\]:]/g,'').slice(0,28),k=nm,i=2;while(used.has(k))k=nm.slice(0,25)+' '+(i++);used.add(k);
+    return{name:k,rows,widths:[30,...T.map(()=>11),12,22]}});
+  if(!sheets.length){toast('No learners in this class');return}
+  deliver(makeXlsx(sheets),`SF10 - ${c.name}.xlsx`,false)}
+
 /* School Form 9 / Form 138: learner's progress report card, from every class the learner is in */
 function sf9Dialog(){const c=cls();window._sf9={cls:new Set(S.classes.filter(x=>x.students.some(s=>c.students.some(t=>t.name.toLowerCase()===s.name.toLowerCase()))).map(x=>x.id))};
   modal(`<div class="sheet-h"><i></i></div><h2>Form 138 / SF9 report cards</h2><p class="muted small">One report card per learner in ${esc(c.name)}, with a row for each learning area. Tick the classes (subjects) to include; learners are matched by name. Attendance comes from ${esc(c.name)}.</p>
@@ -3426,11 +3584,10 @@ function sf9Out(kind){const c=cls(),CL=S.classes.filter(x=>window._sf9.cls.has(x
   c.students.forEach((s,i)=>{if(i)b.push({t:'pb'});const nm=s.name.toLowerCase();const age=s.bday?Math.floor((Date.now()-pd(s.bday))/31557600000):'';
     b.push({t:'title',x:'LEARNER’S PROGRESS REPORT CARD (SF9)'},{t:'meta',items:[['School',S.school||''],['School ID',S.schoolId||''],['School year',(S.year&&S.year.label)||''],['Name',s.name],['LRN',s.sid||''],['Age',age],['Sex',s.sex==='F'?'Female':s.sex==='M'?'Male':''],['Grade & section',(c.grade?'Grade '+c.grade+' – ':'')+c.name],['Adviser',S.teacher||'']]});
     const rows=[['Learning area',...T.map(t=>t.name),'Final grade','Remarks']];const fins=[];
-    CL.forEach(x=>{const st=x.students.find(y=>y.name.toLowerCase()===nm);if(!st)return;const tg=T.map((t,k)=>{const v=stuFinal(x,st.id,k+1);return v==null?'':Math.round(v)});const f=stuFinal(x,st.id);const fr=f==null?null:Math.round(f);if(fr!=null)fins.push(fr);
-      rows.push([x.subject||x.name,...tg,fr==null?'':fr,fr==null?'':fr>=75?'Passed':'Failed'])});
-    const ga=fins.length?fins.reduce((a,v)=>a+v,0)/fins.length:null;rows.push(['General average',...T.map(()=>''),ga==null?'':Math.round(ga),ga==null?'':Math.round(ga)>=75?'Promoted':'Retained']);
+    learnerAreas(s.name).filter(a=>(a.parts||[a]).some(r=>CL.includes(r.cls))).forEach(a=>{const fr=a.final;if(fr!=null)fins.push(fr);rows.push([a.area,...a.terms.map(v=>v==null?'':gradeShow(c,v)),fr==null?'':gradeShow(c,fr),fr==null?'':fr>=75?'Passed':'Failed']);(a.parts||[]).forEach(r=>rows.push(['    '+r.area,...r.terms.map(v=>v==null?'':gradeShow(c,v)),r.final==null?'':gradeShow(c,r.final),'']))});
+    const ga=fins.length?fins.reduce((a,v)=>a+v,0)/fins.length:null;{const pr=promo(c,s);rows.push(['General average',...T.map(()=>''),ga==null?'':gradeShow(c,Math.round(ga)),pr.st])}
     b.push({t:'h3',x:'Report on learning progress and achievement'},{t:'table',rows});
-    b.push({t:'p',x:'Descriptors: Advancing 90–100 · Benchmarking 80–89 · Connecting 75–79 · Developing 65–74 · Emerging below 65. Passing grade: 75.',i:1});
+    b.push({t:'p',x:isDescriptive(c)?(gradeNo(c)===0?'Descriptors: CO Consistent · DV Developing · BG Beginning.':'Descriptors: A Advancing · B Benchmarking · C Connecting · D Developing · E Emerging.'):'Descriptors: Advancing 90–100 · Benchmarking 80–89 · Connecting 75–79 · Developing 65–74 · Emerging below 65. Passing grade: 75.',i:1});
     if(months.length){const att=months.map(mo=>{let sd=0,p=0,a=0;Object.entries(c.att).forEach(([d,v])=>{const dt=pd(d);if(dt.getMonth()===mo.getMonth()&&dt.getFullYear()===mo.getFullYear()){const x=v[s.id];if(x){sd++;if(x==='A')a++;else p++}}});return[sd,p,a]});
       b.push({t:'h3',x:'Attendance record'},{t:'table',rows:[['',...months.map(m=>m.toLocaleDateString('en',{month:'short'})),'Total'],['School days',...att.map(x=>x[0]),att.reduce((t,x)=>t+x[0],0)],['Days present',...att.map(x=>x[1]),att.reduce((t,x)=>t+x[1],0)],['Days absent',...att.map(x=>x[2]),att.reduce((t,x)=>t+x[2],0)]]})}
     b.push({t:'p',x:' '},{t:'p',x:'Adviser: ____________________________        School Head: ____________________________'},{t:'p',x:'Parent / guardian signature:  Term 1 ____________   Term 2 ____________   Term 3 ____________'})});
@@ -3527,10 +3684,10 @@ function rcData(c,s,term){const tm=term==='year'?'year':+term;const tn=term==='y
   return{tn,att,days,beh,cats,fin,per,miss,com,key}}
 function rcSetC(sid,v){const c=cls();c.rcC=c.rcC||{};c.rcC[rcTerm()+':'+sid]=v;save()}
 function rcRegen(sid){const c=cls();const s=c.students.find(x=>x.id===sid);delete(c.rcC||{})[rcTerm()+':'+sid];save();render();toast('New comment drafted for '+firstName(s.name))}
-function vReportCards(c){const term=rcTerm(),G=GB();const sel=G.rcStu&&c.students.find(s=>s.id===G.rcStu)?G.rcStu:(c.students[0]||{}).id;if(!sel)return '<div class="card"><p class="muted">Add students to make report cards.</p></div>';
+function vReportCards(c){const term=rcTerm(),G=GB();const sel=G.rcStu&&c.students.find(s=>s.id===G.rcStu)?G.rcStu:(c.students[0]||{}).id;if(!sel)return '<div class="card"><p class="muted">Add students to make report cards.</p></div>';const dcBar=depedOn(c)?`<div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:200px"><b>DepEd Center</b><br><span class="small muted">Promotion, Summer Remedial Class, Academic Excellence, the 20% absence rule and SF1 · SF5 · SF9 · SF10.</span></span><button class="btn pri" onclick="go('deped')">Open DepEd Center</button></div>`:'';
   const s=c.students.find(x=>x.id===sel),D=rcData(c,s,term),pc=p=>p==null?'–':Math.round(p)+'%';
   const T=[...terms().map((t,i)=>[String(i+1),t.name||'Term '+(i+1)]),['year','Whole year']];
-  return `<div class="row" style="margin-bottom:12px;flex-wrap:wrap"><div class="seg">${T.map(([k,l])=>`<button class="${term===k?'on':''}" onclick="GB().rcTerm='${k}';save();render()">${esc(l)}</button>`).join('')}</div><div class="spacer"></div>
+  return dcBar+`<div class="row" style="margin-bottom:12px;flex-wrap:wrap"><div class="seg">${T.map(([k,l])=>`<button class="${term===k?'on':''}" onclick="GB().rcTerm='${k}';save();render()">${esc(l)}</button>`).join('')}</div><div class="spacer"></div>
     <button class="btn" onclick="rcOut('word',true)">📄 Whole class (Word)</button><button class="btn pri" onclick="rcOut('pdf',true)">🖨️ Print whole class</button></div>
   <div class="rc-wrap"><div class="card side rc-list">${c.students.map(x=>{const f=stuFinal(c,x.id,term==='year'?'year':+term);return `<div class="li${x.id===sel?' on':''}" onclick="GB().rcStu='${x.id}';save();render()"><b>${esc(x.name)}</b><span>${f==null?'No grades':letter(f)+' · '+fmtP(f)}${(c.rcC||{})[term+':'+x.id]!=null?' · ✎ edited':''}</span></div>`}).join('')}</div>
   <div class="rc-card"><select class="rc-pick" onchange="GB().rcStu=this.value;save();render()">${c.students.map(x=>`<option value="${x.id}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join('')}</select><div class="rc-head"><div><div class="rc-school">${esc(S.school||'School')}</div><h2>Report card</h2><div class="rc-sub">${esc(D.tn)} · ${esc(c.name)}${c.subject?' · '+esc(c.subject):''}</div></div><div class="rc-grade"><b>${letter(D.fin)}</b><span>${fmtP(D.fin)}</span></div></div>
@@ -4791,7 +4948,7 @@ function wzFinish(){
 }
 
 /* ========== render ========== */
-const V={calendar:vCalendar,syllabus:vSyllabus,library:vLibrary,home:vHome,classes:vClasses,lessons:vLessons,quizzes:vQuizzes,grades:vGrades,attendance:vAttendance,rubrics:vRubrics,tools:vTools,messages:vMessages,settings:vSettings};
+const V={calendar:vCalendar,syllabus:vSyllabus,library:vLibrary,home:vHome,classes:vClasses,lessons:vLessons,quizzes:vQuizzes,grades:vGrades,attendance:vAttendance,rubrics:vRubrics,tools:vTools,messages:vMessages,settings:vSettings,deped:vDeped};
 let lastView=null,lastSub=null;
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='s'&&S.view==='quizzes'&&curQ()){e.preventDefault();saveQuiz()}});
 function render(){if(window.PLAYMODE==='practice')return;setTimeout(()=>{try{remSync()}catch(e){}},0);if(window.PLAYMODE){playDraw();return}
