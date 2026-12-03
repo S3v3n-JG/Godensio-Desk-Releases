@@ -1,7 +1,9 @@
 {
- "version": "1.4.0",
+ "version": "1.4.1",
  "date": "2026-12-03",
  "notes": [
+  "Clear all: empty the example text in rubrics, lesson plans, quizzes, syllabi and parent messages",
+  "Remove the sample class, or erase everything and start over, from Settings",
   "New looks: pick Calm, Metro, Classroom or Pro Dark from the palette button",
   "On computers the tile bar is now a slim rail on the left",
   "Attendance cards now follow dark mode",
@@ -9,9 +11,7 @@
   "Fixed: home tiles grew and covered their neighbours when the mouse passed over them",
   "Calmer live tiles: details slide up inside the tile, one at a time, and pause while you scroll or tap",
   "New setting: Home tiles Live or Still",
-  "Bottom bar no longer moves",
-  "Live tiles: home tiles and the bottom bar flip to show today’s attendance, class average, next class, top student and more",
-  "The tile bar now appears on computers and tablets too"
+  "Bottom bar no longer moves"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
