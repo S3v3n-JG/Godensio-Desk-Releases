@@ -1,7 +1,8 @@
 {
- "version": "1.4.4",
+ "version": "1.4.5",
  "date": "2026-12-03",
  "notes": [
+  "Fixed: the close button in Office Desk's Style menu did nothing",
   "Office Desk inside Teacher Desk now matches your style exactly, with readable labels in every style",
   "Office Desk now follows your style: pick it in either desk and both switch",
   "Fixed: Office Desk could open to a blank page",
@@ -10,8 +11,7 @@
   "Remove the sample class, or erase everything and start over, from Settings",
   "New looks: pick Calm, Metro, Classroom or Pro Dark from the palette button",
   "On computers the tile bar is now a slim rail on the left",
-  "Attendance cards now follow dark mode",
-  "Point at a home tile to see its details: it slides up with a shine, inside its own edges"
+  "Attendance cards now follow dark mode"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"

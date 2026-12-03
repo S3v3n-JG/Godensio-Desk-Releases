@@ -4118,7 +4118,7 @@ window.GDSuite = { myNote, Theme, openIn, openDeskAt, Net: GDNet, Sync: GDSync, 
   function cards(){const c=get();return L.map(([k,n,d,a,b])=>`<button class="gd-skin-c${c===k?' on':''}" data-skin="${k}"><i style="background:linear-gradient(180deg,${b} 0 34%,${a} 34%)"></i><b>${n}${c===k?' ✓':''}</b><small>${d}</small></button>`).join('')}
   function pick(){if(document.getElementById('gdSkinEl'))return;const s=document.createElement('div');s.className='scrim';s.id='gdSkinEl';
     s.innerHTML=`<div class="modal glass" role="dialog" aria-modal="true" aria-label="Style"><div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">Style</h2><button class="icon-btn" data-x aria-label="Close">✕</button></div><p style="margin:0;color:var(--muted);font-size:13px">Every Godensio desk follows the style you pick here, including Teacher Desk. Light and dark still follow your usual setting (Pro Dark is always dark, XP is always light).</p><div class="gd-skin-grid">${cards()}</div></div>`;
-    s.addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b){set(b.dataset.skin);s.querySelector('.gd-skin-grid').innerHTML=cards();return}if(e.target===s||e.target.closest('[data-x]'))s.remove()});
+    s.addEventListener('click',e=>{const b=e.target.closest('.gd-skin-c');if(b&&s.contains(b)){set(b.dataset.skin);s.querySelector('.gd-skin-grid').innerHTML=cards();return}if(e.target===s||e.target.closest('[data-x]'))s.remove()});
     addEventListener('keydown',function k(e){if(e.key==='Escape'){s.remove();removeEventListener('keydown',k)}});document.body.append(s)}
   window.GDSkin={get,set,apply,pick,list:L};
   apply();
