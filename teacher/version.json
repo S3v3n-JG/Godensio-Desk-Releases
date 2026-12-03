@@ -1,7 +1,8 @@
 {
- "version": "1.4.1",
+ "version": "1.4.2",
  "date": "2026-12-03",
  "notes": [
+  "New XP style: blue title bars, beige windows, Tahoma and a blue taskbar",
   "Clear all: empty the example text in rubrics, lesson plans, quizzes, syllabi and parent messages",
   "Remove the sample class, or erase everything and start over, from Settings",
   "New looks: pick Calm, Metro, Classroom or Pro Dark from the palette button",
@@ -10,8 +11,7 @@
   "Point at a home tile to see its details: it slides up with a shine, inside its own edges",
   "Fixed: home tiles grew and covered their neighbours when the mouse passed over them",
   "Calmer live tiles: details slide up inside the tile, one at a time, and pause while you scroll or tap",
-  "New setting: Home tiles Live or Still",
-  "Bottom bar no longer moves"
+  "New setting: Home tiles Live or Still"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
