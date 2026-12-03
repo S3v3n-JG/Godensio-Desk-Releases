@@ -1,7 +1,8 @@
 {
- "version": "1.4.3",
+ "version": "1.4.4",
  "date": "2026-12-03",
  "notes": [
+  "Office Desk inside Teacher Desk now matches your style exactly, with readable labels in every style",
   "Office Desk now follows your style: pick it in either desk and both switch",
   "Fixed: Office Desk could open to a blank page",
   "New XP style: blue title bars, beige windows, Tahoma and a blue taskbar",
@@ -10,8 +11,7 @@
   "New looks: pick Calm, Metro, Classroom or Pro Dark from the palette button",
   "On computers the tile bar is now a slim rail on the left",
   "Attendance cards now follow dark mode",
-  "Point at a home tile to see its details: it slides up with a shine, inside its own edges",
-  "Fixed: home tiles grew and covered their neighbours when the mouse passed over them"
+  "Point at a home tile to see its details: it slides up with a shine, inside its own edges"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
