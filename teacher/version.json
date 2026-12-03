@@ -1,15 +1,13 @@
 {
- "version": "1.6.0",
+ "version": "1.7.0",
  "notes": [
-  "DepEd Center now has its own tab in the main menu",
-  "Table of Specifications builder (60-30-10) that makes the test from your quizzes",
-  "Least-mastered competencies (MPS) report",
-  "Week view of lesson plans with copy-forward and competencies covered",
-  "Intervention log and weekly early-warning list",
-  "Learners tap their name from the class list to join live quizzes and exams",
-  "SF3 books and SF4 monthly movement",
-  "Private anecdotal records and parent-teacher conference sheet",
-  "Key Stage 1 checklist assessment",
-  "PMES / IPCRF evidence folder"
+  "Tag questions by competency and level; the TOS makes tests from your whole item bank",
+  "Add co-teachers' grade files to your advisory class (report cards, SF5, SF9, SF10)",
+  "LIS-ready grade export",
+  "Reading assessment (Phil-IRI / CRLA) with pre- and post-test",
+  "SF8 health and nutrition report",
+  "Make-up work list for absent learners",
+  "Text parents in English or Filipino",
+  "School dashboard from advisers' section summaries"
  ]
 }
