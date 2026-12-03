@@ -1,7 +1,8 @@
 {
- "version": "1.3.1",
+ "version": "1.3.2",
  "date": "2026-12-03",
  "notes": [
+  "Fixed: home tiles grew and covered their neighbours when the mouse passed over them",
   "Calmer live tiles: details slide up inside the tile, one at a time, and pause while you scroll or tap",
   "New setting: Home tiles Live or Still",
   "Bottom bar no longer moves",
@@ -10,8 +11,7 @@
   "New bottom bar: colour tiles on frosted glass, with a tilt when you press and a flip when you switch",
   "Matching icons across the app: bottom bar, More menu, tabs and reminder cards",
   "More menu is now a grid of tiles",
-  "Teacher/Office switch uses the new icons",
-  "New hand-drawn icons with live badges (today’s date, attendance, students at risk)"
+  "Teacher/Office switch uses the new icons"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
