@@ -1,17 +1,17 @@
 {
- "version": "1.3.0",
+ "version": "1.3.1",
  "date": "2026-12-03",
  "notes": [
+  "Calmer live tiles: details slide up inside the tile, one at a time, and pause while you scroll or tap",
+  "New setting: Home tiles Live or Still",
+  "Bottom bar no longer moves",
   "Live tiles: home tiles and the bottom bar flip to show today’s attendance, class average, next class, top student and more",
   "The tile bar now appears on computers and tablets too",
   "New bottom bar: colour tiles on frosted glass, with a tilt when you press and a flip when you switch",
   "Matching icons across the app: bottom bar, More menu, tabs and reminder cards",
   "More menu is now a grid of tiles",
   "Teacher/Office switch uses the new icons",
-  "New hand-drawn icons with live badges (today’s date, attendance, students at risk)",
-  "DepEd grading (DO 15, s. 2026), class record, SF2, SF9 / Form 138, DLP and weekly DLL",
-  "App lock with PIN, fingerprint or face",
-  "Live exam mode: shuffled per student, timed, leave-screen warnings"
+  "New hand-drawn icons with live badges (today’s date, attendance, students at risk)"
  ],
  "apk": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/download/Teacher-Desk.apk",
  "page": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/"
