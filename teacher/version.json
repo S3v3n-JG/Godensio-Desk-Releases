@@ -1,13 +1,14 @@
 {
- "version": "1.7.0",
+ "version": "1.8.0",
  "notes": [
-  "Tag questions by competency and level; the TOS makes tests from your whole item bank",
-  "Add co-teachers' grade files to your advisory class (report cards, SF5, SF9, SF10)",
-  "LIS-ready grade export",
-  "Reading assessment (Phil-IRI / CRLA) with pre- and post-test",
-  "SF8 health and nutrition report",
-  "Make-up work list for absent learners",
-  "Text parents in English or Filipino",
-  "School dashboard from advisers' section summaries"
+  "Fixed: the adjusted transmutation now follows the official DO 15 table exactly (some grades below 70 were 1 point high)",
+  "Zero-based grading never reports below 60",
+  "DepEd tab split into sections: Overview, Grades, Forms, Support, Assessment, Reports",
+  "Paper size setting, including long bond (8.5 x 13 in), for printing and Word files",
+  "Weekly reminder to save a backup off the device; backups include PMES files",
+  "Anecdotal notes can be encrypted with a passcode",
+  "Send grades and section summaries to a nearby teacher with a 4-letter code",
+  "Get-set-up checklist on Home",
+  "Gradebook opens on the current term; more Filipino translations"
  ]
 }
