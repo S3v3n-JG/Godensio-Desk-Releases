@@ -1565,7 +1565,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='1.8.1';
+const TD_VERSION='1.8.2';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -4507,6 +4507,13 @@ const PEERNS=(()=>{if(typeof RTCPeerConnection==='undefined'||!window.Peer)retur
       peer.on('error',e=>{if(e&&e.type==='peer-unavailable'){if(!opened)fail(e,'nohost');else{hostPres=null;fire();setTimeout(connect,2500)}}else fail(e)});
       setTimeout(()=>fail(null,'timeout'),15000)}})}}})();
 const liveNS=()=>ROOMNS||PEERNS;
+/* live quiz in the Claude version: Claude room + website connection together, so students can also scan the QR */
+function dualRoom(a){const R={b:null,sa:[],sb:[],fn:null,
+ presence(p){const L=[a.presence(p)];if(R.b)L.push(R.b.presence(p).catch(()=>{}));return Promise.all(L)},
+ onPeers(fn){R.fn=fn;const un=a.onPeers(ch=>{R.sa=ch.peers||[];R.fire()});return()=>{try{un&&un()}catch(e){}}},
+ fire(){R.fn&&R.fn({peers:R.sa.concat(R.sb.filter(p=>!p.isMe))})},
+ attach(b){R.b=b;b.onPeers(ch=>{R.sb=ch.peers||[];R.fire()})},
+ leave(){try{a.leave()}catch(e){}try{R.b&&R.b.leave()}catch(e){}}};return R}
 const TD_WEB='https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/';
 const webBase=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude?location.href.split('#')[0]:TD_WEB;
 function liveLink(){return webBase()+'#join-'+LV.code}
@@ -4536,7 +4543,7 @@ async function liveStart(qid){
   if(!liveNS()){toast('This browser can’t host a live quiz');return}
   const q=getObj('quiz',qid);const qs=liveQs(q);if(!qs.length){toast('This quiz has no questions that can be played live yet');return}
   try{Object.assign(LV,{on:true,code:codeGen(),quiz:q,qs,i:-1,st:'lobby',ans:{},score:{},players:{},order:[],corr:{},_counted:null});
-    if(ROOMNS)LV.room=await ROOMNS.join('tdq-'+LV.code.toLowerCase());
+    if(ROOMNS){LV.peerOK=false;LV.room=dualRoom(await ROOMNS.join('tdq-'+LV.code.toLowerCase()));const R0=LV.room;if(PEERNS)PEERNS.join(LV.code,true).then(pr=>{if(!LV.on||LV.room!==R0){try{pr.leave()}catch(e){}return}R0.attach(pr);LV.peerOK=true;livePush();render()}).catch(()=>{})}
     else{for(let k=0;;k++){try{LV.room=await PEERNS.join(LV.code,true);break}catch(e){if(e.code==='unavailable-id'&&k<4){LV.code=codeGen();continue}throw e}}}
     LV.unsub=LV.room.onPeers(ch=>{liveHear(ch.peers)});livePush();render()}
   catch(e){LV.on=false;toast(ROOMNS?'Could not open a live room ('+(e&&e.code||'error')+')':'Could not start the live quiz. Check the internet connection and try again.')}}
@@ -4570,7 +4577,7 @@ function liveSave(){const c=cls();if(!c)return;const q=LV.quiz,n=LV.qs.length;
   save();toast(`Saved ${m} score${m===1?'':'s'} to the gradebook column “${a.name}”`)}
 function vLive(){
   const P=Object.values(LV.players),q=LV.qs[LV.i],cols=['#ff3b30','#0a84ff','#ffcc00','#34c759','#8e5bd8','#ff9f0a'];
-  const link=ROOMNS?null:liveLink();
+  const link=ROOMNS&&!LV.peerOK?null:liveLink();
   if(LV.st==='lobby')return `<div class="card lv"><div class="row"><span class="pill" style="background:var(--green2);color:var(--green)">● Live</span><b>${esc(LV.quiz.title)}</b><div class="spacer"></div><button class="btn sm" onclick="liveEnd()">End</button></div>
     <div class="lv-join">${link?`<div class="lv-qr">${qrSVG(link)}</div>`:''}<div style="flex:1;min-width:200px">${link?`<span>Scan the code or open</span><b class="lv-link">${esc(link.replace(/^https?:\/\//,''))}</b><span>then type the code</span>`:`<span>Students open Teacher Desk on their phone,</span><b class="lv-link">tap “🙋 Student? Join a quiz”</b><span>and type the code</span>`}</div><div class="lv-code">${LV.code}</div></div>
     <div class="row" style="margin:6px 0 12px"><b>${P.length} student${P.length===1?'':'s'} joined</b><div class="spacer"></div><label class="small muted">Teams</label><select style="width:auto" onchange="LV.teams=+this.value;livePush();render()">${[[0,'Everyone for themselves'],[2,'2 teams'],[3,'3 teams'],[4,'4 teams']].map(([n,l])=>`<option value="${n}"${LV.teams===n?' selected':''}>${l}</option>`).join('')}</select><label class="small muted">Seconds per question</label><select style="width:auto" onchange="LV.lim=+this.value">${[10,15,20,30,45,60].map(n=>`<option${n===LV.lim?' selected':''}>${n}</option>`).join('')}</select><button class="btn pri" onclick="liveNext()" ${P.length?'':'disabled'}>▶ Start</button></div>
