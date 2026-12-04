@@ -1,12 +1,13 @@
 {
- "version": "1.9.0",
+ "version": "2.0.0",
  "notes": [
-  "SF9 laid out like the official folded card: attendance, parent signatures, certificate of transfer, learning progress, observed values",
-  "DO 15 descriptors with Filipino names; KS1 remarks; final grades stay blank until all terms are graded",
-  "Senior High general average weighted by units",
-  "College (CHED) grading: Prelim/Midterm/Finals, 1.00-5.00 scale (editable), INC/DRP, grade sheets and student reports with GWA",
-  "Print in the Claude version now downloads a real PDF",
-  "Fixed landscape printing on long bond, letter and legal paper",
-  "Live quiz in the Claude version shows the QR code"
+  "Teaching level: Basic Education, College, Graduate school, or Graduate student",
+  "Flexible grading: 1.00-5.00, 4.0 GPA, letter, percentage or pass/fail; any grading periods; grade sheets and GWA",
+  "Outcomes-based education: course and program outcomes, assessment map, attainment report",
+  "Thesis and dissertation advising: stages, chapters, consultations, approval sheets",
+  "Defense rating: panelists rate on their phones; consolidated rating sheets",
+  "Seminar tools: participation per session and live peer evaluation",
+  "Research tools: APA 7 references with BibTeX import, literature matrix, statistics with APA-style results",
+  "Faculty records and My studies for graduate students"
  ]
 }
