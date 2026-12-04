@@ -1,16 +1,12 @@
 {
- "version": "1.8.2",
+ "version": "1.9.0",
  "notes": [
-  "Live quiz in the Claude version now shows the QR code too",
-  "Sample session: try the app with a full sample class (40 learners, 11 subjects). Nothing is saved; your data comes back when you end it",
-  "Fixed: the adjusted transmutation now follows the official DO 15 table exactly (some grades below 70 were 1 point high)",
-  "Zero-based grading never reports below 60",
-  "DepEd tab split into sections: Overview, Grades, Forms, Support, Assessment, Reports",
-  "Paper size setting, including long bond (8.5 x 13 in), for printing and Word files",
-  "Weekly reminder to save a backup off the device; backups include PMES files",
-  "Anecdotal notes can be encrypted with a passcode",
-  "Send grades and section summaries to a nearby teacher with a 4-letter code",
-  "Get-set-up checklist on Home",
-  "Gradebook opens on the current term; more Filipino translations"
+  "SF9 laid out like the official folded card: attendance, parent signatures, certificate of transfer, learning progress, observed values",
+  "DO 15 descriptors with Filipino names; KS1 remarks; final grades stay blank until all terms are graded",
+  "Senior High general average weighted by units",
+  "College (CHED) grading: Prelim/Midterm/Finals, 1.00-5.00 scale (editable), INC/DRP, grade sheets and student reports with GWA",
+  "Print in the Claude version now downloads a real PDF",
+  "Fixed landscape printing on long bond, letter and legal paper",
+  "Live quiz in the Claude version shows the QR code"
  ]
 }
