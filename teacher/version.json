@@ -1,6 +1,7 @@
 {
- "version": "2.4.1",
+ "version": "2.4.2",
  "notes": [
+  "Phones: the page no longer slides sideways; the bottom tabs are even, with labels centred; the top bar fits (Style and Light/Dark are in Settings → Appearance on small phones)",
   "Legends for codes: INC, DRP and UW in college grading now say what they mean; also observed values (AO, SO, RO, NO), COI/NCOI, seminar participation 0–3, and the Excel exports",
   "Test sets A–D and bubble answer sheets with each student's name and set",
   "Scan answer sheets with the camera: scores go to the gradebook, with blank and double marks flagged",
@@ -8,7 +9,6 @@
   "Student photos, and Call on someone from the seat plan (skips absent students)",
   "Semester consolidation: all classes' pass rates, INC and DRP in one report",
   "Similarity pre-check: compare a paper with drafts and other papers",
-  "Restore preview: choose which classes to bring back from a backup",
-  "Read-only view: a password-locked page of a class's attendance and grades for an adviser or chair"
+  "Restore preview: choose which classes to bring back from a backup"
  ]
 }

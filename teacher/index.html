@@ -1442,6 +1442,23 @@ html.a11y-hc body::before,html.a11y-hc .bg-doodles,html.a11y-hc .tile::after,htm
 .fm-t{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.fm-t h3{margin:0 0 6px}.fm-c{display:flex;flex-direction:column;gap:4px;margin:8px 0}.fm-b{display:flex;gap:6px;flex-wrap:wrap}.fm-b button{min-width:40px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;font-size:16px}.fm-b button.on{background:var(--green);color:#fff;border-color:transparent}
 .sem-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}.sem-s{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}.sem-s b{font-size:22px}.sem-s span{font-size:12px;text-align:center}.sem-s small{opacity:.6;font-size:11px}.sem-s.v1{background:#ffcc0022}.sem-s.v2{background:#0a84ff22}.sem-s.v3{background:#34c75933}
 .ref{padding:8px 10px;border-radius:10px;cursor:pointer;padding-left:30px;text-indent:-20px}.ref:hover{background:var(--glass)}.ref small{display:block;text-indent:0;opacity:.6}.lit textarea{min-width:170px;font-size:12px}.st-txt{padding:10px 12px;border-radius:10px;background:var(--glass)}.my-c input:nth-child(1){max-width:150px}.my-c input:nth-child(2){max-width:90px}.my-c input:nth-child(4){max-width:64px}.my-c input:nth-child(5){max-width:70px}.fac-r input,.fac-r select{min-width:0}
+
+.tl-s{display:none}#tabbar .tb-l .tl-f,#tabbar .tb-l .tl-s{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;width:auto!important;height:auto!important;background:none!important}
+/* 2.4.2: phones — nothing wider than the screen; even six-tab bar */
+html,body{overflow-x:clip;max-width:100%}
+@media(max-width:440px){#top .ph-hide{display:none!important}#top .tb-btn.icon{width:36px;height:36px}}
+@media(max-width:560px){
+ #tabbar.metro{gap:4px!important;padding:6px!important;width:calc(100% - 16px)!important}
+ #tabbar.metro .mt,#tabbar.metro .mt:has(.tb-l.lg){flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:58px!important;max-width:none!important}
+ #tabbar.metro .mt .mt-face{align-items:center!important;justify-content:center!important;gap:5px!important;padding:6px 1px 10px!important}
+ #tabbar.metro .mt .tb-l,#tabbar.metro .mt .tb-l.lg,#tabbar.six .mt.on .tb-l,#tabbar.six .tb-l{font-size:9.6px!important;letter-spacing:-.02em!important;text-align:center!important;width:100%!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;line-height:1.1!important}
+ #tabbar.metro .mt .tb-ic{display:flex!important;justify-content:center}
+ #tabbar.metro .mt-ind{bottom:4px!important}
+ #tabbar.six .tl-f{display:none}#tabbar.six .tl-s{display:inline}
+ #tabbar.metro .mt.on,#tabbar.metro .mt,#tabbar.six .mt.on,#tabbar.metro .mt.on:has(.tb-l.lg){--s:1!important;transform:none!important;margin:0!important;flex:1 1 0!important;min-width:0!important}
+ #tabbar.metro .mt .tb-l,#tabbar.metro .mt .tb-l.lg,#tabbar.six .mt.on .tb-l,#tabbar.six .tb-l{font-size:9.2px!important;letter-spacing:-.035em!important}
+ #tabbar.metro .mt .mt-face{padding:6px 0 10px!important}
+}
 </style>
 </head>
 <body>
@@ -1527,7 +1544,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.4.1';
+const TD_VERSION='2.4.2';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -2023,12 +2040,13 @@ const IC={
 const GD_LOGO=`<svg class="gd-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gdT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9478"/><stop offset="1" stop-color="#1b463b"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#gdT)"/><path class="gd-arc" d="M46.16 13.88 A23 23 0 1 0 55.00 32.00" fill="none" stroke="#f3eee2" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f5b63f" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.10" x2="54.69" y2="18.90"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g><g class="gd-needle"><rect x="31" y="29.2" width="17" height="5.6" rx="1.2" fill="#f5b63f"/><rect x="31" y="29.2" width="3.4" height="5.6" rx="1" fill="#e5674f"/><path d="M48 29.2 L55.6 32 L48 34.8 Z" fill="#f3d9b1"/><path d="M53 31.1 L55.6 32 L53 32.9 Z" fill="#2b2b2b"/></g><circle cx="32" cy="32" r="4.2" fill="#f3eee2"/></svg>`;
 const VIEWS={home:'Home',lessons:'Lesson Planner',syllabus:'Syllabus Builder',calendar:'Timetable & Calendar',quizzes:'Quiz & Worksheet Maker',grades:'Gradebook',attendance:'Attendance & Behavior',rubrics:'Rubrics & Grading',tools:'Classroom Tools',messages:'Parent Messages',library:'Library',classes:'Classes & Students',settings:'Settings',deped:'DepEd Center',tos:'Table of Specifications',pmes:'PMES Evidence',school:'School Dashboard',uni:'Faculty',thesis:'Thesis advising',research:'Research tools',faculty:'Faculty records',mystudy:'My studies'};
 const TABS=[['home','home','Home'],['lessons','lessons','Lessons'],['grades','grades','Grades'],['attendance','attendance','Attendance'],['more','more','More']];
+const TB_SHORT={Attendance:'Attend.',Settings:'Settings'};delete TB_SHORT.Settings;
 function renderTabs(){
   const uv=isUni()&&['uni','thesis','research','faculty'].includes(S.view)?'uni':lvl()==='gstudent'&&['mystudy','thesis','research'].includes(S.view)?'mystudy':null; const dv=lvl()==='basic'&&S.deped&&S.deped.on&&['deped','tos','pmes','school'].includes(S.view); const more=!uv&&!dv&&!['home','lessons','grades','attendance'].includes(S.view);
   const TC={home:'#0f9d75',lessons:'#0a84ff',grades:'#7a4cf0',attendance:'#f08a00',deped:'#3949ab',uni:'#6d3fc0',mystudy:'#0f7cc0',more:'#5f6b78'};
   const tb=document.getElementById('tabbar');tb.classList.add('metro');
   const act=uv||(dv?'deped':more?'more':S.view),flip=tb._last&&tb._last!==act;tb._last=act;
-  const LT=isUni()?['uni','report',lvl()==='grad'?'Grad':'Faculty']:lvl()==='gstudent'?['mystudy','report','Studies']:(S.deped&&S.deped.on?['deped','report','DepEd']:null),TB=LT?[...TABS.slice(0,4),LT,TABS[4]]:TABS; tb.classList.toggle('six',!!LT); tb.innerHTML=TB.map(([k,ic,n])=>`<button class="mt${k===act?' on'+(flip?' flip':''):''}" style="--c:${TC[k]}" onclick="${k==='more'?'moreSheet()':`go('${k}')`}" aria-label="${n}"><span class="mt-face"><span class="tb-ic">${MI(ic)}</span><span class="tb-l${n.length>8?' lg':''}">${n}</span><b class="mt-ind"></b></span></button>`).join('');
+  const LT=isUni()?['uni','report',lvl()==='grad'?'Grad':'Faculty']:lvl()==='gstudent'?['mystudy','report','Studies']:(S.deped&&S.deped.on?['deped','report','DepEd']:null),TB=LT?[...TABS.slice(0,4),LT,TABS[4]]:TABS; tb.classList.toggle('six',!!LT); tb.innerHTML=TB.map(([k,ic,n])=>`<button class="mt${k===act?' on'+(flip?' flip':''):''}" style="--c:${TC[k]}" onclick="${k==='more'?'moreSheet()':`go('${k}')`}" aria-label="${n}"><span class="mt-face"><span class="tb-ic">${MI(ic)}</span><span class="tb-l${n.length>8?' lg':''}">${TB_SHORT[n]?`<span class="tl-f">${n}</span><span class="tl-s">${TB_SHORT[n]}</span>`:n}</span><b class="mt-ind"></b></span></button>`).join('');
 }
 function classSheet(){
   const c=cls();
@@ -2052,7 +2070,7 @@ function renderTop(){
    ${PROG==='teacher'?`<button class="tb-btn icon d-only" id="undoBtn" title="Undo (⌘Z / Ctrl+Z)" aria-label="Undo" onclick="undo()" ${UNDO.length?'':'disabled'}>${IC.undo}</button><button class="tb-btn icon d-only" title="Redo (⇧⌘Z / Ctrl+Y)" aria-label="Redo" onclick="redo()">${IC.redo}</button>`:''}
    ${PROG==='teacher'?`<button class="tb-btn icon rem-b" title="Reminders" aria-label="Reminders" onclick="remPanel()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="remBadge" style="display:none"></i></button>`:''}
    ${PROG==='teacher'?`<button class="tb-btn${S.view==='library'?' on':''}" title="Library: everything you made in any Godensio desk" onclick="go('library')">${IC.lib}<span class="d-only">Library</span></button>`:''}
-   <button class="tb-btn icon" title="Style" aria-label="Change style" onclick="Skin.pick()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2.1a3.9 3.9 0 0 0 4-4C20.5 6.3 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></svg></button><button class="tb-btn icon th-btn" title="${Look.dark()?'Switch every desk to Light':'Switch every desk to Dark'}" aria-label="Switch light or dark" onclick="Look.toggle()">${Look.dark()?IC.sun:IC.moon}</button>
+   <button class="tb-btn icon ph-hide" title="Style" aria-label="Change style" onclick="Skin.pick()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.8 1.9-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6h2.1a3.9 3.9 0 0 0 4-4C20.5 6.3 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.2" r="1.1"/><circle cx="10.4" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></svg></button><button class="tb-btn icon th-btn ph-hide" title="${Look.dark()?'Switch every desk to Light':'Switch every desk to Dark'}" aria-label="Switch light or dark" onclick="Look.toggle()">${Look.dark()?IC.sun:IC.moon}</button>
    <button class="tb-btn icon${S.view==='settings'?' on':''}" title="Settings" aria-label="Settings" onclick="go('settings')">${IC.gear}</button>`;
 }
 
