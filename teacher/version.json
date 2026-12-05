@@ -1,6 +1,7 @@
 {
- "version": "2.4.0",
+ "version": "2.4.1",
  "notes": [
+  "Legends for codes: INC, DRP and UW in college grading now say what they mean; also observed values (AO, SO, RO, NO), COI/NCOI, seminar participation 0–3, and the Excel exports",
   "Test sets A–D and bubble answer sheets with each student's name and set",
   "Scan answer sheets with the camera: scores go to the gradebook, with blank and double marks flagged",
   "Item analysis for paper tests: difficulty, discrimination, distractors, reteach list",
