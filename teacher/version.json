@@ -1,12 +1,15 @@
 {
- "version": "2.2.1",
+ "version": "2.3.0",
  "notes": [
-  "Dark mode: the teaching level choices and other option cards are readable again",
-  "New Godensio app icon on Android, the home screen, browser tab and splash screen",
-  "Import class lists from your school's system: student number, middle name, program, year level and sex are recognised; title rows are skipped",
-  "Registrar-format grade sheet in PDF, Word or Excel, with certification and signature blocks; set your Program Chair, Dean and Registrar once",
-  "Consultation log: time, minutes, mode and status, weekly totals, and a PDF, Word or Excel report for faculty evaluation",
-  "Anonymous student evaluation of teaching: students rate you on their phones; results by area with a PDF or Word report",
-  "User guide: College quick start"
+  "Import your records at first start-up or any time in Settings → Import data: backups, class lists, scores, lessons, syllabus",
+  "Import scores from Google Classroom, Canvas, Moodle or any spreadsheet",
+  "QR check-in: students scan and tap their name; the check-in number changes every 30 seconds; late after the minutes you set",
+  "Grade check: each student sees only their own grades with a PIN; PIN slips to print",
+  "Course calendar from a syllabus: dated meetings, holidays skipped, exams in the right weeks",
+  "Philippine holidays for the rest of 2026 and 2027 in one tap",
+  "Automatic backup to iCloud Drive, Google Drive, OneDrive or a folder you choose",
+  "Accessibility: text size, high contrast, bolder text, reduce motion",
+  "Sample session keeps your teaching level; dark mode readable everywhere",
+  "Teacher Desk for Windows"
  ]
 }
