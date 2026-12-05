@@ -1,13 +1,15 @@
 {
- "version": "2.0.0",
+ "version": "2.1.0",
  "notes": [
-  "Teaching level: Basic Education, College, Graduate school, or Graduate student",
-  "Flexible grading: 1.00-5.00, 4.0 GPA, letter, percentage or pass/fail; any grading periods; grade sheets and GWA",
-  "Outcomes-based education: course and program outcomes, assessment map, attainment report",
-  "Thesis and dissertation advising: stages, chapters, consultations, approval sheets",
-  "Defense rating: panelists rate on their phones; consolidated rating sheets",
-  "Seminar tools: participation per session and live peer evaluation",
-  "Research tools: APA 7 references with BibTeX import, literature matrix, statistics with APA-style results",
-  "Faculty records and My studies for graduate students"
+  "College & university mode: choose your teaching level in the first-run setup",
+  "College classes: course code, units, program & year, schedule; class list shows code and units",
+  "College grade categories (Quizzes, Major exams, Projects & papers, Recitation) and a graduate preset",
+  "Grades show the college equivalent (1.00-5.00, GPA, letter) instead of A-F",
+  "Students: student number, student's own email and phone, program & year; quick add reads student numbers",
+  "Home: Grading and Thesis tiles replace Rewards and Parents",
+  "Lesson plans: OBE lecture (ILO, TLA, AT), seminar and laboratory templates",
+  "Rubrics for research papers, oral reports, reflection papers and case analyses",
+  "Message templates for students: missing requirements, consultation, INC grade, announcements",
+  "Syllabus adds course code, units, course learning outcomes and the grading periods and scale"
  ]
 }
