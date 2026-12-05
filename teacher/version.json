@@ -1,15 +1,13 @@
 {
- "version": "2.3.0",
+ "version": "2.4.0",
  "notes": [
-  "Import your records at first start-up or any time in Settings → Import data: backups, class lists, scores, lessons, syllabus",
-  "Import scores from Google Classroom, Canvas, Moodle or any spreadsheet",
-  "QR check-in: students scan and tap their name; the check-in number changes every 30 seconds; late after the minutes you set",
-  "Grade check: each student sees only their own grades with a PIN; PIN slips to print",
-  "Course calendar from a syllabus: dated meetings, holidays skipped, exams in the right weeks",
-  "Philippine holidays for the rest of 2026 and 2027 in one tap",
-  "Automatic backup to iCloud Drive, Google Drive, OneDrive or a folder you choose",
-  "Accessibility: text size, high contrast, bolder text, reduce motion",
-  "Sample session keeps your teaching level; dark mode readable everywhere",
-  "Teacher Desk for Windows"
+  "Test sets A–D and bubble answer sheets with each student's name and set",
+  "Scan answer sheets with the camera: scores go to the gradebook, with blank and double marks flagged",
+  "Item analysis for paper tests: difficulty, discrimination, distractors, reteach list",
+  "Student photos, and Call on someone from the seat plan (skips absent students)",
+  "Semester consolidation: all classes' pass rates, INC and DRP in one report",
+  "Similarity pre-check: compare a paper with drafts and other papers",
+  "Restore preview: choose which classes to bring back from a backup",
+  "Read-only view: a password-locked page of a class's attendance and grades for an adviser or chair"
  ]
 }
