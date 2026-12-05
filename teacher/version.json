@@ -1,6 +1,7 @@
 {
- "version": "2.2.0",
+ "version": "2.2.1",
  "notes": [
+  "Dark mode: the teaching level choices and other option cards are readable again",
   "New Godensio app icon on Android, the home screen, browser tab and splash screen",
   "Import class lists from your school's system: student number, middle name, program, year level and sex are recognised; title rows are skipped",
   "Registrar-format grade sheet in PDF, Word or Excel, with certification and signature blocks; set your Program Chair, Dean and Registrar once",
