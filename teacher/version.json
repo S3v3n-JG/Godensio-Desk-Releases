@@ -1,15 +1,11 @@
 {
- "version": "2.1.0",
+ "version": "2.2.0",
  "notes": [
-  "College & university mode: choose your teaching level in the first-run setup",
-  "College classes: course code, units, program & year, schedule; class list shows code and units",
-  "College grade categories (Quizzes, Major exams, Projects & papers, Recitation) and a graduate preset",
-  "Grades show the college equivalent (1.00-5.00, GPA, letter) instead of A-F",
-  "Students: student number, student's own email and phone, program & year; quick add reads student numbers",
-  "Home: Grading and Thesis tiles replace Rewards and Parents",
-  "Lesson plans: OBE lecture (ILO, TLA, AT), seminar and laboratory templates",
-  "Rubrics for research papers, oral reports, reflection papers and case analyses",
-  "Message templates for students: missing requirements, consultation, INC grade, announcements",
-  "Syllabus adds course code, units, course learning outcomes and the grading periods and scale"
+  "New Godensio app icon on Android, the home screen, browser tab and splash screen",
+  "Import class lists from your school's system: student number, middle name, program, year level and sex are recognised; title rows are skipped",
+  "Registrar-format grade sheet in PDF, Word or Excel, with certification and signature blocks; set your Program Chair, Dean and Registrar once",
+  "Consultation log: time, minutes, mode and status, weekly totals, and a PDF, Word or Excel report for faculty evaluation",
+  "Anonymous student evaluation of teaching: students rate you on their phones; results by area with a PDF or Word report",
+  "User guide: College quick start"
  ]
 }
