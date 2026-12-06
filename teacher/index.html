@@ -1505,6 +1505,13 @@ html[data-theme=dark] .pm-chip.ok{background:#173d33;color:#8fe0c4}html[data-the
 .pu-step{padding:14px;border:1px solid var(--line);border-radius:12px;margin:6px 0 10px}.pu-step b{display:block;font-size:18px}.pu-step small{color:var(--soft)}
 .pu-bar{height:6px;border-radius:9px;background:rgba(127,127,127,.18);overflow:hidden;margin-bottom:10px}.pu-bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .3s}
 </style>
+<style>
+/* 2.8.1: the shine moves with transform (no layout each frame), and each tile is its own layout island */
+@keyframes ltSheen{0%{transform:translateX(0) skewX(-18deg);opacity:1}100%{transform:translateX(400%) skewX(-18deg);opacity:1}}
+@keyframes ltGlint{0%,84%{transform:translateX(0) skewX(-18deg);opacity:0}85%{opacity:1}100%{transform:translateX(400%) skewX(-18deg);opacity:1}}
+.lt{contain:layout style}
+html.tiles-live .lt .ft-f>svg{will-change:transform}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Godensio Teacher Desk is starting">
@@ -1589,7 +1596,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.8.0';
+const TD_VERSION='2.8.1';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1657,11 +1664,11 @@ if(!S||!S.classes)S=blank();
 setTimeout(()=>GLib.kvGet('teacher.state').then(r=>{if(r&&r.json&&(+r.t||0)>(+S._t||0)+500)restoreJSON(r.json)}).catch(()=>{}),0);
 ['lessons','quizzes','rubrics','classes','syllabi'].forEach(k=>S[k]=S[k]||[]);S.sel=S.sel||{};S.tpls=S.tpls||DEFAULT_TPLS.map(t=>({...t}));if(!S.tpls.some(t=>t.id==='t6')){const w=DEFAULT_TPLS.find(t=>t.id==='t6');if(w)S.tpls.splice(Math.min(4,S.tpls.length),0,{...w})}
 /* saving: quick copy in localStorage, full copy in the device database, undo steps, history, daily Library backup, account sync */
-let saveT,lastJSON=null,lsFull=false;const UNDO=[],REDO=[];let undoing=false;
+let saveT,lastJSON=null,lsFull=false,saveN=0;const UNDO=[],REDO=[];let undoing=false;
 const stateJSON=()=>{const o=Object.assign({},S);delete o.sel;delete o.view;delete o._t;return JSON.stringify(o)};
 function save(){clearTimeout(saveT);saveT=setTimeout(persist,250);if(window._NL&&_NL.key)_NL.seal()}
 function persist(){if(window.TD_DEMO){const j=stateJSON();if(j!==lastJSON&&lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>30)UNDO.shift();REDO.length=0}undoing=false;lastJSON=j;const u=document.getElementById('undoBtn');if(u)u.disabled=!UNDO.length;return}setTimeout(()=>{try{remSync()}catch(e){}},50);
-  const j=stateJSON();if(j===lastJSON)return;sySoon();
+  const j=stateJSON();if(j===lastJSON)return;saveN++;sySoon();
   if(lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>60)UNDO.shift();{let tb=0;for(let i=UNDO.length-1;i>=0;i--){tb+=zLen(UNDO[i]);if(tb>10e6){UNDO.splice(0,i+1);break}}}REDO.length=0;undoSqueeze()}
   undoing=false;lastJSON=j;S._t=Date.now();if(window._syncT){S._t=window._syncT;window._syncT=0}else setTimeout(()=>{try{syncAfterSave()}catch(e){}},0);
   const full=j.length>2?j.slice(0,-1)+',"_t":'+(+S._t||0)+',"sel":'+JSON.stringify(S.sel||{})+',"view":'+JSON.stringify(S.view||null)+'}':JSON.stringify(S);
@@ -2288,8 +2295,9 @@ function ltWave(L){const cols=Math.max(1,Math.round((document.getElementById('hD
   L.forEach((el,i)=>{const r=Math.floor(i/cols),c=i%cols;const d=pat===0?(r+c)*170:pat===1?c*210+r*60:(Math.abs(c-(cols-1)/2)+r)*180;setTimeout(()=>{if(!document.hidden&&Date.now()>=ltHush&&!el.matches(':hover'))ltFlip(el,3600)},d)})}
 function ltStart(){clearInterval(ltTimer);const tm=localStorage.getItem('td-tiles'),still=tm==='still'||(tm!=='live'&&document.documentElement.classList.contains('a11y-rm'));document.documentElement.classList.toggle('tiles-live',!still);if(still)return;ltWaveAt=Date.now()+20000;
  ltTimer=setInterval(()=>{try{if(document.hidden||Date.now()<ltHush||S.view!=='home')return;const all=[...document.querySelectorAll('#hDock .lt')];if(!all.length)return;const now=Date.now();
-  if(now>=ltWaveAt){ltWaveAt=now+40000+Math.random()*15000;all.forEach(el=>el.classList.remove('fl'));setTimeout(()=>ltWave(all),450);all.forEach(el=>ltNext.set(el,now+6500+Math.random()*4000));return}
-  const cap=Math.max(2,Math.ceil(all.length*.34));let up=all.filter(x=>x.classList.contains('fl')).length;
+  const rest=document.documentElement.classList.contains('td-rest');
+  if(!rest&&now>=ltWaveAt){ltWaveAt=now+40000+Math.random()*15000;all.forEach(el=>el.classList.remove('fl'));setTimeout(()=>ltWave(all),450);all.forEach(el=>ltNext.set(el,now+6500+Math.random()*4000));return}
+  const cap=rest?1:Math.max(2,Math.ceil(all.length*.34));let up=all.filter(x=>x.classList.contains('fl')).length;
   all.forEach((el,i)=>{let t=ltNext.get(el);if(t===undefined){t=now+600+i*700+Math.random()*2500;ltNext.set(el,t)}if(now<t||el.classList.contains('fl')||el.matches(':hover')||up>=cap)return;up++;const hold=4200+Math.random()*2400;ltFlip(el,hold);ltNext.set(el,now+hold+3500+Math.random()*6000)})
  }catch(e){}},400)} document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.lt');ltQuiet();if(t)t.classList.add('press')},{passive:true});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('.lt.press').forEach(b=>b.classList.remove('press')),{passive:true}));
@@ -4325,7 +4333,7 @@ function alItems(){const out=[];const C=alCfg();S.classes.forEach(c=>{if(!c.stud
     if(C.fail){try{const p=predict(c,s);if(p&&p.status==='risk')out.push({k:c.id+'|'+s.id+'|fail',t:'fail',c,s,why:'below passing'+(p.cur!=null&&isFinite(p.cur)?' ('+fmtP(p.cur)+')':'')})}catch(e){}}
   })});return out}
 function alNotify(title,body){try{if(window.GDAndroid&&GDAndroid.notifyNow){GDAndroid.notifyNow(9,title,body,'alerts');return}if(window.GDDesktop&&GDDesktop.notify){GDDesktop.notify(title,body,'alerts');return}if('Notification' in window&&Notification.permission==='granted'){const n=new Notification(title,{body,tag:'td-alerts'});n.onclick=()=>{window.focus();alertsUI()};chime()}}catch(e){}}
-function alCheck(){try{if(window.TD_DEMO||window.PLAYMODE||!S.setup)return;const C=alCfg();if(!C.on)return;const L=alItems();const seen=S.alSeen=S.alSeen||{};const now=new Set(L.map(x=>x.k));
+let alLast='';function alCheck(){try{if(window.TD_DEMO||window.PLAYMODE||!S.setup)return;const C=alCfg();if(!C.on)return;const sig=saveN+':'+today();if(sig===alLast)return;alLast=sig;const L=alItems();const seen=S.alSeen=S.alSeen||{};const now=new Set(L.map(x=>x.k));
   Object.keys(seen).forEach(k=>{if(!now.has(k))delete seen[k]});const fresh=L.filter(x=>!seen[x.k]);if(!fresh.length){save();return}
   fresh.forEach(x=>seen[x.k]=today());save();
   const nS=new Set(fresh.map(x=>x.s.name)).size;const title=nS===1?`${firstName(fresh[0].s.name)} needs attention`:`${nS} students need attention`;
@@ -4363,6 +4371,11 @@ function syRead(){const k=syKind();
   if(k==='android')return new Promise(r=>{window.tdSyncRead=t=>r(t);GDAndroid.syncRead()});
   if(k==='desktop')return GDDesktop.syncRead();
   return syWebHandle(false).then(h=>h?h.getFile().then(f=>f.text()):'ERR:Tap “Sync now” to let this browser use the sync file again')}
+function syStat(){const k=syKind();try{
+  if(k==='android'&&GDAndroid.syncStat)return Promise.resolve(JSON.parse(GDAndroid.syncStat()||'null'));
+  if(k==='desktop'&&GDDesktop.syncStat)return GDDesktop.syncStat();
+  if(k==='web')return syWebHandle(false).then(h=>h?h.getFile().then(f=>({m:f.lastModified,size:f.size})):null)}catch(e){}return Promise.resolve(null)}
+const syStatKey=x=>x&&x.m!=null?x.m+':'+x.size:'';
 function syWrite(text){const k=syKind();
   if(k==='android')return new Promise(r=>{window.tdSyncWrote=t=>r(t);GDAndroid.syncWrite(text)});
   if(k==='desktop')return GDDesktop.syncWrite(text);
@@ -4374,8 +4387,8 @@ async function syPick(mode){const k=syKind();let name='';
   if(!name)return;sySet({on:true,name,base:null,baseAll:null,seen:0,ask:false});closeModal();await syRun(true,true)}
 function syStop(){sySet({on:false,base:null});try{if(window.GDAndroid&&GDAndroid.syncForget)GDAndroid.syncForget();if(window.GDDesktop&&GDDesktop.syncForget)GDDesktop.syncForget()}catch(e){}toast('Sync stopped. Your data stays on this device.');render()}
 const syBlank=()=>S.classes.filter(c=>!/^Sample Class/i.test(c.name||'')).reduce((t,c)=>t+c.students.length,0)<=3&&!(S.lessons||[]).length&&!(S.quizzes||[]).length;
-function syMerge(L,R,B){const out={},conf=[];const keys=new Set([...Object.keys(L),...Object.keys(R)]);
-  keys.forEach(k=>{const lh=k in L?syHash(L[k]):null,rh=k in R?syHash(R[k]):null,bh=B?(B[k]??null):undefined;
+function syMerge(L,R,B,LH,RH){LH=LH||syHashes(L);RH=RH||syHashes(R);const out={},conf=[];const keys=new Set([...Object.keys(L),...Object.keys(R)]);
+  keys.forEach(k=>{const lh=k in L?LH[k]:null,rh=k in R?RH[k]:null,bh=B?(B[k]??null):undefined;
     if(lh===rh){if(lh!==null)out[k]=L[k];return}
     if(B&&lh===bh){if(rh!==null)out[k]=R[k];return}
     if(B&&rh===bh){if(lh!==null)out[k]=L[k];return}
@@ -4385,23 +4398,27 @@ function syMerge(L,R,B){const out={},conf=[];const keys=new Set([...Object.keys(
 function syBuild(P,local,remote){const st={};SY_LOCAL.forEach(k=>{if(k in local&&k!=='sel'&&k!=='view'&&k!=='_t')st[k]=local[k]});for(const k in P)if(!k.startsWith('classes:'))st[k]=P[k];const ids=[...(local.classes||[]).map(c=>c.id),...(remote.classes||[]).map(c=>c.id)];const seen=new Set();st.classes=[];ids.forEach(id=>{if(seen.has(id))return;seen.add(id);if(P['classes:'+id])st.classes.push(P['classes:'+id])});if(!st.classes.some(c=>c.id===st.active))st.active=st.classes[0]&&st.classes[0].id;return st}
 async function syRun(manual,first){const cfg=syCfg();if(!cfg.on||SY.busy||window.TD_DEMO||window.PLAYMODE||(cfg.ask&&!first))return;SY.busy=true;syShow('Syncing…');
   try{
-    const raw=await syRead();if(typeof raw==='string'&&raw.startsWith('ERR:'))throw new Error(raw.slice(4));
+    // nothing changed here or in the file since the last sync → no need to read it (a full check still runs every 15 min)
+    if(!manual&&!first&&cfg.base&&SY.clean===lastJSON&&Date.now()-(cfg.full||0)<15*60*1000){const st=syStatKey(await syStat());if(st&&st===cfg.stat){SY.busy=false;syShow('');return}}
+    const raw=await syRead();if(typeof raw==='string'&&raw.startsWith('ERR:'))throw new Error(raw.slice(4));sySet({full:Date.now()});
     let R=null;if(raw&&raw.trim()){try{R=JSON.parse(raw)}catch(e){throw new Error('The sync file is not a Teacher Desk sync file')}if(R.app!=='teacher-desk-sync'||!R.state)throw new Error('The sync file is not a Teacher Desk sync file')}
     const local=JSON.parse(stateJSON());const LP=syParts(local);
     if(!R){await syPush(local,LP);syDone(first?'Sync is on. Now choose this same file on your other device.':'');return}
     if(first&&!cfg.base&&R.dev!==syDev()+':'+syId()){ // first time with a file that already has data
       if(syBlank()){await History.snap('Before sync').catch(()=>{});restoreJSON(JSON.stringify(R.state));sySet({base:syHashes(syParts(R.state)),seen:R.t});syDone('Synced: brought in the work from '+(R.devName||'your other device'));return}
       SY.busy=false;sySet({ask:true});syFirstAsk(R);return}
-    if(cfg.seen===R.t&&cfg.base&&syHash(LP)===syHash(cfg.baseAll||null)){syDone('');return}
-    const RP=syParts(R.state);const {out,conf}=syMerge(LP,RP,cfg.base);const merged=syBuild(out,local,R.state);
+    const RP=syParts(R.state);const LH=syHashes(LP),RH=syHashes(RP);
+    if(cfg.seen===R.t&&cfg.base&&Object.keys(LH).length===Object.keys(cfg.base).length&&Object.keys(LH).every(k=>LH[k]===cfg.base[k])){SY.clean=lastJSON;sySet({stat:syStatKey(await syStat())});syDone(manual?'Up to date':'');return}
+    const {out,conf}=syMerge(LP,RP,cfg.base,LH,RH);const merged=syBuild(out,local,R.state);
     const mj=JSON.stringify(merged);
     if(mj!==JSON.stringify(local)){History.maybe(JSON.stringify(S));if(conf.length)await histEntry(Date.now(),JSON.stringify(Object.assign({},R.state,{sel:{},view:'home'})),'Other device’s copy ('+(R.devName||'other device')+')').then(e=>GLib.kvGet('teacher.hist').then(h=>{h=Array.isArray(h)?h:[];h.unshift(e);return GLib.kvSet('teacher.hist',h.slice(0,25))})).catch(()=>{});restoreJSON(mj)}
-    const MP=syParts(merged);if(syHash(MP)!==syHash(RP))await syPush(merged,MP);else sySet({base:syHashes(MP),baseAll:syHashes(MP),seen:R.t});
+    const MP=syParts(merged),MH=syHashes(MP);const same=Object.keys(MH).length===Object.keys(RH).length&&Object.keys(MH).every(k=>MH[k]===RH[k]);if(!same)await syPush(merged,MP,MH);else sySet({base:MH,seen:R.t});
+    SY.clean=null;setTimeout(()=>{SY.clean=lastJSON},600);syStat().then(x=>sySet({stat:syStatKey(x)}));
     if(conf.length){const nm=conf.map(k=>{if(k.startsWith('classes:')){const c=merged.classes.find(x=>'classes:'+x.id===k);return c?c.name:'a class'}return k}).slice(0,3).join(', ');syDone('');toast(`${nm} changed on both devices — kept this device’s. The other copy is in Settings › History.`,7000)}
     else syDone(manual?'Up to date':'');
   }catch(e){SY.busy=false;SY.msg='⚠︎ '+(e.message||e);syShow();if(manual)toast(SY.msg,5000)}}
 const syId=()=>{try{let d=localStorage.getItem('td-sync-id');if(!d){d=uid()+uid();localStorage.setItem('td-sync-id',d)}return d}catch(e){return 'x'}};
-async function syPush(st,P){const t=Date.now();const r=await syWrite(JSON.stringify({app:'teacher-desk-sync',v:1,t,dev:syDev()+':'+syId(),devName:syDev(),state:st}));if(r!=='ok'&&!(r&&r.ok))throw new Error(typeof r==='string'?r.replace(/^ERR:/,''):'Could not write the sync file');const H=syHashes(P);sySet({base:H,baseAll:H,seen:t})}
+async function syPush(st,P,H){const t=Date.now();const r=await syWrite(JSON.stringify({app:'teacher-desk-sync',v:1,t,dev:syDev()+':'+syId(),devName:syDev(),state:st}));if(r!=='ok'&&!(r&&r.ok))throw new Error(typeof r==='string'?r.replace(/^ERR:/,''):'Could not write the sync file');H=H||syHashes(P);sySet({base:H,seen:t,stat:syStatKey(await syStat())});SY.clean=lastJSON}
 function syDone(m){SY.busy=false;SY.last=Date.now();sySet({lastOk:SY.last});SY.msg='';syShow();if(m)toast(m,5000)}
 function syFirstAsk(R){modal(`<div class="sheet-h"><i></i></div><h2>🔄 This sync file already has work</h2><p class="muted">From ${esc(R.devName||'another device')}, saved ${esc(new Date(R.t).toLocaleString())}: ${(R.state.classes||[]).length} class${(R.state.classes||[]).length===1?'':'es'}.</p>
   <div class="sheet-list"><button onclick="syFirst('take')"><span>⬇️</span><b>Use the file’s work</b><small>This device becomes a copy of it. What’s here now is kept in Settings › History.</small></button>
@@ -4609,7 +4626,7 @@ function liveSlides(){const L={};const c=cls(),T=today(),n=c?c.students.length:0
  safe(()=>{const sy=S.syllabi||[];add('Syllabus',[String(sy.length),sy.length===1?'syllabus':'syllabi',sy.length?(sy[sy.length-1].title||''):'Build a term plan']);const tp=sy.reduce((t,x)=>t+(x.units||[]).length,0);if(tp)add('Syllabus',[String(tp),'topics planned',pl(sy.reduce((t,x)=>t+(x.units||[]).reduce((a,u)=>a+(+u.weeks||0),0),0),'week')]);const s0=sy.find(x=>x.start&&x.start<=T&&(x.units||[]).length);if(s0){const D=sylDates(s0);const i=D.findIndex(d=>d.from<=T&&T<=d.to);const wk=Math.floor((pd(T)-pd(monday(s0.start)))/6048e5)+1,tw=s0.units.reduce((t,u)=>t+(+u.weeks||0),0);if(i>=0)add('Syllabus',['Week '+wk,'of '+tw,s0.units[i].title||''])}});
  return L}
 function ltData(){if(Date.now()-LTS_T>30000){LTS=liveSlides();LTS_T=Date.now()}return LTS}
-function ltCount(el){const m=String(el.textContent).match(/^(\D*?)(\d{1,5})(\D.*)?$/);if(!m||document.documentElement.classList.contains('a11y-rm'))return;const to=+m[2];if(to<2)return;const t0=performance.now(),dur=650;const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=m[1]+Math.round(to*e)+(m[3]||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function ltCount(el){const m=String(el.textContent).match(/^(\D*?)(\d{1,5})(\D.*)?$/);if(!m||document.documentElement.classList.contains('a11y-rm'))return;const to=+m[2];if(to<2)return;const t0=performance.now(),dur=650;let lastT=0,lastV=-1;const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(to*e);if(p>=1||(t-lastT>=70&&v!==lastV)){lastT=t;lastV=v;el.textContent=m[1]+v+(m[3]||'')}if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function ltFlip(el,hold){const k=el.dataset.k,sl=ltData()[k];const b=el.querySelector('.ft-b');if(sl&&sl.length&&b){const i=ltPos[k]=((ltPos[k]??-1)+1)%sl.length;const[big,small,x]=sl[i];const bg=b.querySelector('.lt-big'),sm=b.querySelector('.lt-sm');if(bg)bg.textContent=big;if(sm)sm.textContent=small||'';let xe=b.querySelector('.lt-x');if(x){if(!xe){xe=document.createElement('span');xe.className='lt-x';b.appendChild(xe)}xe.textContent=x}else if(xe)xe.textContent='';if(bg)setTimeout(()=>ltCount(bg),260);const dots=b.querySelector('.lt-dots');if(dots)dots.innerHTML=sl.length>1?sl.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join(''):''}
  el.classList.add('fl');clearTimeout(el._lt);el._lt=setTimeout(()=>el.classList.remove('fl'),hold||5600)}
 
