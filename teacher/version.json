@@ -1,6 +1,7 @@
 {
- "version": "2.8.1",
+ "version": "2.8.2",
  "notes": [
+  "Settings › 📘 User guide opens the full illustrated guide, updated for every feature up to this version",
   "Lighter on your device: live tiles use about half the processing power, sync only reads your sync file when something changed, and student alerts skip checks when nothing is new",
   "Weekly parent updates: email every parent their child’s progress page as an attachment, one by one, and see who was sent what",
   "Student alerts: a notification when a student reaches the absence limit, misses 3 tasks in a row, or falls below passing — tap it to see who",
@@ -9,7 +10,6 @@
   "Windows: Settings shows the “keep running by the clock” and “start with Windows” options",
   "Livelier home tiles at a calmer pace: several tiles flip at once on their own rhythm, with a gentle wave across all of them about once a minute",
   "Settings › Device permissions: see and allow notifications, alert sounds, camera, microphone, location, email and files in one place (Android, Mac, Windows and browsers), with a one-time “Allow all” prompt",
-  "Reminders ring with sound and vibration and arrive on time (Android “Alarms & reminders”); desktop reminders show as Mac/Windows notifications",
-  "Email any report as a PDF attachment, and email a parent’s progress page as an attachment — Gmail/Outlook on Android, Apple Mail on Mac, Outlook on Windows"
+  "Reminders ring with sound and vibration and arrive on time (Android “Alarms & reminders”); desktop reminders show as Mac/Windows notifications"
  ]
 }

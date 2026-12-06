@@ -1596,7 +1596,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.8.1';
+const TD_VERSION='2.8.2';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -4465,6 +4465,10 @@ async function dcTry(k){const n=document.getElementById('dcN_'+k);const say=m=>{
   else if(k==='contacts'){if(!canPick()){say('Contact picking isn’t available on this device');return}const b=document.createElement('div');b.innerHTML='<input><button></button>';await pickInto(b.querySelector('button'),'_dc','email').catch(()=>{});say(b.querySelector('input').value?'📇 '+b.querySelector('input').value:'Nothing picked')}}
 function dcCopy(){const r=dcRes();const t='Teacher Desk '+TD_VERSION+' device check ('+permWhere()+', '+navigator.userAgent.replace(/\s+/g,' ').slice(0,120)+')\n'+DC_STEPS.map(([k,,t])=>`${r[k]==='ok'?'✅':r[k]==='no'?'❌':'—'} ${t}`).join('\n');try{navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Couldn’t copy')}}
 
+/* user guide: the full illustrated guide, online */
+const GUIDE_URL='https://github.com/S3v3n-JG/Godensio-Desk-Releases/blob/main/teacher/download/Teacher-Desk-User-Guide.pdf';
+function guideOpen(){if(window.GDAndroid||window.GDDesktop){location.href=GUIDE_URL;return}window.open(GUIDE_URL,'_blank','noopener')}
+function guideCardHTML(){return `<div class="card"><h2>📘 User guide</h2><p class="small muted" style="margin:0 0 8px">The full illustrated guide (80 pages): getting started, every screen, DepEd and college tools, sync, permissions and troubleshooting.</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="guideOpen()">Open the user guide</button></div></div>`}
 
 /* ================= 2.4.0: student photos & call-on, test sets & answer sheets, sheet scanning, paper item analysis, consolidation, similarity pre-check, restore preview, read-only view ================= */
 /* ---------- student photos ---------- */
@@ -6091,7 +6095,7 @@ function vSettings(){
    <div class="deped-box"><label class="row" style="margin:0;gap:8px;font-weight:700;color:var(--ink)"><input type="checkbox" class="switch" ${S.deped&&S.deped.on?'checked':''} onchange="depedEnable(this.checked)"> 🇵🇭 DepEd grading (Philippines)</label>
     <p class="small muted" style="margin:6px 0 0">DepEd Order No. 15, s. 2026: three terms; Written/Oral Works, Performance Tasks and Examinations weighted by subject; Examinations = Summative Test 1 (30%) + Summative Test 2 (30%) + Term Exam (40%). Name the term exam “Term Exam” in the Gradebook. Adds the class record, SF2 and SF9 (Form 138).</p>
     ${S.deped&&S.deped.on?`<label style="margin-top:8px">Transmutation</label><select onchange="S.deped.trans=this.value;save();render()">${Object.entries(DEPED_TRANS).map(([k,l])=>`<option value="${k}"${(S.deped.trans||'adj2026')===k?' selected':''}>${l}</option>`).join('')}</select>`:''}</div></div>
-  ${importCardHTML()} ${levelCardHTML()} ${permCardHTML()} ${syCardHTML()} ${alCardHTML()} ${bgCardHTML()} ${a11yCardHTML()} ${abCardHTML()} ${paperCardHTML()} ${lockSettingsHTML()} ${syncSettingsHTML()}
+  ${importCardHTML()} ${guideCardHTML()} ${levelCardHTML()} ${permCardHTML()} ${syCardHTML()} ${alCardHTML()} ${bgCardHTML()} ${a11yCardHTML()} ${abCardHTML()} ${paperCardHTML()} ${lockSettingsHTML()} ${syncSettingsHTML()}
   ${sampleCardHTML()}
   <div class="card"><h2>Backup, sync & history</h2>
    <div class="sync-row"><span class="sync-dot ${Cloud.ok?'on':''}"></span><div><b>${Cloud.ok?'Synced to your account':'Saved on this device'}</b><span>${Cloud.ok?'Your work follows you to any device where you open Teacher Desk'+(Cloud.at?' · last sync '+new Date(Cloud.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''):'Open the online Teacher Desk while signed in to sync between devices.'}</span></div></div>
