@@ -1,6 +1,7 @@
 {
- "version": "2.6.0",
+ "version": "2.6.1",
  "notes": [
+  "Home tiles: choosing Live now always animates them, even when Reduce motion is on in Accessibility; Settings shows whether the tiles are really moving",
   "Combine subjects: if you teach one section several subjects, see final grades and the general average (or GWA), awards, report cards and one comment per learner across all of them",
   "Livelier home tiles: two at a time slide up, each tile cycles through several live facts (absences, top student, to grade, holidays, school days left…), numbers count up, icons and shine move",
   "Attendance: Email absent replaces Text absent (one email each or all at once; Text instead is still there)",
@@ -8,7 +9,6 @@
   "Phones: the page no longer slides sideways; the bottom tabs are even, with labels centred; the top bar fits (Style and Light/Dark are in Settings → Appearance on small phones)",
   "Legends for codes: INC, DRP and UW in college grading now say what they mean; also observed values (AO, SO, RO, NO), COI/NCOI, seminar participation 0–3, and the Excel exports",
   "Test sets A–D and bubble answer sheets with each student's name and set",
-  "Scan answer sheets with the camera: scores go to the gradebook, with blank and double marks flagged",
-  "Item analysis for paper tests: difficulty, discrimination, distractors, reteach list"
+  "Scan answer sheets with the camera: scores go to the gradebook, with blank and double marks flagged"
  ]
 }
