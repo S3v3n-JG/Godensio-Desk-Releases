@@ -3126,14 +3126,18 @@ window.GDLangPick = () => {
 window.GDSuite = { myNote, Theme, openIn, openDeskAt, Net: GDNet, Sync: GDSync, deskURL, localSuite, share, ics, addToCalendar, viewer, Daily, checkNow, startTour, Upd, GD_VERSION, Lib, Backup, showLib, palette, zipBlob, unzip, dumpAll, restoreAll, useHere, APP };
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="lib/jszip.min.js"></script><script>window.JSZip || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\/script>')</script>
 <script>
 /* Word, Excel, PDF and PowerPoint tools (about 5 MB) load in the background once Office is on screen, not before it opens.
    Anything that needs them (opening or exporting a file) waits for LIBS() first; that's instant once they're in. */
 window.LIBS = (() => {
-  const U = ["https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js", "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js", "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js", "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"];
+  // each tool from the copy that ships with the app (lib/) first, then the internet — so Word, Excel, PowerPoint and PDF work offline too
+  const U = [["lib/mammoth.browser.min.js", "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"], ["lib/xlsx.full.min.js", "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"], ["lib/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"], ["lib/pdf.worker.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"], ["lib/pdf-lib.min.js", "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"], ["lib/pptxgen.bundle.js", "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"], ["lib/html2canvas.min.js", "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"], ["lib/jspdf.umd.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"]];
+  const one = u => new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.async = false; s.onload = () => res(u); s.onerror = () => { s.remove(); rej(); }; document.head.append(s); });
+  const any = list => list.reduce((p, u) => p.catch(() => one(u)), Promise.reject()).catch(() => { throw new Error('Couldn’t load part of Office Desk (' + list[1].split('/').pop() + '). Check your connection and try again.'); });
   let p = null; const after = [];
-  const load = () => p || (p = Promise.all(U.map(u => new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.async = false; s.onload = res; s.onerror = () => { p = null; rej(new Error('Couldn’t load part of Office Desk (' + u.split('/').pop() + '). Check your connection and try again.')); }; document.head.append(s); }))).then(() => { after.splice(0).forEach(f => { try { f(); } catch (e) { } }); }));
+  window.GD_PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const load = () => p || (p = Promise.all(U.map(any)).then(r => { if (String(r[2]).startsWith('lib/')) window.GD_PDF_WORKER = new URL('lib/pdf.worker.min.js', location.href).href; after.splice(0).forEach(f => { try { f(); } catch (e) { } }); }).catch(e => { p = null; throw e; }));
   load.after = f => p && after.length === 0 && window.pdfjsLib ? f() : after.push(f);
   addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => load().catch(() => { }), { timeout: 4000 }), 600));
   return load;
@@ -5241,7 +5245,7 @@ const K = (() => {
 const Q = (() => {
   const A = APPS.pdf = { ext: 'pdf', name: 'Untitled PDF' };
   const scroll = $('#pscroll'); let st = { sources: [], pages: [], form: null, formVals: {} }, zoom = 1, tool = 'select', undo = [], selAnn = null, curPage = 0;
-  LIBS.after(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; });   // the PDF tools load in the background after Office opens
+  LIBS.after(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = window.GD_PDF_WORKER || 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; });   // the PDF tools load in the background after Office opens
   const snapState = () => JSON.stringify(st.pages.map(p => ({ ...p, js: undefined })));
   function snap() { undo.push(snapState()); if (undo.length > 40) undo.shift(); }
   $('#qUndo').onclick = () => { const u = undo.pop(); if (!u) return; const old = st.pages; st.pages = JSON.parse(u).map(p => ({ ...p, js: old.find(o => o.uid === p.uid)?.js })); build(); dirty(); };
@@ -6805,9 +6809,11 @@ window.GDLibImport = async files => {
   // where Email Desk lives: next door in the app and the web folder, or bundled inside Office's own online page
   const has = u => fetch(u, { cache: 'no-store' }).then(r => r.ok && /html/.test(r.headers.get('content-type') || 'html'), () => false);
   // the app and the web folder: next door. Online: Office carries its own copy (email/index.html), so it always loads here.
-  let here = local ? Promise.resolve('../email/index.html') : has('../email/index.html').then(ok => ok ? '../email/index.html' : 'email/index.html');
+  // look in each place Email Desk can be (next door, Office's own copy, or a single file beside Office), so it opens wherever Office runs, Teacher Desk included
+  const probe = async () => { for (const u of ['../email/index.html', 'email/index.html', 'email.html']) { if (await has(u)) return u; } return local ? '../email/index.html' : 'email/index.html'; };
+  let here = probe();
   const online = () => { if (wrap.querySelector('.mail-away')) return; wrap.insertAdjacentHTML('beforeend', `<div class="mail-away" style="height:100%;display:grid;place-items:center;text-align:center;padding:30px"><div style="max-width:420px"><div style="width:64px;height:64px;margin:0 auto 16px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#3d8bff,#7c5cff);color:#fff;box-shadow:0 14px 30px -10px #3d8bff"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></div><h2 style="margin:0 0 8px">Email Desk</h2><p style="margin:0 0 18px;opacity:.75">Every inbox in one place, and free. Online it opens on its own page; in the Godensio Desk app it lives right here inside Office.</p><a class="btn pri" href="${ONLINE_EMAIL}" target="_blank" rel="noopener">Open Email Desk</a></div></div>`); };
-  const load = () => { if (fr) return fr; fr = document.createElement('iframe'); fr.title = 'Email Desk'; fr.allow = 'clipboard-write'; here.then(src => { if (src) { fr.src = src + '?embed=1&in=office'; wrap.append(fr); } else online(); }); return fr; };
+  const load = () => { if (fr) return fr; fr = document.createElement('iframe'); fr.title = 'Email Desk'; fr.allow = 'clipboard-write'; here.then(src => { if (src) { fr.src = src + '#embed=1&in=office'; wrap.append(fr); } else online(); }); return fr; };
   const og = go; window.go = go = function (app, push) { if (app === 'mail') load(); return og.apply(this, arguments); };
   // send the open file by email: Save it, then a new message with it attached
   window.GDOfficeMail = async (file) => { go('mail'); const f = load(); const ready = () => f.contentWindow && f.contentWindow.GDEmail; for (let i = 0; i < 60 && !ready(); i++) await new Promise(r => setTimeout(r, 150)); if (ready()) f.contentWindow.GDEmail.compose(file ? { files: [file], subject: file.name.replace(/\.[^.]+$/, '') } : {}); };

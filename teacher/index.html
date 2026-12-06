@@ -1512,6 +1512,50 @@ html[data-theme=dark] .pm-chip.ok{background:#173d33;color:#8fe0c4}html[data-the
 .lt{contain:layout style}
 html.tiles-live .lt .ft-f>svg{will-change:transform}
 </style>
+<style>
+/* 2.9: dark mode — every surface that used a light fallback now follows the theme */
+:root[data-theme=dark]{--card:#1c2024;--bg:#121517;--tc2:rgba(255,255,255,.1)}
+:root[data-theme=dark][data-skin=pro]{--card:#101a2c}
+:root[data-theme=dark][data-skin=calm]{--card:#1d2125}:root[data-theme=dark][data-skin=classroom]{--card:#221f1b}:root[data-theme=dark][data-skin=metro]{--card:#1f2226}
+html[data-theme=dark] .stk-c.c-red{background:linear-gradient(150deg,rgba(255,69,58,.18),var(--card) 60%)}
+html[data-theme=dark] .stk-c.c-orange{background:linear-gradient(150deg,rgba(255,159,10,.17),var(--card) 60%)}
+html[data-theme=dark] .stk-c.c-green{background:linear-gradient(150deg,rgba(48,209,88,.15),var(--card) 60%)}
+html[data-theme=dark] .stk-c.c-blue{background:linear-gradient(150deg,rgba(10,132,255,.17),var(--card) 60%)}
+html[data-theme=dark] .stk-c.c-purple{background:linear-gradient(150deg,rgba(191,90,242,.17),var(--card) 60%)}
+/* buttons and active tabs: white text on a deeper shade of the accent, so it stays readable */
+html[data-theme=dark]:not([data-skin=pro]):not([data-skin=xp]) :is(.btn.pri,.pri){background:color-mix(in srgb,var(--acc,var(--green)) 62%,#000)!important;border-color:color-mix(in srgb,var(--acc,var(--green)) 70%,#000)!important;color:#fff!important}
+html[data-theme=dark]:not([data-skin=xp]) #tabbar.metro .mt.on .mt-face{background:color-mix(in srgb,var(--c) 66%,#000)!important;color:#fff!important}
+html[data-theme=dark] #tabbar button.on .tb-l{color:#5fe0b5}
+.pb-a{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+html[data-theme=dark] .ss-avb i{background:#2a2f35;color:#fff}
+html[data-theme=dark] .pill{color:var(--ink)}
+html[data-theme=dark] :is(.pill.bad,.pill.red,.pill.risk){background:rgba(255,69,58,.2)!important;color:#ff9b94!important}
+html[data-theme=dark] .sdot.warn{background:rgba(255,159,10,.18)!important;color:#ffbe5c!important}
+html[data-theme=dark] .sdot.ok{background:rgba(52,199,154,.18)!important;color:#5fe0b5!important}
+html[data-theme=dark][data-skin=classroom] .tabs{background:rgba(255,255,255,.06)!important}
+/* document previews stay paper-white (like the printed page), with dark ink inside, whatever the theme */
+html[data-theme=dark] .doc{color:#1d1d1f;--ink:#1d1d1f;--soft:#5b6670;--line:rgba(0,0,0,.12);--gline:rgba(0,0,0,.12);color-scheme:light}
+html[data-theme=dark] .doc :is(input,select,textarea){background:#fff!important;color:#1d1d1f!important;border-color:rgba(0,0,0,.2)!important}
+</style>
+<style>html[data-skin=classroom] #demoBar .btn{color:#3b2a00!important}</style>
+<style>
+.pill.ok{background:rgba(52,199,154,.16);color:#0f7a5a}.pill.warn{background:rgba(255,159,10,.18);color:#9a5b00}
+html[data-theme=dark] .pill.ok{color:#5fe0b5}html[data-theme=dark] .pill.warn{color:#ffbe5c}
+.inc-t input,.sub-t input,.sub-t select{min-width:0;width:100%;font-size:13px;padding:6px 8px}.inc-t td,.sub-t td{vertical-align:top}.sub-t td{min-width:140px}.sub-t td small{display:block;margin-top:2px}
+.sub-t td.sub-late{background:rgba(255,69,58,.08)}
+.tblwrap{overflow-x:auto}
+</style>
+<style>
+/* class pulse initials: a deeper shade under the white letters so they read on green and orange */
+.pb-a{box-shadow:inset 0 0 0 99px rgba(0,0,0,.24)}
+.pill.bad{background:rgba(255,69,58,.14);color:#b3261e}
+</style>
+<style>
+/* gold tiles: a deeper amber under white text */
+.lt.g-gold .lt-face{box-shadow:inset 0 0 0 999px rgba(120,70,0,.28)}
+/* sample-session bar: the End button stays dark on yellow in every look */
+#demoBar .btn{background:#1d1d1f!important;color:#fff!important;border-color:#1d1d1f!important}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Godensio Teacher Desk is starting">
@@ -1596,7 +1640,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.8.2';
+const TD_VERSION='2.9.0';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1793,6 +1837,8 @@ const Office={
       let done=false;try{const B=this.fr.contentWindow.GDTeacherBridge;if(B){B.handle(msg);done=true}}catch(e){}
       if(!done){const tr=m.payload&&m.payload.data instanceof ArrayBuffer?[m.payload.data]:[];this.fr.contentWindow.postMessage(msg,'*',tr)}}}
 };
+/* Email Desk inside Office Desk: the Android app reports mail-connection events to this page; pass them on to the frames (each frame only knows its own connections) */
+if(!window.__gdSock)window.__gdSock=(id,kind,data)=>{const walk=w=>{for(let i=0;i<w.frames.length;i++){const f=w.frames[i];try{if(f.__gdSock)f.__gdSock(id,kind,data)}catch(e){}try{walk(f)}catch(e){}}};walk(window)};
 function switchProg(p){
   if(p==='office'&&!Office.src){toast('Office Desk isn’t installed next to Teacher Desk on this device');return}
   if(PROG===p)return;PROG=p;document.body.dataset.prog=p;
@@ -2603,8 +2649,12 @@ function quizVersion(quiz,v){
   if(v==='A')return quiz.qs.map(q=>({...q,order:q.opts.map((_,i)=>i)}));
   const r=rng(hashStr(quiz.id+v));
   const mix=a=>{let s=shuffle(a,r);if(a.length>1&&s.every((x,i)=>x===a[i]))s=[...a.slice(1),a[0]];return s};
+  if(quiz.parts){const G=[];quiz.qs.forEach(q=>{const k=qPart(q);let g=G.find(x=>x.k===k);if(!g)G.push(g={k,L:[]});g.L.push(q)});return G.flatMap(g=>mix(g.L)).map(q=>({...q,order:mix(q.opts.map((_,i)=>i))}))}
   return mix(quiz.qs).map(q=>({...q,order:mix(q.opts.map((_,i)=>i))}));
 }
+const qPart=q=>q.type==='short'?(q.kind||'short'):q.type;
+const QPART={mc:['Multiple choice','Choose the letter of the best answer.'],tf:['True or false','Write TRUE if the statement is correct and FALSE if it is not.'],blank:['Identification','Write the missing word or phrase on the blank.'],match:['Matching type','Match each item in column A with the correct answer in column B. Write the letter on the line.'],order:['Sequencing','Number the items in the correct order.'],enum:['Enumeration','List what is asked.'],short:['Short answer','Answer briefly in complete sentences.'],essay:['Essay','Answer in complete sentences. You are scored on content, use of details from the lesson, and organization.'],poll:['Survey','Choose one answer. There is no right or wrong answer.']};
+const ROMAN=n=>['I','II','III','IV','V','VI','VII','VIII','IX','X'][n-1]||String(n);
 function answerOf(q,ord){
   if(q.type==='mc'){const k=ord.indexOf(+q.ans);return String.fromCharCode(65+k)+') '+(q.opts[+q.ans]||'')}
   if(q.type==='blank'){return (String(q.q).match(/\[(.+?)\]/g)||[]).map(x=>x.slice(1,-1)).join('; ')||q.ans}
@@ -2615,7 +2665,9 @@ function quizDoc(quiz,v,key){
   const qs=quizVersion(quiz,v);const total=qs.reduce((t,q)=>t+(+q.pts||0),0);
   const b=[{t:'title',x:quiz.title+(key?' — Answer Key':'')+' (Version '+v+')'},{t:'meta',items:[['Class',quiz.className],['Subject',quiz.subject],['Total points',total]]}];
   if(!key){b.push({t:'p',x:'Name: ______________________________     Date: ______________'});if(quiz.instructions)b.push({t:'p',x:quiz.instructions,i:1})}
+  let part=null,pn=0;
   qs.forEach((q,i)=>{
+    if(quiz.parts&&qPart(q)!==part){part=qPart(q);pn++;const P=QPART[part]||[part,''];const sub=qs.filter(x=>qPart(x)===part).reduce((t,x)=>t+(+x.pts||0),0);b.push({t:'h',x:`Test ${ROMAN(pn)}. ${P[0]} (${sub} point${sub===1?'':'s'})`});if(!key&&P[1])b.push({t:'p',x:'Directions: '+P[1],i:1})}
     const n=(i+1)+'. ';const pts=` (${q.pts||1} pt${(+q.pts||1)===1?'':'s'})`;
     if(q.type==='blank'){
       b.push({t:'p',x:n+String(q.q).replace(/\[(.+?)\]/g,key?'[$1]':'__________')+pts,b:0});
@@ -2634,7 +2686,7 @@ function quizDoc(quiz,v,key){
     if(key){if(q.type!=='blank')b.push({t:'p',x:'Answer: '+answerOf(q,q.order),b:1});else b.push({t:'p',x:'Answer: '+answerOf(q),b:1});return}
     if(q.type==='mc')b.push({t:'ul',items:q.order.map((oi,k)=>String.fromCharCode(65+k)+') '+q.opts[oi])});
     else if(q.type==='tf')b.push({t:'p',x:'   ○ True        ○ False'});
-    else if(q.type==='short')b.push({t:'lines',n:3});
+    else if(q.type==='short')b.push({t:'lines',n:q.kind==='essay'?8:q.kind==='enum'?Math.max(2,+q.pts||3):3});
   });
   return b;
 }
@@ -2647,8 +2699,8 @@ function vQuizzes(){
 
   let ed='';
   if(qz){
-    ed=`${qz.source?`<div class="imp-note">✨ Made automatically from <b>${esc(qz.source.name)}</b>${qz.source.pages?' ('+esc(qz.source.pages)+')':''}. Read each question and fix anything that sounds odd before you print. <button class="btn sm ghost" onclick="delete curQ().source;save();render()">Hide</button></div>`:''}<div class="qs-bar"><div id="qStat">${qStatHTML(qz)}</div><div class="spacer"></div><button class="btn sm" onclick="downloadQuiz()" title="A file you can keep or send to another teacher">⬇ Quiz file</button><button class="btn pri" onclick="saveQuiz()">💾 Save quiz</button></div><div class="card"><div class="grid2">${fld('Quiz title',qz.title,`setF('quiz','${qz.id}','title',this.value)`)}${fld('Class',qz.className,`setF('quiz','${qz.id}','className',this.value)`)}${fld('Subject',qz.subject,`setF('quiz','${qz.id}','subject',this.value)`)}</div>
-     <div style="margin-top:10px">${fld('Instructions for students',qz.instructions,`setF('quiz','${qz.id}','instructions',this.value)`,{area:1})}</div></div>
+    ed=`${qz.source?`<div class="imp-note">✨ Made automatically from <b>${esc(qz.source.name)}</b>${qz.source.pages?' ('+esc(qz.source.pages)+')':''}.${qz.source.cover?' '+esc(qz.source.cover)+'.':''} Read each question and fix anything that sounds odd before you print. <button class="btn sm ghost" onclick="delete curQ().source;save();render()">Hide</button></div>`:''}<div class="qs-bar"><div id="qStat">${qStatHTML(qz)}</div><div class="spacer"></div><button class="btn sm" onclick="downloadQuiz()" title="A file you can keep or send to another teacher">⬇ Quiz file</button><button class="btn pri" onclick="saveQuiz()">💾 Save quiz</button></div><div class="card"><div class="grid2">${fld('Quiz title',qz.title,`setF('quiz','${qz.id}','title',this.value)`)}${fld('Class',qz.className,`setF('quiz','${qz.id}','className',this.value)`)}${fld('Subject',qz.subject,`setF('quiz','${qz.id}','subject',this.value)`)}</div>
+     <div style="margin-top:10px">${fld('Instructions for students',qz.instructions,`setF('quiz','${qz.id}','instructions',this.value)`,{area:1})}<label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" ${qz.parts?'checked':''} onchange="curQ().parts=this.checked;save()"> Print as Tests I, II, III… with directions for each type (exam layout)</label></div></div>
      <div class="card" style="margin-top:14px"><h2>Questions</h2>
      ${qz.qs.map((q,i)=>`<div class="q"><div class="row" style="margin-bottom:8px"><span class="qn">Q${i+1}</span><span class="pill" style="background:var(--orange2);color:var(--orange)">${QT[q.type]}</span><div class="spacer"></div>
         <button class="btn sm ghost" title="Add a picture to this question" onclick="qImg(${i})">🖼${q.img?' Change':''}</button><label style="margin:0">Points</label><input type="number" min="0" value="${esc(q.pts)}" style="width:70px;padding:5px" oninput="setQ(${i},'pts',this.value)">
@@ -2671,7 +2723,7 @@ function vQuizzes(){
       <tr><td><b>Answer keys</b></td><td class="row">${exportBtns('qkey')}<button class="btn sm" onclick="doOut('qkey','preview')">👁</button></td></tr></table>
       <hr><div class="row" style="margin-bottom:8px"><button class="btn pri" onclick="setsUI('${qz.id}')">🧾 Test sets & answer sheets</button><button class="btn" onclick="scanUI('${qz.id}')">📷 Scan answer sheets</button></div><div class="row"><button class="btn warm" onclick="S.sel.tool='game';S.sel.gameQuiz='${qz.id}';go('tools')">▶ Play as a class game</button><button class="btn" onclick="practiceDialog('${qz.id}')">🏠 Practice at home</button><button class="btn" onclick="hwDialog('${qz.id}')">📚 Homework</button><button class="btn" onclick="resultsList('${qz.id}')">📈 Results</button><button class="btn" onclick="dupQuiz()">Duplicate</button><button class="btn" onclick="confirmBox('Clear this quiz?',clearQuiz,'Clear all',CLR_UNDO+' All questions and the instructions are removed; the title stays.')">🧹 Clear all</button><div class="spacer"></div><button class="btn danger" onclick="confirmBox('Delete this quiz?',delQuiz)">Delete quiz</button></div></div>`;
   } else ed=`<div class="card" style="text-align:center;padding:40px"><h2>Make a quiz or worksheet</h2><p class="muted">Mix multiple choice, true/false, short answer, fill-in-the-blank and matching. Print two versions with answer keys.</p><div class="row" style="justify-content:center"><button class="btn pri" onclick="importDialog()">📥 Import a lesson or book</button><button class="btn" onclick="newQuiz()">+ Start from scratch</button></div><p class="small muted" style="margin-top:12px">Import a PDF, Word or PowerPoint file and Teacher Desk writes the questions for you.</p></div>`;
-  return `<div class="head"><h1>Quiz & Worksheet Maker</h1><button class="btn" onclick="importDialog()">📥 Import lesson or book</button><button class="btn pri" onclick="newQuiz()">+ New quiz</button></div><div class="split"><div class="card side qs-side">${quizList(qz)}</div><div>${ed}</div></div>`;
+  return `<div class="head"><h1>Quiz & Worksheet Maker</h1>${qz?`<button class="btn" onclick="doOut('qa','office')" title="Open this quiz in Office Desk as a Word document">🗂️ Open in Office Desk</button><button class="btn" onclick="expSheet('qa')">⬆ Export</button>`:''}<button class="btn" onclick="importDialog()">📥 Import lesson or book</button><button class="btn pri" onclick="newQuiz()">+ New quiz</button></div><div class="split"><div class="card side qs-side">${quizList(qz)}</div><div>${ed}</div></div>`;
 }
 function replaceQ(i){const q=curQ(),cur=q.qs[i];const sp=q.spare||[];let k=sp.findIndex(x=>x.type===cur.type);if(k<0)k=0;if(!sp.length){toast('No more questions from this book');return}
   const nx=sp.splice(k,1)[0];nx.pts=cur.pts;q.qs[i]=nx;sp.push(cur);touchQ();save();render();toast(`Question ${i+1} replaced · ${sp.length} more to choose from`)}
@@ -2862,6 +2914,9 @@ const QG=(()=>{
         if(!/[.!?]["')\]]?$/.test(s))continue;   // a cut-off line or a heading, not a full sentence
         out.push(s)}}
     return[...new Set(out)]}
+  const ADJ=new Set('slow fast tiny small large big huge heavy light soft hard weak strong deep high low long short main common active new old young good bad great important different same other many most more less few several certain various whole entire full empty open close near far early late warm cold hot cool dry wet rich poor easy simple basic major minor total living dead thin thick narrow wide outer inner upper lower solid liquid natural human general special local'.split(' '));
+  const notNoun=k=>!k.includes(' ')&&(ADJ.has(k)||/(ous|ive|ful|less|able|ible|ish|ical)$/.test(k));
+  const fixArt=t=>t.replace(/\b([Aa])n? ([A-Za-z])/g,(m,a,c)=>{const v=/[aeiouAEIOU]/.test(c);return (a==='A'?'A':'a')+(v?'n ':' ')+c});
   function terms(sents,D){
     const sc=new Map(),kind=new Map(),seen=new Map();const low=' '+sents.join(' ').toLowerCase()+' ';
     const DET='the|a|an|of|in|into|from|with|by|their|its|our|this|these|those|some|many|any|each|no|tiny|heavy|main|called|about|most|all|both';
@@ -2878,7 +2933,7 @@ const QG=(()=>{
         const n2=words[i+1];if(n2&&n2.length>=4&&!STOP.has(n2))add(w+' '+n2,'phrase',.9)}}
     (D||[]).forEach(x=>{const k=x.t.toLowerCase();if(!sc.has(k))add(x.t,/^[A-Z]/.test(x.t)&&x.t.includes(' ')?'proper':'word',1)});
     const list=[];sc.forEach((v,k)=>{const kd=kind.get(k),isDef=defKeys.has(k);let s=v;
-      if(!isDef){if(kd==='phrase'&&(v<1.8||!nounish(k)))return;if(kd==='word'&&(v<2||!nounish(k)||/(ly|ing|ed)$/.test(k)&&!nounish(k)))return;if(kd==='proper'&&v<1.4&&!seen.get(k).includes(' '))return}
+      if(!isDef){if(kd==='word'&&notNoun(k))return;if(kd==='phrase'&&(v<1.8||!nounish(k)))return;if(kd==='word'&&(v<2||!nounish(k)||/(ly|ing|ed)$/.test(k)&&!nounish(k)))return;if(kd==='proper'&&v<1.4&&!seen.get(k).includes(' '))return}
       if(kd==='phrase')s*=1.6;if(isDef)s+=4;list.push({t:seen.get(k),key:k,kind:kd==='phrase'?'word':kd,score:s,def:isDef})});
     list.sort((a,b)=>b.score-a.score);
     // drop single words already covered by a stronger phrase
@@ -2902,18 +2957,19 @@ const QG=(()=>{
   const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
   function numVariants(t,r){const m=t.match(/^(\d+(?:[.,]\d+)?)(.*)$/);if(!m)return[];const v=parseFloat(m[1].replace(',','')),unit=m[2],yr=/^(1[0-9]{3}|20[0-9]{2})$/.test(t);const out=new Set();
     const steps=yr?[-12,-7,-4,-2,3,5,9,14]:[.5,.75,1.25,1.5,2,3];let g=0;while(out.size<6&&g++<40){const st=steps[Math.floor(r()*steps.length)];const n=yr?v+st:Math.round(v*st*100)/100;if(n!==v&&n>0)out.add((yr?String(n):String(n))+unit)}return[...out]}
-  function distractors(ans,kd,pool,r,k=3){
-    const a=ans.toLowerCase();
+  function distractors(ans,kd,pool,r,k=3,stem){
+    const a=ans.toLowerCase(),st=' '+String(stem||'').toLowerCase().replace(/[^a-z0-9' -]+/g,' ')+' ';
     if(kd==='year'||kd==='num'){const v=numVariants(ans,r);if(v.length>=k)return v.slice(0,k)}
-    let c=pool.filter(x=>x.kind===kd&&x.key!==a&&!a.includes(x.key)&&!x.key.includes(a));
-    if(c.length<k)c=c.concat(pool.filter(x=>x.kind!=='year'&&x.kind!=='num'&&x.key!==a&&!a.includes(x.key)&&!x.key.includes(a)&&!c.includes(x)));
-    c=c.map(x=>({x,d:Math.abs(x.t.length-ans.length)+r()*6})).sort((p,q)=>p.d-q.d).slice(0,10).map(o=>o.x);
+    const okx=x=>x.key!==a&&!a.includes(x.key)&&!x.key.includes(a)&&!st.includes(' '+x.key+' ')&&!/^(january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(x.key);
+    let c=pool.filter(x=>x.kind===kd&&okx(x));
+    if(c.length<k)c=c.concat(pool.filter(x=>x.kind!=='year'&&x.kind!=='num'&&okx(x)&&!c.includes(x)));
+    const pl=/[^s]s$/i.test(ans),mw=ans.includes(' ');c=c.map(x=>({x,d:Math.abs(x.t.length-ans.length)+r()*6+(x.g?5:0)+(/[^s]s$/i.test(x.t)!==pl?4:0)+(x.t.includes(' ')!==mw?3:0)})).sort((p,q)=>p.d-q.d).slice(0,10).map(o=>o.x);
     return shuffle(c,r).slice(0,k).map(x=>/^[A-Z]/.test(ans)&&x.kind!=='proper'?cap(x.t):x.t)}
-  function build(pages,o){
+  function core(pages,o){
     const r=rng((Date.now()+(o.salt||0)*7919)%2147483647);
-    const text=pages.join('\n');const sents=sentences(text);
+    const text=pages.join('\n');const sents=o.sents||sentences(text);
     if(sents.length<4)throw new Error('There isn’t enough readable text here to write questions. Try other pages, or paste the text.');
-    const D=defs(sents),pool=terms(sents,D);const usedS=new Set(),usedT=new Set();
+    const D=defs(sents),pool0=terms(sents,D);const poolAll=pool0.concat((o.gpool||[]).filter(g=>!pool0.some(p=>p.key===g.key)));const poolI=poolAll.filter(important);const pool=poolI.length>=8?poolI:poolAll.filter(t=>!GENERIC.has(t.key));const usedS=new Set(),usedT=new Set();
     const N=Math.max(3,Math.min(80,o.n|0)),T=o.types;const qs=[];
     const want={mc:0,tf:0,blank:0,match:0,short:0};const order=['mc','tf','blank','short'].filter(t=>T.has(t));
     const w={mc:4,tf:2,blank:2.5,short:1.2};let rest=N;
@@ -2923,6 +2979,8 @@ const QG=(()=>{
     const keep={...want};
     // candidate (sentence, term) pairs, best first
     const cand=[];sents.forEach((s,si)=>{for(const t of pool.slice(0,60)){const f=findIn(s,t.t);if(!f||f.i===0&&t.kind!=='proper'&&t.kind!=='year'&&t.kind!=='num')continue;cand.push({s,si,t,f,sc:t.score+(s.split(' ').length>=10?1:0)+r()*.8})}});
+    // only clear, self-contained sentences, where the answer appears once
+    for(let i=cand.length-1;i>=0;i--){const c=cand[i];if(!goodStem(c.s)||c.s.toLowerCase().split(c.f.txt.toLowerCase()).length!==2)cand.splice(i,1)}
     cand.sort((a,b)=>b.sc-a.sc);
     const takeCand=pred=>{for(const c of cand){if(usedS.has(c.si)||usedT.has(c.t.key))continue;if(pred&&!pred(c))continue;usedS.add(c.si);usedT.add(c.t.key);return c}return null};
     // matching
@@ -2942,18 +3000,22 @@ const QG=(()=>{
     if(D.length>=4)for(const x of shuffle(D.filter(y=>!usedT.has(y.t.toLowerCase())),r)){if(mcTrue<=0)break;const others=shuffle(D.filter(y=>y!==x),r).slice(0,3);if(others.length<3)break;
       const tr=stmt(x.t,short(x.d,110));const fa=others.map(y=>stmt(y.t,short(x.d,110)));const opts=shuffle([tr,...fa],r);
       qs.push({id:uid(),type:'mc',q:'Which statement is true?',opts,ans:opts.indexOf(tr),pairs:'',pts:pts.mc});usedT.add(x.t.toLowerCase());mcTrue--;want.mc--}
-    for(let k=0;k<mcTrue*3&&mcTrue>0;k++){const c=takeCand(x=>x.s.length<170);if(!c)break;const F=[];
-      for(const o2 of cand){if(F.length>=3)break;if(o2.si===c.si||o2.s.length>170||F.some(f=>f.si===o2.si))continue;const ds=distractors(o2.f.txt,o2.t.kind,pool,r,1);if(!ds[0])continue;F.push({si:o2.si,s:o2.s.slice(0,o2.f.i)+ds[0]+o2.s.slice(o2.f.i+o2.f.len)})}
+    for(let k=0;k<0;k++){const c=takeCand(x=>x.s.length<170);if(!c)break;const F=[];
+      for(const o2 of cand){if(F.length>=3)break;if(o2.si===c.si||o2.s.length>170||F.some(f=>f.si===o2.si))continue;const ds=distractors(o2.f.txt,o2.t.kind,pool,r,1,o2.s);if(!ds[0])continue;F.push({si:o2.si,s:fixArt(o2.s.slice(0,o2.f.i)+ds[0]+o2.s.slice(o2.f.i+o2.f.len))})}
       if(F.length<3){usedS.delete(c.si);usedT.delete(c.t.key);continue}
       const opts=shuffle([c.s,...F.map(f=>f.s)],r);qs.push({id:uid(),type:'mc',q:'Which statement is true?',opts,ans:opts.indexOf(c.s),pairs:'',pts:pts.mc});mcTrue--;want.mc--}
-    for(let i=0;i<want.mc;i++){const c=takeCand();if(!c)break;const ans=c.f.txt,ds=distractors(ans,c.t.kind,pool,r);if(ds.length<3){usedT.delete(c.t.key);continue}
+    for(let i=0;i<want.mc;i++){const c=takeCand();if(!c)break;const ans=c.f.txt,ds=distractors(ans,c.t.kind,pool,r,3,c.s);if(ds.length<3){usedT.delete(c.t.key);continue}
       const stem=c.s.slice(0,c.f.i)+'_____'+c.s.slice(c.f.i+c.f.len);const opts=shuffle([ans,...ds],r);
       qs.push({id:uid(),type:'mc',q:stem,opts,ans:opts.indexOf(ans),pairs:'',pts:pts.mc})}
     // true / false: half true, half made false by swapping one fact
+    {const DT=shuffle(D.filter(y=>!usedT.has(y.t.toLowerCase())),r);let nf=Math.floor(want.tf/2);
+     for(const x of DT){if(nf<=0||D.length<3)break;const y=shuffle(D.filter(z=>z!==x&&!z.t.toLowerCase().includes(x.t.toLowerCase())&&!x.t.toLowerCase().includes(z.t.toLowerCase())&&!x.d.toLowerCase().includes(z.t.toLowerCase())),r)[0];if(!y)break;
+       qs.push({id:uid(),type:'tf',q:stmt(y.t,short(x.d,140)),opts:[],ans:'False',pairs:'',pts:pts.tf,why:stmt(x.t,short(x.d,140))});usedT.add(x.t.toLowerCase());nf--;want.tf--}}
     for(let i=0;i<want.tf;i++){const c=takeCand();if(!c)break;let st=c.s,ans='True';
-      if(r()<.5){const ds=distractors(c.f.txt,c.t.kind,pool,r,1);if(ds[0]){st=c.s.slice(0,c.f.i)+ds[0]+c.s.slice(c.f.i+c.f.len);ans='False'}}
+      if(r()<.35){const ds=distractors(c.f.txt,c.t.kind,pool,r,1,c.s);if(ds[0]){st=fixArt(c.s.slice(0,c.f.i)+ds[0]+c.s.slice(c.f.i+c.f.len));ans='False'}}
       qs.push({id:uid(),type:'tf',q:st,opts:[],ans,pairs:'',pts:pts.tf})}
-    // fill in the blank
+    // fill in the blank: identify a defined term from its meaning first, then key words in sentences
+    for(const x of shuffle(D.filter(y=>!usedT.has(y.t.toLowerCase())&&!/\b(these|those|this|it|they)\b/i.test(y.d)),r)){if(want.blank<=0)break;const d=short(x.d,150);qs.push({id:uid(),type:'blank',q:'['+cap(x.t)+'] '+(/^(a|an|the)\s/i.test(d)?'is '+d:'– '+d)+'.',opts:[],ans:cap(x.t),pairs:'',pts:pts.blank});usedT.add(x.t.toLowerCase());want.blank--}
     for(let i=0;i<want.blank;i++){const c=takeCand();if(!c)break;qs.push({id:uid(),type:'blank',q:c.s.slice(0,c.f.i)+'['+c.f.txt+']'+c.s.slice(c.f.i+c.f.len),opts:[],ans:c.f.txt,pairs:'',pts:pts.blank})}
     // short answer
     const big=pool.filter(t=>t.kind!=='year'&&t.kind!=='num').sort((a,b)=>(b.def?1:0)-(a.def?1:0)||(b.key.includes(' ')?1:0)-(a.key.includes(' ')?1:0)||b.score-a.score).filter(t=>!usedT.has(t.key)||t.def);const forms=[t=>`Explain what is meant by “${t}”. Use details from the text.`,t=>`Describe the importance of ${t}.`,t=>`In your own words, explain how ${t} is described in the text.`,t=>`Why does the text discuss ${t}? Give two reasons.`];
@@ -2961,9 +3023,118 @@ const QG=(()=>{
       qs.push({id:uid(),type:'short',q:forms[i%forms.length](t.kind==='proper'?t.t:t.t.toLowerCase()),opts:[],ans:d?cap(d.t)+' '+(/^(a|an|the)\s/i.test(d.d)?'is '+d.d:'– '+d.d)+'.':ss.join(' '),pairs:'',pts:pts.short});i++}
     const rank={mc:0,tf:1,blank:2,match:3,short:4};qs.sort((a,b)=>rank[a.type]-rank[b.type]);
     return{qs,stats:{sentences:sents.length,terms:pool.length,defs:D.length}}}
+  /* ===== 2.9: whole-book exams — every chapter covered, more kinds of questions, and a quality check on each one ===== */
+  const WEAK_START=/^(It|Its|They|Their|Them|This|That|These|Those|He|She|His|Her|We|Our|You|Your|However|Also|Thus|Therefore|Hence|So|But|And|Or|Then|Such|Here|There|Moreover|Furthermore|In addition|For example|For instance|Similarly|Likewise|Finally|First|Second|Third|Next|Lastly)\b/;
+  const WEAK_ANY=/\b(figure|fig\.|table|above|below|following|shown|page|exercise|activity|see|chapter|lesson|section|example \d|this unit|this module)\b/i;
+  const goodStem=s=>{const w=s.split(/\s+/).length;return w>=7&&w<=36&&!WEAK_START.test(s)&&!WEAK_ANY.test(s)&&!/\b(these|those)\b/i.test(s)&&!/^(\S+\s+){0,3}(this|that|it|they|them|its|their)\b/i.test(s)};
+  const GENERIC=new Set('process processes movement movements change changes piece pieces part parts way ways type types kind kinds form forms thing things time times place places layer layers people person example examples group groups amount amounts number numbers area areas side sides point points level levels result results effect effects state states use uses object objects feature features factor factors condition conditions idea ideas information rate order case cases step steps material materials matter source sources body bodies line lines work world life lot top bottom end start beginning middle size shape color colour'.split(' '));
+  const important=t=>!GENERIC.has(t.key)&&(t.def||t.key.includes(' ')||t.kind==='proper'||t.kind==='year'||t.kind==='num'||t.score>=3);
+  const NUMW2={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+  /* chapters and headings: so a whole book gets questions from every part, not just the busiest pages */
+  function sections(pages){
+    const isHead=l=>{const t=l.trim();if(t.length<3||t.length>90||/[.!?;,]$/.test(t))return false;const w=t.split(/\s+/);if(w.length>12)return false;
+      if(/^(chapter|lesson|unit|module|topic|part|section|kabanata|aralin)\s+[0-9ivxlc]+\b/i.test(t))return true;
+      if(/^\d+(\.\d+){0,3}\.?\s+[A-Z]/.test(t)&&w.length<=10)return true;
+      if(t===t.toUpperCase()&&/[A-Z]{3}/.test(t)&&w.length<=8)return true;
+      const caps=w.filter(x=>/^[A-Z]/.test(x)).length,small=w.filter(x=>/^(of|the|and|in|on|a|an|to|for|with|at|by|from|ng|sa|at)$/.test(x)).length;return w.length>=2&&caps+small===w.length&&caps>=2};
+    const out=[];let cur={title:'',lines:[],from:1};
+    pages.forEach((pg,pi)=>{String(pg||'').split(/\n/).forEach(l=>{if(isHead(l)&&cur.lines.join(' ').split(/\s+/).length>60){out.push(cur);cur={title:l.trim().replace(/\s+/g,' '),lines:[],from:pi+1}}else if(isHead(l)&&!cur.lines.length){cur.title=cur.title||l.trim().replace(/\s+/g,' ')}else cur.lines.push(l)});cur.lines.push('\n')});
+    out.push(cur);
+    let S2=out.map(x=>({title:x.title.slice(0,70),text:x.lines.join('\n'),from:x.from})).filter(x=>x.text.split(/\s+/).length>40);
+    // merge tiny parts into the one before; if there are no headings, split by pages into even parts
+    const M=[];S2.forEach(x=>{const n=x.text.split(/\s+/).length;if(M.length&&n<70){M[M.length-1].text+='\n'+x.text}else M.push(x)});S2=M;
+    if(S2.length<2&&pages.length>=4){const per=Math.max(2,Math.ceil(pages.length/Math.min(8,Math.ceil(pages.length/3))));S2=[];for(let i=0;i<pages.length;i+=per)S2.push({title:`Pages ${i+1}–${Math.min(pages.length,i+per)}`,text:pages.slice(i,i+per).join('\n'),from:i+1})}
+    if(!S2.length)S2=[{title:'',text:pages.join('\n'),from:1}];
+    S2.forEach((x,i)=>{if(!x.title)x.title='Part '+(i+1)});
+    return S2.slice(0,40)}
+  const splitList=t=>t.replace(/\s*\([^)]*\)/g,'').replace(/\betc\.?$/i,'').split(/\s*[,;]\s*(?:and\s+|or\s+)?|\s+and\s+|\s+or\s+/).map(x=>x.trim().replace(/^(?:the|a|an)\s+/i,'').replace(/[.:]$/,'')).filter(x=>x&&x.split(' ').length<=6&&x.length>=2);
+  /* list sentences ("The three types of rocks are igneous, sedimentary and metamorphic.") */
+  function lists(sents){const out=[];
+    for(const s of sents){let m=s.match(/^(?:The\s+)?(?:(two|three|four|five|six|seven|eight|\d)\s+)?(?:main\s+|major\s+|basic\s+|different\s+)?(types|kinds|parts|stages|steps|forms|examples|characteristics|functions|components|elements|factors|causes|effects|layers|phases|properties|principles|branches|classes|groups|categories|sources|uses|methods|levels|features|organs|systems|states|processes)\s+of\s+((?:a\s+|an\s+|the\s+)?[^,:]{2,50}?)\s+(?:are|include|includes|consist of|:)\s*:?\s*(.+?)\.$/i);
+      let what,head,body;
+      if(m){what=m[2].toLowerCase();head=m[3].trim();body=m[4]}
+      else if((m=s.match(/^(.{6,140}?)\s+(?:are|are all)\s+(?:all\s+)?(?:the\s+)?(?:main\s+|different\s+)?(types|kinds|examples|forms|parts|sources|states|stages)\s+of\s+([^,]{3,40}?)\.$/i))&&/,| and /.test(m[1])){what=m[2].toLowerCase();head=m[3].trim();body=m[1]}
+      else if((m=s.match(/^(?:The\s+)?([A-Z][\w' -]{2,45}?)\s+(?:include|includes|consists? of|(?:is|are) made up of|can be (?:classified|grouped|divided) into|(?:is|are) (?:classified|grouped|divided) into)\s+(?:the\s+following:?\s+)?(.+?)\.$/))){what=/classif|group|divid/.test(s)?'kinds':'parts';head=m[1].trim();body=m[2]}
+      else continue;
+      if(!/,| and | or /.test(body))continue;const items=splitList(body);if(items.length<2||items.length>8)continue;
+      if(items.some(x=>/\b(is|are|was|were|has|have)\b/.test(x)))continue;
+      const hd=/^(the|a|an)\s/i.test(head)?head.replace(/^(The|A|An)\s/,m=>m.toLowerCase()):/^[A-Z][a-z]+\s+[A-Z]|^[A-Z]{2,}/.test(head)?head:(new RegExp('\\bthe '+head.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(sents.join(' '))?'the ':'')+head.replace(/^./,c=>c.toLowerCase());out.push({s,what,head:hd,items})}
+    return out}
+  /* cause and effect, and "used for" sentences */
+  function causes(sents){const out=[];
+    for(const s of sents){if(!goodStem(s))continue;let m=s.match(/^(?:The\s+)?(.{4,70}?)\s+(causes|cause|leads to|lead to|results in|result in|produces|produce|brings about|bring about|triggers|trigger)\s+(.{3,70}?)\.$/);
+      if(m&&m[1].split(' ').length<=9&&m[3].split(' ').length<=9){out.push({cause:m[1],effect:m[3],s});continue}
+      if((m=s.match(/^(?:The\s+)?(.{4,70}?)\s+(?:is|are|was|were)\s+(?:caused by|due to|the result of|a result of)\s+(.{3,70}?)\.$/))&&m[1].split(' ').length<=9&&m[2].split(' ').length<=9)out.push({cause:m[2],effect:m[1],s})}
+    return out}
+  function uses(sents){const out=[];
+    for(const s of sents){const m=s.match(/^(?:The\s+|A\s+|An\s+)?([A-Za-z][\w' -]{2,40}?)\s+(?:is|are|can be)\s+used\s+(to|for|in)\s+(.{4,90}?)\.$/);if(m&&m[1].split(' ').length<=5&&!WEAK_START.test(s))out.push({t:m[1],use:m[2]+' '+m[3],s})}
+    return out}
+  /* two ideas worth comparing: their names or meanings share a key word (renewable / non-renewable resource, weather / climate) */
+  function essPair(A,L,Dall,sentsAll){const W=t=>{const d=(Dall.find(x=>x.t.toLowerCase()===t.key)||{}).d||'';return new Set((t.key+' '+d).toLowerCase().match(/[a-z]{4,}/g)||[])};
+    const a=W(A);let best=null,bs=0;for(const x of L){if(x===A||x.key.includes(A.key)&&x.key!==A.key&&!/^non|^in|^un/.test(x.key)||A.key.includes(x.key)&&!/^non|^in|^un/.test(A.key))continue;const b=W(x);let n=0;b.forEach(w=>{if(a.has(w)&&!STOP.has(w)&&!GENERIC.has(w))n++});if(a.has(x.key)||b.has(A.key))n+=2;if(sentsAll.some(s=>findIn(s,A.t)&&findIn(s,x.t)))n+=.5;if(n>bs){bs=n;best=x}}
+    return bs>=1.5?best:null}
+  function build(pages,o){
+    const r=rng((Date.now()+(o.salt||0)*7919)%2147483647);
+    const allText=pages.join('\n'),sentsAll=sentences(allText);
+    if(sentsAll.length<4)throw new Error('There isn’t enough readable text here to write questions. Try other pages, or paste the text.');
+    const Dall=defs(sentsAll),gpool=terms(sentsAll,Dall).map(t=>({...t,g:1}));
+    const N=Math.max(3,Math.min(100,o.n|0)),T=new Set(o.types),exam=!!o.exam;
+    const secs=sections(pages).map(x=>({...x,sents:sentences(x.text)})).filter(x=>x.sents.length>=3);
+    if(!secs.length)secs.push({title:'Part 1',text:allText,sents:sentsAll,from:1});
+    const usedStem=new Set(),out=[];const norm=q=>String(q).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const push=(q,topic,bloom)=>{const k=norm(q.q)+'|'+(q.opts||[]).map(norm).join('|');if(usedStem.has(k))return false;usedStem.add(k);q.topic=topic;q.bloom=q.bloom||bloom;out.push(q);return true};
+    const ptsOf={mc:1,tf:1,blank:exam?1:1,short:exam?5:3};
+    // 1) matching: one set from the whole text
+    let budget=N;
+    if(T.has('match')&&Dall.length>=3){const pr=shuffle(Dall,r).slice(0,Math.min(exam?10:6,Dall.length));const capx=x=>x.charAt(0).toUpperCase()+x.slice(1);
+      push({id:uid(),type:'match',q:'Match each term in column A with its meaning in column B.',opts:[],ans:'',pairs:pr.map(x=>`${capx(x.t.replace(/=/g,'–'))} = ${short(capx(x.d),80)}`).join('\n'),pts:pr.length},'Whole text','Remembering');budget--}
+    // 2) exams: enumeration and essay (higher-order) questions
+    const L=lists(sentsAll),C=causes(sentsAll),U=uses(sentsAll);
+    if(exam&&T.has('short')){
+      const nEnum=Math.min(L.filter(x=>x.items.length>=3).length,N>=30?3:N>=15?2:1);
+      for(const x of shuffle(L.filter(y=>y.items.length>=3),r).slice(0,nEnum)){const sec=secs.find(z=>z.sents.includes(x.s));
+        if(push({id:uid(),type:'short',kind:'enum',q:`Give the ${x.items.length} ${x.what} of ${x.head}.`,opts:[],ans:x.items.join('; '),pairs:'',pts:x.items.length},sec?sec.title:'Whole text','Remembering'))budget--}
+      const nEss=N>=40?3:N>=15?2:1;const big=gpool.filter(t=>t.kind!=='year'&&t.kind!=='num'&&(t.def||t.key.includes(' '))).sort((a,b)=>(b.def?1:0)-(a.def?1:0)||b.score-a.score).slice(0,30);const secIx=t=>secs.findIndex(z=>z.sents.some(s=>findIn(s,t.t)));
+      const forms=[(a,b)=>[`Compare and contrast ${a} and ${b}. Give at least two similarities or differences.`,'Analyzing'],(a)=>[`Why is ${a} important? Support your answer with at least two details from the lesson.`,'Evaluating'],(a)=>[`Give a real-life example of ${a} and explain how it shows what you learned.`,'Applying'],(a,b)=>[`Explain how ${a} is related to ${b}.`,'Analyzing'],(a)=>[`What would happen if there were no ${a.replace(/^the /,'')}? Explain your answer.`,'Creating']];
+      for(let i=0,j=0;i<nEss&&j<big.length;j++){const A=big[j];if(out.some(q=>q.kind==='essay'&&q.q.toLowerCase().includes(A.t.toLowerCase())))continue;const B=essPair(A,big.filter(x=>!out.some(q=>q.kind==='essay'&&q.q.toLowerCase().includes(x.t.toLowerCase()))),Dall,sentsAll);
+        const fi=B?[0,3,0][i%3]:[1,2,4][i%3];const nm=t=>t.kind==='proper'?t.t:(new RegExp('\\bthe '+esc2(t.key)+'\\b','i').test(allText)&&!/s$/.test(t.key)?'the ':'')+t.t.toLowerCase();const [q,bl]=forms[fi](nm(A),B?nm(B):'');if(/ and \.| to \.|related to \./.test(q))continue;
+        const key=sentsAll.filter(s=>findIn(s,A.t)).slice(0,3);const pts=N>=30?10:5;
+        if(push({id:uid(),type:'short',kind:'essay',q,opts:[],ans:`Scoring guide (${pts} points): content and accuracy ${Math.ceil(pts*.5)}, use of details from the lesson ${Math.floor(pts*.3)}, organization and clarity ${pts-Math.ceil(pts*.5)-Math.floor(pts*.3)}.\nKey points: `+(key.join(' ')||'(see the lesson)'),pairs:'',pts},(secs.find(z=>z.sents.some(s=>findIn(s,A.t)))||{}).title||'Whole text',bl)){budget--;i++}}}
+    // 3) multiple choice from lists, causes and uses (about a quarter of the multiple choice)
+    const coreTypes=['mc','tf','blank'].concat(exam?[]:['short']).filter(t=>T.has(t));
+    if(!coreTypes.length&&!out.length)throw new Error('Choose at least one question type.');
+    const w={mc:4,tf:2,blank:2.5,short:1.2};const wt=coreTypes.reduce((a,t)=>a+w[t],0)||1;
+    const target={};coreTypes.forEach(t=>target[t]=Math.floor(budget*w[t]/wt));let lf=budget-coreTypes.reduce((a,t)=>a+target[t],0);for(let i=0;lf>0&&coreTypes.length;i++,lf--)target[coreTypes[i%coreTypes.length]]++;
+    if(target.mc){let want=Math.floor(target.mc*.3);const outsiders=gpool.filter(t=>t.kind!=='year'&&t.kind!=='num');
+      const secOf=s=>(secs.find(z=>z.sents.includes(s))||{}).title||'Whole text';
+      for(const x of shuffle(L,r)){if(want<=0)break;const inL=new Set(x.items.map(i=>i.toLowerCase()));const pool=outsiders.filter(t=>!inL.has(t.key)&&!x.s.toLowerCase().includes(t.key)&&!x.items.some(i=>i.toLowerCase().includes(t.key)||t.key.includes(i.toLowerCase())));
+        const near=pool.filter(t=>(secs.find(z=>z.sents.includes(x.s))||{sents:[]}).sents.some(s=>findIn(s,t.t))&&(t.def||t.key.includes(' ')));
+        if(x.items.length>=3&&pool.length){const P2=near.length?near:pool;const odd=P2[Math.floor(r()*Math.min(6,P2.length))];const capi=s=>s.charAt(0).toUpperCase()+s.slice(1);const opts=shuffle([...shuffle(x.items,r).slice(0,3).map(capi),capi(odd.t)],r);
+          if(push({id:uid(),type:'mc',q:`Which of the following is NOT one of the ${x.what} of ${x.head}?`,opts,ans:opts.indexOf(capi(odd.t)),pairs:'',pts:ptsOf.mc},secOf(x.s),'Remembering')){want--;target.mc--}}
+        else if(pool.length>=3){const capi=s=>s.charAt(0).toUpperCase()+s.slice(1);const right=capi(shuffle(x.items,r)[0]);const opts=shuffle([right,...shuffle(pool.slice(0,9),r).slice(0,3).map(t=>capi(t.t))],r);
+          if(push({id:uid(),type:'mc',q:`Which of the following is one of the ${x.what} of ${x.head}?`,opts,ans:opts.indexOf(right),pairs:'',pts:ptsOf.mc},secOf(x.s),'Remembering')){want--;target.mc--}}}
+      if(C.length>=4)for(const x of shuffle(C,r)){if(want<=0)break;const others=shuffle(C.filter(y=>y!==x&&y.cause.toLowerCase()!==x.cause.toLowerCase()),r).slice(0,3).map(y=>y.cause);if(others.length<3)break;const capi=s=>s.charAt(0).toUpperCase()+s.slice(1);
+        const opts=shuffle([capi(x.cause),...others.map(capi)],r);if(push({id:uid(),type:'mc',q:`According to the text, what causes ${x.effect.replace(/^(?:The|A|An)\s/,m=>m.toLowerCase())}?`,opts,ans:opts.indexOf(capi(x.cause)),pairs:'',pts:ptsOf.mc},secOf(x.s),'Understanding')){want--;target.mc--}}
+      if(U.length>=4)for(const x of shuffle(U,r)){if(want<=0)break;const others=shuffle(U.filter(y=>y!==x&&y.use!==x.use),r).slice(0,3).map(y=>y.use);if(others.length<3)break;const capi=s=>s.charAt(0).toUpperCase()+s.slice(1);
+        const opts=shuffle([capi(x.use),...others.map(capi)],r);if(push({id:uid(),type:'mc',q:`What ${/s$/.test(x.t)&&!/ss$/.test(x.t)?'are':'is'} ${/^[A-Z]{2,}|^[A-Z][a-z]+\s[A-Z]/.test(x.t)?x.t:x.t.toLowerCase()} used for?`,opts,ans:opts.indexOf(capi(x.use)),pairs:'',pts:ptsOf.mc},secOf(x.s),'Applying')){want--;target.mc--}}}
+    // 4) the rest, spread over every section in proportion to how much it says
+    const tot=Object.values(target).reduce((a,b)=>a+b,0);
+    if(tot>0){const wts=secs.map(x=>Math.sqrt(x.sents.length));const ws=wts.reduce((a,b)=>a+b,0);const alloc=secs.map((x,i)=>Math.max(secs.length<=tot?1:0,Math.round(tot*wts[i]/ws)));
+      const P=secs.map((x,i)=>{try{return core([x.text],{...o,n:Math.min(80,Math.max(4,alloc[i]*2+2)),types:new Set(coreTypes),gpool,sents:x.sents}).qs}catch(e){return[]}});
+      const taken=secs.map(()=>0),stmt=secs.map(()=>0);const pick=(L2,t,i)=>{let k=L2.findIndex(q=>q.type===t&&!(q.q==='Which statement is true?'&&stmt[i]>=1));if(k<0)k=L2.findIndex(q=>q.type===t);return k};
+      for(const t of coreTypes){for(let k=0;k<target[t];k++){let best=-1,bd=-1e9;P.forEach((L2,i)=>{if(!L2.some(q=>q.type===t))return;const d=alloc[i]-taken[i];if(d>bd){bd=d;best=i}});if(best<0)break;
+        const L2=P[best];let qi=pick(L2,t,best);while(qi>=0){const q=L2.splice(qi,1)[0];if(push(q,secs[best].title,q.bloom||(t==='short'?'Understanding':/statement is true|best describes/.test(q.q)?'Understanding':'Remembering'))){taken[best]++;if(q.q==='Which statement is true?')stmt[best]++;break}qi=pick(L2,t,best)}}}
+      // top up from whatever is left, so the count asked for is reached
+      for(let i=0;out.length<N&&i<200;i++){const k=P.findIndex(L2=>L2.length);if(k<0)break;const q=P[k].shift();if(T.has(q.type))push(q,secs[k].title,q.type==='short'?'Understanding':'Remembering')}}
+    // points, then the order of the parts
+    out.forEach(q=>{if(q.type==='mc'||q.type==='tf'||q.type==='blank')q.pts=ptsOf[q.type];else if(q.type==='short'&&!q.kind)q.pts=ptsOf.short});
+    const rank=q=>({mc:0,tf:1,blank:2,match:3}[q.type]??(q.kind==='enum'?4:q.kind==='essay'?6:5));out.sort((a,b)=>rank(a)-rank(b));
+    const bl={};out.forEach(q=>{bl[q.bloom]=(bl[q.bloom]||0)+1});
+    return{qs:out,stats:{sentences:sentsAll.length,terms:gpool.length,defs:Dall.length,sections:secs.map(x=>x.title),bloom:bl}}}
+
   /* a second pass makes spare questions for the "Replace" button */
   function buildWithSpare(pages,o){const R=build(pages,o);const seen=new Set(R.qs.map(q=>q.q+'|'+(q.opts||[]).join('|')));const spare=[];
-    for(let k=1;k<=3&&spare.length<R.qs.length;k++){try{build(pages,{...o,salt:k}).qs.forEach(q=>{const key=q.q+'|'+(q.opts||[]).join('|');if(!seen.has(key)&&q.type!=='match'){seen.add(key);spare.push(q)}})}catch(e){}}
+    for(let k=1;k<=(pages.join(' ').length>300000?1:3)&&spare.length<R.qs.length;k++){try{build(pages,{...o,salt:k}).qs.forEach(q=>{const key=q.q+'|'+(q.opts||[]).join('|');if(!seen.has(key)&&q.type!=='match'){seen.add(key);spare.push(q)}})}catch(e){}}
     R.spare=spare;return R}
 
   return{read,build:buildWithSpare,sentences,terms,defs,unzip,utf8,xmlText}
@@ -2983,9 +3154,9 @@ function impRender(){
     const np=I.pages.length,sel=I.pages.slice(I.from-1,I.to).join('\n'),words=(sel.match(/\S+/g)||[]).length;
     h=`<div class="imp-src"><div class="imp-ic sm">📄</div><div style="min-width:0"><b>${esc(I.name)}</b><span>${np>1?np+' pages · ':''}${words.toLocaleString()} words selected</span></div><button class="btn sm ghost" onclick="importDialog()">Change</button></div>
      ${np>1?`<label>Pages to use (pick a chapter or a few pages)</label><div class="imp-range"><input type="number" min="1" max="${np}" value="${I.from}" onchange="IMP.from=Math.max(1,Math.min(+this.value||1,IMP.to));impRender()"><span>to</span><input type="number" min="1" max="${np}" value="${I.to}" onchange="IMP.to=Math.min(${np},Math.max(+this.value||1,IMP.from));impRender()"><button class="btn sm" onclick="IMP.from=1;IMP.to=${np};impRender()">Whole document</button></div>`:''}
-     <div class="wz-grid" style="margin-top:12px"><div class="span2"><label>Title</label><input value="${esc(I.title)}" oninput="IMP.title=this.value"></div><div><label>Number of questions</label><input type="number" min="3" max="80" value="${I.n}" oninput="IMP.n=+this.value||10"></div></div>
+     <div class="wz-grid" style="margin-top:12px"><div class="span2"><label>Title</label><input value="${esc(I.title)}" oninput="IMP.title=this.value"></div><div><label>Number of questions</label><input type="number" min="3" max="100" value="${I.n}" oninput="IMP.n=+this.value||10"></div></div>
      <label style="margin-top:14px">Make a</label>
-     <div class="wz-chips"><button class="wz-chip${!I.exam?' on':''}" onclick="IMP.exam=false;IMP.n=10;impRender()">Quiz<small>About 10 questions, 1–3 points each</small></button><button class="wz-chip${I.exam?' on':''}" onclick="IMP.exam=true;IMP.n=30;impRender()">Exam<small>About 30 questions in sections, more points for writing</small></button></div>
+     <div class="wz-chips"><button class="wz-chip${!I.exam?' on':''}" onclick="IMP.exam=false;IMP.n=10;impRender()">Quiz<small>About 10 questions, 1–3 points each</small></button><button class="wz-chip${I.exam?' on':''}" onclick="IMP.exam=true;IMP.n=40;impRender()">Exam<small>About 40 questions in Tests I–VI: multiple choice to essay, covering every chapter</small></button></div>
      <label style="margin-top:14px">Question types</label>
      <div class="imp-types">${Object.entries(QT).map(([k,v])=>`<button class="imp-t${I.types.has(k)?' on':''}" onclick="IMP.types.has('${k}')?IMP.types.delete('${k}'):IMP.types.add('${k}');impRender()">${I.types.has(k)?'✓ ':''}${v}</button>`).join('')}</div>
      ${words<150?'<p class="small" style="color:var(--orange);margin:10px 0 0">That’s not much text. Select more pages for better questions.</p>':''}
@@ -3009,10 +3180,12 @@ function impMake(){
   try{const{qs,spare,stats}=QG.build(text,{n:I.n,types:I.types,exam:I.exam});
     if(!qs.length)throw new Error('Couldn’t find enough facts to ask about. Try more pages or other question types.');
     const c=cls();let title=I.title.trim()||'Quiz';if(I.exam)title=title.replace(/\s*[–-]\s*Quiz$/i,'')+(/exam$/i.test(title)?'':' – Exam');
-    const sec=I.exam?'Answer every question. Section A: multiple choice. Section B: true or false. Section C: fill in the blanks. Section D: matching. Section E: written answers – use full sentences.':'Answer every question. Show your work where needed.';
-    const q={id:uid(),title,subject:c?.subject||'',className:c?.name||'',instructions:sec,qs,spare,source:{name:I.name,pages:I.pages.length>1?`pages ${I.from}–${I.to}`:'',made:today()}};
+    const sec=I.exam?'Read the directions for each test carefully. Answer every question.':'Answer every question. Show your work where needed.';
+    const B=stats.bloom||{},nb=qs.length||1,hi=(B.Applying||0)+(B.Analyzing||0)+(B.Evaluating||0)+(B.Creating||0);
+    const cover=(stats.sections||[]).length>1?`Covers ${stats.sections.length} parts of the text · ${Math.round((B.Remembering||0)/nb*100)}% remembering, ${Math.round((B.Understanding||0)/nb*100)}% understanding, ${Math.round(hi/nb*100)}% applying and higher`:'';
+    const q={id:uid(),title,subject:c?.subject||'',className:c?.name||'',instructions:sec,parts:!!I.exam,qs,spare,source:{name:I.name,pages:I.pages.length>1?`pages ${I.from}–${I.to}`:'',made:today(),cover}};
     S.quizzes.unshift(q);S.sel.quiz=q.id;save();closeModal();lastView=null;go('quizzes');
-    toast(`Made ${qs.length} question${qs.length===1?'':'s'} from ${I.name}. Check each one before printing.`);
+    toast(qs.length<(+I.n||0)-1?`Made ${qs.length} good questions (you asked for ${I.n}) — this text only has enough material for that many. Add more pages or chapters for more.`:`Made ${qs.length} question${qs.length===1?'':'s'} from ${I.name}. Check each one before printing.`,6500);
   }catch(e){toast(e.message||'Could not make questions from this text')}
 }
 
@@ -4324,11 +4497,12 @@ async function puSend(){const P=window._pu,c=S.classes.find(x=>x.id===P.cid),s=c
   (puLog()[c.id]=puLog()[c.id]||{})[s.id]=today();save();P.sent++;P.i++;setTimeout(puStep,400)}
 
 /* ---------- student alerts: a notification once when a student needs attention ---------- */
-const ALERT_T={abs:'Absence limit',miss:'Missed tasks in a row',fail:'Below passing'};
+const ALERT_T={abs:'Absence limit',miss:'Missed tasks in a row',fail:'Below passing',inc:'INC deadline'};
 function alCfg(){return Object.assign({on:true,abs:true,miss:true,fail:true},S.alerts||{})}
-function alItems(){const out=[];const C=alCfg();S.classes.forEach(c=>{if(!c.students.length)return;const A=c.asg.slice().filter(a=>a.date?a.date<=today():true).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+function alItems(){const out=[];const C=alCfg();try{incList().forEach(x=>{if(!x.open||!x.e.due)return;const d=dleft(x.e.due);if(d<=30)out.push({k:x.c.id+'|'+x.s.id+'|inc'+(d<0?'L':''),t:'inc',c:x.c,s:x.s,why:d<0?'INC has lapsed':`INC deadline in ${d} day${d===1?'':'s'}`})})}catch(e){}S.classes.forEach(c=>{if(!c.students.length)return;const A=c.asg.slice().filter(a=>a.date?a.date<=today():true).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
   c.students.forEach(s=>{
-    if(C.abs){try{const x=absInfo(c,s);if(x.over&&!x.ok)out.push({k:c.id+'|'+s.id+'|abs',t:'abs',c,s,why:`${x.abs} absences — over the limit (${x.allowed})`});else if(x.near)out.push({k:c.id+'|'+s.id+'|absn',t:'abs',c,s,why:`${x.abs} absences — near the limit (${x.allowed})`})}catch(e){}}
+    if(C.abs&&c.college&&c.college.on){try{const r=apRow(c,s);if(r.over&&colCfg(c).fl[s.id]!=='DRP')out.push({k:c.id+'|'+s.id+'|cabs',t:'abs',c,s,why:`${r.hrs.toFixed(1)} class hours missed — over the limit (${r.lim.toFixed(1)})`})}catch(e){}}
+    else if(C.abs){try{const x=absInfo(c,s);if(x.over&&!x.ok)out.push({k:c.id+'|'+s.id+'|abs',t:'abs',c,s,why:`${x.abs} absences — over the limit (${x.allowed})`});else if(x.near)out.push({k:c.id+'|'+s.id+'|absn',t:'abs',c,s,why:`${x.abs} absences — near the limit (${x.allowed})`})}catch(e){}}
     if(C.miss){let run=0;for(let i=A.length-1;i>=0;i--){const v=String(c.scores[A[i].id]?.[s.id]??'').toUpperCase();if(v==='M')run++;else if(v===''||v==='EX')continue;else break}if(run>=3)out.push({k:c.id+'|'+s.id+'|miss',t:'miss',c,s,why:`missed the last ${run} tasks`})}
     if(C.fail){try{const p=predict(c,s);if(p&&p.status==='risk')out.push({k:c.id+'|'+s.id+'|fail',t:'fail',c,s,why:'below passing'+(p.cur!=null&&isFinite(p.cur)?' ('+fmtP(p.cur)+')':'')})}catch(e){}}
   })});return out}
@@ -4469,6 +4643,71 @@ function dcCopy(){const r=dcRes();const t='Teacher Desk '+TD_VERSION+' device ch
 const GUIDE_URL='https://github.com/S3v3n-JG/Godensio-Desk-Releases/blob/main/teacher/download/Teacher-Desk-User-Guide.pdf';
 function guideOpen(){if(window.GDAndroid||window.GDDesktop){location.href=GUIDE_URL;return}window.open(GUIDE_URL,'_blank','noopener')}
 function guideCardHTML(){return `<div class="card"><h2>📘 User guide</h2><p class="small muted" style="margin:0 0 8px">The full illustrated guide (80 pages): getting started, every screen, DepEd and college tools, sync, permissions and troubleshooting.</p><div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="guideOpen()">Open the user guide</button></div></div>`}
+/* ================= 2.9: college essentials — INC completions, attendance policy, grade submission, special exams ================= */
+const uniClasses=()=>S.classes.filter(c=>c.college&&c.college.on);
+const colFail=c=>GSYS[colCfg(c).sys][2]||'5.00';
+const addMonths=(ds,m)=>{const d=pd(ds||today());d.setMonth(d.getMonth()+m);return fd(d)};
+const dleft=ds=>Math.round((pd(ds)-pd(today()))/864e5);
+
+/* ---- INC & completions ---- */
+function incCfg(){return Object.assign({months:12},S.incCfg||{})}
+function incList(){const out=[];uniClasses().forEach(c=>{const C=colCfg(c);C.inc=C.inc||{};c.students.forEach(s=>{const fl=C.fl[s.id];const x=C.inc[s.id];if(fl==='INC'||(x&&x.done)){const e=C.inc[s.id]=C.inc[s.id]||{req:'',since:today(),due:addMonths(today(),incCfg().months)};out.push({c,s,e,open:fl==='INC'})}})});return out}
+function incUI(){const L=incList(),cfg=incCfg();const open=L.filter(x=>x.open),done=L.filter(x=>!x.open);
+  const row=x=>{const d=x.e.due?dleft(x.e.due):null,st=!x.open?`<span class="pill ok">Completed · ${esc(x.e.done.grade)}</span>`:d==null?'':d<0?`<span class="pill bad">Lapsed ${-d} day${d===-1?'':'s'} ago</span>`:d<=30?`<span class="pill warn">${d} day${d===1?'':'s'} left</span>`:`<span class="pill">Due ${esc(niceD(x.e.due))}</span>`;
+    return `<tr><td><b>${esc(x.s.name)}</b><br><small class="muted">${esc(colCfg(x.c).code||x.c.name)} · ${esc(colCfg(x.c).sem||'')}</small></td><td>${x.open?`<input value="${esc(x.e.req||'')}" placeholder="e.g. final paper, missed finals" oninput="incSet('${x.c.id}','${x.s.id}','req',this.value)">`:esc(x.e.req||'')}</td><td>${x.open?`<input type="date" value="${esc(x.e.due||'')}" onchange="incSet('${x.c.id}','${x.s.id}','due',this.value);incUI()">`:esc(niceD(x.e.done.date))}</td><td>${st}</td><td class="row" style="gap:4px;flex-wrap:wrap">${x.open?`<button class="btn sm pri" onclick="incDone('${x.c.id}','${x.s.id}')">Complete</button>${d!=null&&d<0?`<button class="btn sm" onclick="incLapse('${x.c.id}','${x.s.id}')">Record ${esc(colFail(x.c))}</button>`:''}<button class="btn sm" onclick="incMail('${x.c.id}','${x.s.id}')">✉️</button>`:''}<button class="btn sm" onclick="incForm('${x.c.id}','${x.s.id}','pdf')">Form</button></td></tr>`};
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">📌 INC & completions</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 8px">Every student marked <b>INC</b> in your college classes, with what they still owe and when the INC lapses. Mark a student INC in Grading (Status column).</p>
+  <div class="row" style="gap:8px;margin-bottom:8px"><label class="small">An INC lapses after <input type="number" min="1" max="36" value="${cfg.months}" style="width:64px" onchange="S.incCfg=Object.assign(incCfg(),{months:+this.value||12});save()"> months (your school’s rule; changes new INCs)</label></div>
+  ${open.length?`<div class="tblwrap"><table class="t inc-t"><thead><tr><th>Student</th><th>Requirement</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>${open.sort((a,b)=>(a.e.due||'').localeCompare(b.e.due||'')).map(row).join('')}</tbody></table></div>`:'<p class="muted">No open INC grades. 🎉</p>'}
+  ${done.length?`<h3 style="margin-top:14px">Completed</h3><div class="tblwrap"><table class="t inc-t"><tbody>${done.map(row).join('')}</tbody></table></div>`:''}
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px">${exportBtns('incl')}</div>`)}
+function incSet(cid,sid,k,v){const c=S.classes.find(x=>x.id===cid);const C=colCfg(c);C.inc=C.inc||{};(C.inc[sid]=C.inc[sid]||{since:today()})[k]=v;save()}
+function incDone(cid,sid){const c=S.classes.find(x=>x.id===cid),s=c.students.find(x=>x.id===sid),C=colCfg(c);const opts=C.sys==='pct'||!C.scale.length?'':`<datalist id="incG">${C.scale.map(([g])=>`<option value="${g}">`).join('')}<option value="${colFail(c)}"></datalist>`;
+  modal(`<div class="sheet-h"><i></i></div><h2>Complete ${esc(firstName(s.name))}’s INC</h2><p class="small muted">${esc(C.code||c.name)} · the completion grade replaces the INC on the grade sheet and report.</p>${opts}<div class="grid2"><div><label>Completion grade</label><input id="incGv" list="incG" placeholder="${esc((C.scale[0]||['1.00'])[0])}"></div><div><label>Date completed</label><input id="incGd" type="date" value="${today()}"></div></div>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" onclick="incUI()">Back</button><button class="btn pri" onclick="incSave('${cid}','${sid}')">Save</button></div>`)}
+function incSave(cid,sid){const g=document.getElementById('incGv').value.trim(),d=document.getElementById('incGd').value||today();if(!g){toast('Type the completion grade');return}const c=S.classes.find(x=>x.id===cid),C=colCfg(c);C.inc=C.inc||{};(C.inc[sid]=C.inc[sid]||{}).done={grade:g,date:d};C.over=C.over||{};C.over[sid]=g;C.fl[sid]='';save();toast('INC completed');incUI()}
+function incLapse(cid,sid){const c=S.classes.find(x=>x.id===cid),C=colCfg(c),f=colFail(c);confirmBox(`Record ${f} for this lapsed INC?`,()=>{C.inc[sid].done={grade:f,date:today(),lapsed:1};C.over=C.over||{};C.over[sid]=f;C.fl[sid]='';save();incUI()},'Record '+f)}
+function incMail(cid,sid){const c=S.classes.find(x=>x.id===cid),s=c.students.find(x=>x.id===sid),C=colCfg(c),e=C.inc[sid]||{};emailTo(s.email||'',`Your INC in ${C.code||c.name}`,`Good day, ${firstName(s.name)}.\n\nThis is a reminder about your Incomplete (INC) grade in ${C.code?C.code+' – ':''}${c.subject||c.name} (${C.sem||''} ${C.ay||''}).\n\nStill to submit: ${e.req||'(see me)'}\nDeadline: ${e.due?niceD(e.due):'(see me)'}\n\nAfter the deadline, the INC lapses under the school’s rules. Please see me during consultation hours if you have questions.\n\n${S.teacher||''}`)}
+function incForm(cid,sid,kind){const c=S.classes.find(x=>x.id===cid),s=c.students.find(x=>x.id===sid),C=colCfg(c),e=(C.inc||{})[sid]||{},SG=S.sign||{};
+  out(kind,'Completion form – '+s.name,[{t:'title',x:'Completion of Incomplete Grade'},{t:'p',x:(S.school||'')+(C.sem?' · '+C.sem:'')+(C.ay?' · AY '+C.ay:'')},
+   {t:'table',rows:[['Student',s.name],['Student number',s.sid||''],['Program & year',s.prog||C.course||''],['Subject',(C.code?C.code+' – ':'')+(c.subject||c.name)],['Units',String(C.units||'')],['Grade received','INC'+(e.since?' (given '+niceD(e.since)+')':'')],['Requirement to complete',e.req||''],['Deadline',e.due?niceD(e.due):''],['Completion grade',e.done?e.done.grade:'________'],['Date completed',e.done?niceD(e.done.date):'________']]},
+   {t:'gap',h:10},{t:'sig',items:[(S.teacher||'')+' · Instructor',(SG.chair||'')+' · Program Chair / Dean',(SG.registrar||'')+' · Registrar']}])}
+
+/* ---- attendance policy for college classes: contact hours, lates, the absence limit ---- */
+function apCfg(c){const C=colCfg(c);C.ap=Object.assign({hrs:+(C.units||3)>=3?1.5:1,total:Math.round(18*(+C.units||3)),pct:20,lates:3,on:true},C.ap||{});return C.ap}
+function apRow(c,s){const P=apCfg(c);let A=0,L=0,E=0;Object.values(c.att||{}).forEach(d=>{const v=d&&d[s.id];if(v==='A')A++;else if(v==='L')L++;else if(v==='E')E++});const eqA=A+(P.lates>0?Math.floor(L/P.lates):0);const hrs=eqA*P.hrs,lim=P.total*P.pct/100;return{A,L,E,eqA,hrs,lim,over:hrs>lim+1e-9,near:hrs>=lim*.75&&hrs<=lim}}
+function apUI(){const c=cls();if(!c||!(c.college&&c.college.on)){toast('Open a college class first');return}const P=apCfg(c),C=colCfg(c);const R=c.students.map(s=>({s,r:apRow(c,s)})).sort((a,b)=>b.r.hrs-a.r.hrs);
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">🕘 Attendance policy · ${esc(C.code||c.name)}</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 8px">Absences counted in class hours, the way most college handbooks state the rule (for example, absences over 20% of the total hours of the course).</p>
+  <div class="grid2">${fld('Hours per meeting',P.hrs,`apCfg(cls()).hrs=+this.value||1;save();apUI()`,{type:'number'})}${fld('Total hours this term',P.total,`apCfg(cls()).total=+this.value||54;save();apUI()`,{type:'number'})}${fld('Absence limit (% of total hours)',P.pct,`apCfg(cls()).pct=+this.value||20;save();apUI()`,{type:'number'})}${fld('Lates that count as 1 absence (0 = none)',P.lates,`apCfg(cls()).lates=Math.max(0,+this.value||0);save();apUI()`,{type:'number'})}</div>
+  <p class="small" style="margin:8px 0">Limit: <b>${(P.total*P.pct/100).toFixed(1)} hours</b> = ${Math.floor(P.total*P.pct/100/P.hrs)} absences of ${P.hrs} h.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Student</th><th>Absent</th><th>Late</th><th>Excused</th><th>Hours missed</th><th>Status</th><th></th></tr></thead><tbody>${R.map(({s,r})=>`<tr><td>${esc(s.name)}</td><td>${r.A}</td><td>${r.L}</td><td>${r.E}</td><td>${r.hrs.toFixed(1)} / ${r.lim.toFixed(1)}</td><td>${r.over?'<span class="pill bad">Over the limit</span>':r.near?'<span class="pill warn">Near the limit</span>':'<span class="pill ok">OK</span>'}</td><td>${r.over&&C.fl[s.id]!=='DRP'?`<button class="btn sm" onclick="colCfg(cls()).fl['${s.id}']='DRP';save();apUI();toast('Marked DRP on the grade sheet')">Mark DRP</button>`:C.fl[s.id]==='DRP'?'<small class="muted">DRP</small>':''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px">${exportBtns('apl')}</div>`)}
+
+/* ---- grade submission: each class and grading period, from encoding to the registrar ---- */
+const SUB_ST=[['','Not started'],['enc','Encoding'],['chk','Checked'],['sub','Submitted'],['ok','Approved']];
+function subUI(){const L=uniClasses();if(!L.length){toast('Set up a college class first');return}
+  const cell=(c,i)=>{const C=colCfg(c);C.sub=C.sub||{};const x=C.sub[i]||{},d=x.due?dleft(x.due):null,late=d!=null&&d<0&&!['sub','ok'].includes(x.st);
+    return `<td class="${late?'sub-late':''}"><select onchange="subSet('${c.id}',${i},'st',this.value)">${SUB_ST.map(([k,v])=>`<option value="${k}"${(x.st||'')===k?' selected':''}>${v}</option>`).join('')}</select><input type="date" value="${esc(x.due||'')}" title="Deadline" onchange="subSet('${c.id}',${i},'due',this.value)">${late?`<small style="color:var(--red)">${-d} day${d===-1?'':'s'} late</small>`:d!=null&&d>=0&&!['sub','ok'].includes(x.st)?`<small class="muted">${d} day${d===1?'':'s'} left</small>`:x.date?`<small class="muted">${esc(niceD(x.date))}</small>`:''}</td>`};
+  const maxP=Math.max(...L.map(c=>colCfg(c).periods.length));
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">📤 Grade submission</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 8px">Where each class’s grades are, period by period. Set the registrar’s deadlines and you’ll get a reminder the day before; late ones turn red.</p>
+  <div class="tblwrap"><table class="t sub-t"><thead><tr><th>Class</th>${Array.from({length:maxP},(_,i)=>`<th>${esc((colCfg(L[0]).periods[i]||{n:'Period '+(i+1)}).n)}</th>`).join('')}</tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(colCfg(c).code||c.name)}</b><br><small class="muted">${esc(c.name)}</small></td>${colCfg(c).periods.map((p,i)=>cell(c,i)).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px">${exportBtns('subl')}</div>`)}
+function subSet(cid,i,k,v){const c=S.classes.find(x=>x.id===cid),C=colCfg(c);C.sub=C.sub||{};const x=C.sub[i]=C.sub[i]||{};x[k]=v;if(k==='st'&&(v==='sub'||v==='ok')&&!x.date)x.date=today();save();try{remSync()}catch(e){}subUI()}
+
+/* ---- special and make-up exams ---- */
+function mkUI(){const c=cls();if(!c){toast('Open a class first');return}const C=colCfg(c);C.mk=C.mk||[];
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">📝 Special & make-up exams · ${esc(C.code||c.name)}</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 8px">Requests to take a missed exam: the reason, whether it’s approved, when it is, and the score.</p>
+  ${C.mk.length?`<div class="tblwrap"><table class="t"><thead><tr><th>Student</th><th>Exam</th><th>Reason</th><th>Approved</th><th>Schedule</th><th>Score</th><th></th></tr></thead><tbody>${C.mk.map((m,i)=>`<tr><td>${esc((c.students.find(s=>s.id===m.sid)||{name:'—'}).name)}</td><td>${esc(m.exam)}</td><td><input value="${esc(m.why||'')}" oninput="colCfg(cls()).mk[${i}].why=this.value;save()"></td><td><select onchange="colCfg(cls()).mk[${i}].ok=this.value;save()">${[['','Pending'],['y','Approved'],['n','Not approved']].map(([k,v])=>`<option value="${k}"${(m.ok||'')===k?' selected':''}>${v}</option>`).join('')}</select></td><td><input type="date" value="${esc(m.on||'')}" onchange="colCfg(cls()).mk[${i}].on=this.value;save()"></td><td><input value="${esc(m.score||'')}" style="width:70px" oninput="colCfg(cls()).mk[${i}].score=this.value;save()"></td><td><button class="btn sm" onclick="colCfg(cls()).mk.splice(${i},1);save();mkUI()">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No requests yet.</p>'}
+  <div class="grid2" style="margin-top:10px"><div><label>Student</label><select id="mkS">${c.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div><label>Exam</label><select id="mkE">${C.periods.map(p=>`<option>${esc(p.n)} exam</option>`).join('')}<option>Quiz</option><option>Other</option></select></div></div>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px">${C.mk.length?exportBtns('mkl'):''}<button class="btn pri" onclick="colCfg(cls()).mk.push({sid:document.getElementById('mkS').value,exam:document.getElementById('mkE').value,asked:today()});save();mkUI()">+ Add request</button></div>`)}
+DOCS.incl=()=>{const L=incList();return{title:'INC and completions',blocks:[{t:'title',x:'Incomplete (INC) grades and completions'},{t:'p',x:(S.teacher||'')+(S.school?' · '+S.school:'')+' · as of '+niceD(today())},{t:'table',rows:[['Student','Student no.','Subject','Requirement','Deadline','Status'],...L.map(x=>[x.s.name,x.s.sid||'',colCfg(x.c).code||x.c.name,x.e.req||'',x.e.due?niceD(x.e.due):'',x.open?(x.e.due&&dleft(x.e.due)<0?'Lapsed':'Open'):'Completed: '+x.e.done.grade])]}]}};
+DOCS.apl=()=>{const c=cls(),C=colCfg(c),P=apCfg(c);return{title:'Attendance – '+(C.code||c.name),blocks:[{t:'title',x:'Attendance record (class hours)'},{t:'p',x:(C.code?C.code+' – ':'')+(c.subject||c.name)+(C.sem?' · '+C.sem:'')+(C.ay?' · AY '+C.ay:'')},{t:'p',x:`${P.hrs} h per meeting · ${P.total} h in the term · limit ${P.pct}% (${(P.total*P.pct/100).toFixed(1)} h)`+(P.lates?` · ${P.lates} lates = 1 absence`:'')},{t:'table',rows:[['Student','Absent','Late','Excused','Hours missed','Status'],...c.students.map(s=>{const r=apRow(c,s);return[s.name,String(r.A),String(r.L),String(r.E),r.hrs.toFixed(1),r.over?'Over the limit':r.near?'Near the limit':'OK']})]},{t:'gap',h:10},{t:'sig',items:[(S.teacher||'')+' · Instructor']}]}};
+DOCS.subl=()=>{const L=uniClasses();return{title:'Grade submission status',blocks:[{t:'title',x:'Grade submission status'},{t:'p',x:(S.teacher||'')+' · as of '+niceD(today())},{t:'table',rows:[['Class','Period','Status','Deadline','Date'],...L.flatMap(c=>{const C=colCfg(c);return C.periods.map((p,i)=>{const x=(C.sub||{})[i]||{};return[(C.code||c.name),p.n,(SUB_ST.find(z=>z[0]===(x.st||''))||SUB_ST[0])[1],x.due?niceD(x.due):'',x.date?niceD(x.date):'']})})]}]}};
+DOCS.mkl=()=>{const c=cls(),C=colCfg(c);return{title:'Special exams – '+(C.code||c.name),blocks:[{t:'title',x:'Special and make-up examinations'},{t:'p',x:(C.code?C.code+' – ':'')+(c.subject||c.name)},{t:'table',rows:[['Student','Exam','Reason','Approved','Schedule','Score'],...(C.mk||[]).map(m=>[(c.students.find(s=>s.id===m.sid)||{name:''}).name,m.exam,m.why||'',m.ok==='y'?'Yes':m.ok==='n'?'No':'Pending',m.on?niceD(m.on):'',m.score||''])]},{t:'gap',h:10},{t:'sig',items:[(S.teacher||'')+' · Instructor',((S.sign||{}).chair||'')+' · Program Chair / Dean']}]}};
+
 
 /* ================= 2.4.0: student photos & call-on, test sets & answer sheets, sheet scanning, paper item analysis, consolidation, similarity pre-check, restore preview, read-only view ================= */
 /* ---------- student photos ---------- */
@@ -4818,8 +5057,8 @@ function colCfg(c){if(!c.college)c.college={on:isUni(),units:3,code:'',sys:'ph5'
 function colPeriod(c,a){const P=c.college.periods;if(a.period!=null&&P[a.period])return a.period;const d=a.date||'';for(let i=0;i<P.length-1;i++)if(P[i].end&&d<=P[i].end)return i;return P.length-1}
 function colPct(c,sid,p){const ws=c.cats.map(cat=>{const A=c.asg.filter(a=>a.cat===cat.id&&colPeriod(c,a)===p);let g=0,m=0;A.forEach(a=>{const v=cellVal(c.scores[a.id]?.[sid]);if(!v||v.ex)return;g+=v.pts;m+=+a.max||0});return m?[g/m*100,+cat.weight||0]:null}).filter(Boolean);const tw=ws.reduce((t,x)=>t+x[1],0);return tw?ws.reduce((t,x)=>t+x[0]*x[1],0)/tw:null}
 function colEq(c,pct){if(pct==null)return'';const C=c.college,r=Math.round(pct*100)/100;if(C.sys==='pct')return r.toFixed(2);if(C.sys==='pf')return r>=C.pass-1e-9?'P':'F';for(const[g,lo]of C.scale)if(r>=lo-1e-9)return g;return GSYS[C.sys][2]}
-function colRow(c,s){const C=colCfg(c),P=C.periods.map((p,i)=>colPct(c,s.id,i));let tw=0,t=0;P.forEach((v,i)=>{if(v!=null){t+=v*(+C.periods[i].w||0);tw+=+C.periods[i].w||0}});const fin=tw?t/tw:null;const fl=C.fl[s.id]||'';const eq=fl?fl:colEq(c,fin);
- return{P,fin,eq,rem:fl==='INC'?'Incomplete':fl==='DRP'?'Dropped':fl==='UW'?'Unofficially withdrawn':fin==null?'':fin>=C.pass-1e-9?'Passed':'Failed'}}
+function colRow(c,s){const C=colCfg(c),P=C.periods.map((p,i)=>colPct(c,s.id,i));let tw=0,t=0;P.forEach((v,i)=>{if(v!=null){t+=v*(+C.periods[i].w||0);tw+=+C.periods[i].w||0}});const fin=tw?t/tw:null;const fl=C.fl[s.id]||'';const ov=(C.over||{})[s.id];const eq=fl?fl:ov||colEq(c,fin);
+ return{P,fin,eq,rem:fl==='INC'?'Incomplete':fl==='DRP'?'Dropped':fl==='UW'?'Unofficially withdrawn':ov?(ov===colFail(c)?'Failed (INC lapsed)':'Passed (INC completed)'):fin==null?'':fin>=C.pass-1e-9?'Passed':'Failed'}}
 const gpaOf=(sys,eq)=>sys==='letter'?LETTER_PTS[eq]:sys==='pct'?parseFloat(eq):parseFloat(eq);
 const FL_OPTS=[['','— Graded'],['INC','INC · Incomplete'],['DRP','DRP · Dropped'],['UW','UW · Unofficially withdrawn']];
 function colUI(){const c=cls(),C=colCfg(c);const R=c.students.map(s=>({s,r:colRow(c,s)}));
@@ -5036,7 +5275,7 @@ function facOut(kind){const F=S.fac,B=v=>({v,b:1});const L=[['Term','Code','Cour
  if(kind==='xlsx'){deliver(makeXlsx([{name:'Teaching load',rows:[L[0].map(B),...L.slice(1)]},{name:'Consultations',rows:[Cn[0].map(B),...Cn.slice(1)]},{name:'Outputs',rows:[O[0].map(B),...O.slice(1)]}]),'Faculty records.xlsx',false);return}
  out('word','Faculty portfolio',[{t:'title',x:'FACULTY PORTFOLIO'},{t:'meta',items:[['Name',S.teacher||''],['Institution',S.school||''],['Date',today()]]},{t:'h3',x:'Teaching load ('+F.load.reduce((a,x)=>a+(+x.units||0),0)+' units)'},{t:'table',rows:L},{t:'h3',x:'Research and other outputs'},{t:'table',rows:O},{t:'h3',x:'Consultation hours ('+F.cons.length+')'},{t:'table',rows:Cn}])}
 /* ---------- the Faculty hub ---------- */
-function vUni(){const c=cls();const C=c&&c.college;const tools=[['🎓','Grading','Periods, 1.00–5.00 / 4.0 / letter / pass-fail, grade sheets, GWA','colUI()'],['🎯','Outcomes (OBE)','Course & program outcomes, assessment map, attainment report','obeUI()'],['📚','Thesis advising','Stages, chapters, consultations, approval sheets',"go('thesis')"],['🧑‍⚖️','Defense rating','Panel rates on phones; consolidated rating sheets',"go('thesis')"],['💬','Seminar tools','Participation per session, peer evaluation','semUI()'],['🔬','Research tools','APA 7 references, literature matrix, statistics',"go('research')"],['🗂️','Faculty records','Teaching load, consultation hours, research outputs',"go('faculty')"],['💬','Consultation log','Log student consultations; export for faculty evaluation',"S.sel.fTab='cons';go('faculty')"],['⭐','Student evaluation','Students rate your teaching anonymously on their phones','evalUI()'],['🧩','Combined section','Same students in several of your courses: grades, GWA, Dean’s list, reports, comments',"go('combo')"],['📑','Semester consolidation','All your classes’ final grades, pass rates, INC and DRP in one report','consolUI()'],['🔍','Similarity pre-check','Compare a paper with drafts and other papers for matching passages','simUI()']];
+function vUni(){const c=cls();const C=c&&c.college;const tools=[['🎓','Grading','Periods, 1.00–5.00 / 4.0 / letter / pass-fail, grade sheets, GWA','colUI()'],['🎯','Outcomes (OBE)','Course & program outcomes, assessment map, attainment report','obeUI()'],['📚','Thesis advising','Stages, chapters, consultations, approval sheets',"go('thesis')"],['🧑‍⚖️','Defense rating','Panel rates on phones; consolidated rating sheets',"go('thesis')"],['💬','Seminar tools','Participation per session, peer evaluation','semUI()'],['🔬','Research tools','APA 7 references, literature matrix, statistics',"go('research')"],['🗂️','Faculty records','Teaching load, consultation hours, research outputs',"go('faculty')"],['💬','Consultation log','Log student consultations; export for faculty evaluation',"S.sel.fTab='cons';go('faculty')"],['⭐','Student evaluation','Students rate your teaching anonymously on their phones','evalUI()'],['🧩','Combined section','Same students in several of your courses: grades, GWA, Dean’s list, reports, comments',"go('combo')"],['📑','Semester consolidation','All your classes’ final grades, pass rates, INC and DRP in one report','consolUI()'],['🔍','Similarity pre-check','Compare a paper with drafts and other papers for matching passages','simUI()'],['📌','INC & completions','Open INC grades, requirements, deadlines, completion forms','incUI()'],['🕘','Attendance policy','Absences in class hours, lates rule, who is over the limit','apUI()'],['📤','Grade submission','Each class and period, from encoding to the registrar, with deadlines','subUI()'],['📝','Special exams','Make-up exam requests, approvals, schedules and scores','mkUI()']];
  return `<div class="head"><h1>${lvl()==='grad'?'Graduate school':'Faculty'} <span class="muted small serif">${esc(c?c.name:'')}</span></h1></div>
  ${c&&(!C||!C.on)?`<div class="card bk-h"><b>This class isn’t set up as a college class yet.</b><span class="small">Turn it on to use periods and the 1.00–5.00 (or other) grading system.</span><button class="btn pri" onclick="colUI()">Set up grading</button></div>`:''}
  <div class="uni-g">${tools.map(([i,n,d,on])=>`<button class="uni-t" onclick="${on}"><span>${i}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
@@ -5944,6 +6183,7 @@ function remList(){const R=remCfg(),out=[],now=Date.now(),tt=TT(),hm=t=>{const[a
     const tm=new Date(d);tm.setDate(tm.getDate()+1);const tds=fd(tm);
     if(R.evt)dayItems(tds).filter(x=>x.k==='evt'||x.k==='hol'||x.k==='term').forEach(x=>out.push({id:'evt-'+tds+'-'+x.t,at:at(R.time||'18:00'),title:'Tomorrow: '+x.t,body:tm.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}),go:'calendar'}));
     if(R.due)S.classes.forEach(c=>c.asg.filter(a=>a.date===tds).forEach(a=>out.push({id:'due-'+a.id,at:at(R.time||'18:00'),title:'Due tomorrow: '+a.name,body:c.name,go:'grades',cls:c.id})));
+    if(R.due)uniClasses().forEach(c=>{const C=colCfg(c);Object.entries(C.sub||{}).forEach(([i,x])=>{if(x.due===tds&&!['sub','ok'].includes(x.st))out.push({id:'sub-'+c.id+'-'+i,at:at(R.time||'18:00'),title:'Grades due tomorrow: '+(C.code||c.name),body:(C.periods[i]||{n:''}).n+' grades to the registrar',go:'uni',cls:c.id})})});
     if(R.week&&d.getDay()===5)out.push({id:'week-'+ds,at:at('15:30'),title:'Weekly progress',body:'Send families this week’s progress from Parent Messages',go:'messages'})}
   return out.filter(x=>x.at>now-60000).sort((a,b)=>a.at-b.at)}
 let remTimer=null,remSent={};

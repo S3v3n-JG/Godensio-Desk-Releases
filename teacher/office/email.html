@@ -1285,7 +1285,7 @@ window.GDMailCore = (function () {
 const HOSTMAIL = (() => { for (const w of [window, window.parent, window.top]) { try { if (w && w.GODesktop && w.GODesktop.mail) return w.GODesktop.mail; } catch (e) { } } return null; })();   // in a tab or inside Office: the app's mail bridge from the page around it
 const MAIL = HOSTMAIL || window.GDMailDev || (window.GodensioAndroid && window.GodensioAndroid.sockOpen && window.GDMailCore && GDMailCore.android()) || null;
 const DEMO = !MAIL;
-const EMBED = /[?&]embed=1/.test(location.search) || (window.self !== window.top && /[?&]in=office/.test(location.search));
+const EMBED = /[?&#]embed=1/.test(location.search + location.hash) || (window.self !== window.top && /[?&#]in=office/.test(location.search + location.hash));
 if (EMBED) document.documentElement.classList.add('em-embed');
 const IC = {
   inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
@@ -3874,7 +3874,7 @@ const GDSync = window.GDSync = (() => {
 })();
 /* ---------------- the chat bubble: Chat Desk from every page, bottom right ---------------- */
 (function chatBubble() {
-  if (APP === 'chat' || /[?&]embed=1/.test(location.search)) return;   // inside Chat Desk itself, or a page shown inside another
+  if (APP === 'chat' || /[?&#]embed=1/.test(location.search + location.hash)) return;   // inside Chat Desk itself, or a page shown inside another
   const HIDE = 'gd-chat-bubble-off', live = () => { try { return localStorage.getItem(HIDE) !== '1'; } catch (e) { return true; } };
   // the Godensio mark (dial and needle) inside a speech bubble
   const ICON = `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><linearGradient id="gdcbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2027"/><stop offset="1" stop-color="#101217"/></linearGradient></defs>
