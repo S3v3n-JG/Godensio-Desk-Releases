@@ -1,14 +1,14 @@
 {
- "version": "2.4.3",
+ "version": "2.5.0",
  "notes": [
+  "Livelier home tiles: two at a time slide up, each tile cycles through several live facts (absences, top student, to grade, holidays, school days left…), numbers count up, icons and shine move",
+  "Attendance: Email absent replaces Text absent (one email each or all at once; Text instead is still there)",
   "Lighter: about 4× less memory for undo, 12× less storage for version history, faster saves, and decorative animation pauses when you are not using the app",
   "Phones: the page no longer slides sideways; the bottom tabs are even, with labels centred; the top bar fits (Style and Light/Dark are in Settings → Appearance on small phones)",
   "Legends for codes: INC, DRP and UW in college grading now say what they mean; also observed values (AO, SO, RO, NO), COI/NCOI, seminar participation 0–3, and the Excel exports",
   "Test sets A–D and bubble answer sheets with each student's name and set",
   "Scan answer sheets with the camera: scores go to the gradebook, with blank and double marks flagged",
   "Item analysis for paper tests: difficulty, discrimination, distractors, reteach list",
-  "Student photos, and Call on someone from the seat plan (skips absent students)",
-  "Semester consolidation: all classes' pass rates, INC and DRP in one report",
-  "Similarity pre-check: compare a paper with drafts and other papers"
+  "Student photos, and Call on someone from the seat plan (skips absent students)"
  ]
 }
