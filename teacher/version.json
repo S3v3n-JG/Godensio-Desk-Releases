@@ -1,15 +1,16 @@
 {
- "version": "2.7.2",
+ "version": "2.8.0",
  "notes": [
+  "Weekly parent updates: email every parent their child’s progress page as an attachment, one by one, and see who was sent what",
+  "Student alerts: a notification when a student reaches the absence limit, misses 3 tasks in a row, or falls below passing — tap it to see who",
+  "Sync between devices: keep your tablet and computer in step through one file in Google Drive, iCloud Drive or OneDrive",
+  "Device check (Settings › Device permissions): try notifications, sound, on-time reminders, camera, email attachments, location and contacts on this device",
+  "Windows: Settings shows the “keep running by the clock” and “start with Windows” options",
   "Livelier home tiles at a calmer pace: several tiles flip at once on their own rhythm, with a gentle wave across all of them about once a minute",
   "Settings › Device permissions: see and allow notifications, alert sounds, camera, microphone, location, email and files in one place (Android, Mac, Windows and browsers), with a one-time “Allow all” prompt",
   "Reminders ring with sound and vibration and arrive on time (Android “Alarms & reminders”); desktop reminders show as Mac/Windows notifications",
   "Email any report as a PDF attachment, and email a parent’s progress page as an attachment — Gmail/Outlook on Android, Apple Mail on Mac, Outlook on Windows",
   "Parent emails with BCC open correctly in every Android mail app; pick a parent’s email or number from Contacts",
-  "Take a photo with the camera when adding student photos or scanning answer sheets on Android",
-  "QR check-in can confirm students are in the room using location (never saved)",
-  "Home tiles: choosing Live now always animates them, even when Reduce motion is on in Accessibility; Settings shows whether the tiles are really moving",
-  "Combine subjects: if you teach one section several subjects, see final grades and the general average (or GWA), awards, report cards and one comment per learner across all of them",
-  "Livelier home tiles: two at a time slide up, each tile cycles through several live facts (absences, top student, to grade, holidays, school days left…), numbers count up, icons and shine move"
+  "Take a photo with the camera when adding student photos or scanning answer sheets on Android"
  ]
 }

@@ -1497,6 +1497,14 @@ html[data-theme=dark] .pm-chip.ok{background:#173d33;color:#8fe0c4}html[data-the
 .at-stats .at-geo{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.at-stats .at-geo input{width:18px;height:18px;margin:0;flex:none}
 @media (max-width:440px){.pm-row{flex-wrap:wrap}.pm-act{flex-direction:row;width:100%;justify-content:flex-end;padding-left:40px}}
 </style>
+<style>
+.pu-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.pu-row{display:flex;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);cursor:pointer}.pu-row:first-child{border-top:0}
+.pu-row input{width:18px;height:18px;flex:none;margin:0}.pu-row span{flex:1;min-width:0}.pu-row b{display:block}.pu-row small{display:block;color:var(--soft);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pu-row em{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap}.pu-row.off{opacity:.55;cursor:default}
+.pu-step{padding:14px;border:1px solid var(--line);border-radius:12px;margin:6px 0 10px}.pu-step b{display:block;font-size:18px}.pu-step small{color:var(--soft)}
+.pu-bar{height:6px;border-radius:9px;background:rgba(127,127,127,.18);overflow:hidden;margin-bottom:10px}.pu-bar i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .3s}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Godensio Teacher Desk is starting">
@@ -1581,7 +1589,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.7.2';
+const TD_VERSION='2.8.0';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1653,7 +1661,7 @@ let saveT,lastJSON=null,lsFull=false;const UNDO=[],REDO=[];let undoing=false;
 const stateJSON=()=>{const o=Object.assign({},S);delete o.sel;delete o.view;delete o._t;return JSON.stringify(o)};
 function save(){clearTimeout(saveT);saveT=setTimeout(persist,250);if(window._NL&&_NL.key)_NL.seal()}
 function persist(){if(window.TD_DEMO){const j=stateJSON();if(j!==lastJSON&&lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>30)UNDO.shift();REDO.length=0}undoing=false;lastJSON=j;const u=document.getElementById('undoBtn');if(u)u.disabled=!UNDO.length;return}setTimeout(()=>{try{remSync()}catch(e){}},50);
-  const j=stateJSON();if(j===lastJSON)return;
+  const j=stateJSON();if(j===lastJSON)return;sySoon();
   if(lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>60)UNDO.shift();{let tb=0;for(let i=UNDO.length-1;i>=0;i--){tb+=zLen(UNDO[i]);if(tb>10e6){UNDO.splice(0,i+1);break}}}REDO.length=0;undoSqueeze()}
   undoing=false;lastJSON=j;S._t=Date.now();if(window._syncT){S._t=window._syncT;window._syncT=0}else setTimeout(()=>{try{syncAfterSave()}catch(e){}},0);
   const full=j.length>2?j.slice(0,-1)+',"_t":'+(+S._t||0)+',"sel":'+JSON.stringify(S.sel||{})+',"view":'+JSON.stringify(S.view||null)+'}':JSON.stringify(S);
@@ -4216,7 +4224,7 @@ function permRowsHTML(o){return PERM_L.map(([k,ic,t,d])=>{const x=o[k]||{s:'na'}
 function permDraw(){document.querySelectorAll('.pm-rows').forEach(el=>{el.innerHTML=PERM.st?permRowsHTML(PERM.st):'<p class="small muted">Checking…</p>'});const a=document.getElementById('pmAll');if(a&&PERM.st)a.style.display=Object.values(PERM.st).some(x=>x.s==='prompt')?'':'none'}
 function permRefresh(){if(!document.querySelector('.pm-rows'))return;permStatus().then(permDraw).catch(()=>{})}
 const permWhere=()=>({android:'your phone or tablet',desktop:window.GDDesktop&&GDDesktop.platform==='darwin'?'this Mac':'this PC',web:'this browser'})[permKind()];
-function permCardHTML(){setTimeout(permRefresh,0);return `<div class="card"><h2>🔐 Device permissions</h2><p class="small muted" style="margin:0 0 6px">What Teacher Desk may use on ${permWhere()}. Nothing is shared; each one is only used for the job shown.</p><div class="pm-rows">${PERM.st?permRowsHTML(PERM.st):'<p class="small muted">Checking…</p>'}</div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" onclick="permRefresh()">Check again</button><button class="btn pri" id="pmAll" onclick="permAll()">Allow all</button></div></div>`}
+function permCardHTML(){setTimeout(permRefresh,0);return `<div class="card"><h2>🔐 Device permissions</h2><p class="small muted" style="margin:0 0 6px">What Teacher Desk may use on ${permWhere()}. Nothing is shared; each one is only used for the job shown.</p><div class="pm-rows">${PERM.st?permRowsHTML(PERM.st):'<p class="small muted">Checking…</p>'}</div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" onclick="deviceCheck()">🧪 Device check</button><button class="btn" onclick="permRefresh()">Check again</button><button class="btn pri" id="pmAll" onclick="permAll()">Allow all</button></div></div>`}
 function permSheet(){modal(`<div class="sheet-h"><i></i></div><h2>🔐 Let Teacher Desk work fully</h2><p class="small muted" style="margin:0 0 8px">So reminders can ring, photos and answer sheets can be scanned, check-in can confirm the room, and emails open with files attached. You can change these any time in Settings › Device permissions.</p><div class="pm-rows"><p class="small muted">Checking…</p></div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" onclick="closeModal()">Later</button><button class="btn pri" id="pmAll" onclick="permAll()">Allow all</button></div>`);permRefresh()}
 function permFirst(){try{if(localStorage.getItem('td-perm1')||window.TD_DEMO||window.PLAYMODE||!S.setup||/#(join|view|parent)/.test(location.hash))return;if(document.getElementById('modal')?.classList.contains('on'))return;localStorage.setItem('td-perm1','1');permSheet()}catch(e){}}
 async function permAndroid(key){return new Promise(r=>{let done=false;window.tdPermDone=()=>{if(!done){done=true;r()}};try{GDAndroid.ask(key)}catch(e){done=true;r()}setTimeout(()=>{if(!done){done=true;r()}},90000)})}
@@ -4274,6 +4282,171 @@ async function pickInto(btn,key,kind){const inp=btn.parentElement.querySelector(
   if(window.GDAndroid&&GDAndroid.pickContact){v=await new Promise(r=>{window.tdPicked=x=>r(x&&x.value||'');try{GDAndroid.pickContact(kind)}catch(e){r('')}});}
   else{try{const L=await navigator.contacts.select([kind==='email'?'email':'tel'],{multiple:false});v=((L[0]||{})[kind==='email'?'email':'tel']||[])[0]||''}catch(e){}}
   if(v&&inp){inp.value=v;stuSet(key,v);toast('Added from contacts')}}
+
+/* ================= 2.8.0: weekly parent updates · student alerts · sync between devices · device check ================= */
+
+/* ---------- weekly parent updates: each parent gets their own email with the progress page attached ---------- */
+const puEmail=s=>s.pemail||s.email||'';
+const puLog=()=>S.pupd=S.pupd||{};
+function puTpl(){return getObj('tpl',S.sel.puTpl)||S.tpls.find(t=>t.id==='t6')||S.tpls.find(t=>!t.sms)||S.tpls[0]}
+function parentUpdates(){const c=cls();if(!c||!c.students.length){toast('Add students first');return}const tp=puTpl();const log=(puLog()[c.id]=puLog()[c.id]||{});const wk=fd(new Date(Date.now()-6*864e5));
+  const L=c.students.slice().sort((a,b)=>lastFirst(a.name).localeCompare(lastFirst(b.name)));const ok=L.filter(s=>puEmail(s));
+  window._pu={cid:c.id,pick:new Set(ok.filter(s=>!(log[s.id]&&log[s.id]>=wk)).map(s=>s.id))};
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">📬 Weekly parent updates</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 10px">Each parent gets their own email with their child’s progress page attached (grades, recent work, missing work and attendance). You’ll press Send in your email app for each one.</p>
+  <div class="grid2"><div><label>Message</label><select onchange="S.sel.puTpl=this.value;save();parentUpdates()">${S.tpls.filter(t=>!t.sms).map(t=>`<option value="${t.id}"${t.id===tp.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
+   <div><label>Class</label><select onchange="S.active=this.value;save();parentUpdates()">${S.classes.map(x=>`<option value="${x.id}"${x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
+  <div class="row" style="margin:10px 0 6px;gap:8px"><b style="flex:1"><span id="puN">${window._pu.pick.size}</span> of ${ok.length} parents</b><button class="btn sm" onclick="puAll(true)">All</button><button class="btn sm" onclick="puAll(false)">None</button></div>
+  <div class="pu-list">${L.map(s=>{const e=puEmail(s),last=log[s.id];return `<label class="pu-row${e?'':' off'}"><input type="checkbox" data-id="${s.id}" ${window._pu.pick.has(s.id)?'checked':''} ${e?'':'disabled'} onchange="puTog('${s.id}',this.checked)"><span><b>${esc(s.name)}</b><small>${e?esc(s.parent||'Parent')+' · '+esc(e):'No parent email — add one in the student’s record'}</small></span><em>${last?(last>=wk?'✓ ':'')+'sent '+esc(niceD(last)):''}</em></label>`}).join('')}</div>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" onclick="puPreview()">Preview</button><button class="btn pri" onclick="puStart()">Start sending</button></div>`)}
+function puTog(id,on){const P=window._pu.pick;on?P.add(id):P.delete(id);const n=document.getElementById('puN');if(n)n.textContent=P.size}
+function puAll(on){document.querySelectorAll('.pu-row input:not([disabled])').forEach(x=>{x.checked=on;puTog(x.dataset.id,on)})}
+function puMsg(c,s){const tp=puTpl();return{subj:fillTpl(tp.subject||'Progress update: {student}',c,s),body:fillTpl(tp.body,c,s)+'\n\n(Attached: '+firstName(s.name)+'’s progress page — open it in any browser.)'}}
+function puPreview(){const c=cls(),s=c.students.find(x=>window._pu.pick.has(x.id))||c.students[0];const m=puMsg(c,s);
+  modal(`<div class="sheet-h"><i></i></div><h2>Preview · ${esc(s.name)}</h2><p class="small muted" style="margin:0 0 6px">To: ${esc(puEmail(s)||'—')}</p><div class="doc" style="padding:18px"><b>${esc(m.subj)}</b><div style="white-space:pre-wrap;margin-top:8px">${esc(m.body)}</div><p class="small muted" style="margin-top:10px">📎 ${esc(s.name)} - progress.html</p></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" onclick="parentUpdates()">Back</button></div>`)}
+function puStart(){const c=cls();const Q=c.students.filter(s=>window._pu.pick.has(s.id)&&puEmail(s)).sort((a,b)=>lastFirst(a.name).localeCompare(lastFirst(b.name))).map(s=>s.id);if(!Q.length){toast('Choose at least one parent');return}window._pu.q=Q;window._pu.i=0;window._pu.sent=0;puStep()}
+function puStep(){const P=window._pu,c=S.classes.find(x=>x.id===P.cid);if(!c)return;if(P.i>=P.q.length){closeModal();toast(`Done — ${P.sent} update${P.sent===1?'':'s'} prepared`);return}const s=c.students.find(x=>x.id===P.q[P.i]);if(!s){P.i++;puStep();return}
+  modal(`<div class="sheet-h"><i></i></div><h2>📬 ${P.i+1} of ${P.q.length}</h2><div class="pu-step"><b>${esc(s.name)}</b><small>${esc(s.parent||'Parent')} · ${esc(puEmail(s))}</small></div>
+  <div class="pu-bar"><i style="width:${Math.round(P.i/P.q.length*100)}%"></i></div>
+  <p class="small muted">Your email app opens with the page attached. Press Send there, then come back here for the next one.</p>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" onclick="closeModal();toast('Stopped — ${P.sent} prepared')">Stop</button><button class="btn" onclick="window._pu.i++;puStep()">Skip</button><button class="btn pri" onclick="puSend()">✉️ Open email</button></div>`)}
+async function puSend(){const P=window._pu,c=S.classes.find(x=>x.id===P.cid),s=c&&c.students.find(x=>x.id===P.q[P.i]);if(!s)return;const m=puMsg(c,s);
+  const kA=S.active;S.active=c.id;let D;try{D=parentData(c,s)}finally{S.active=kA}
+  await emailFile(new Blob([parentHTML(D)],{type:'text/html'}),s.name+' - progress.html',puEmail(s),m.subj,m.body);
+  (puLog()[c.id]=puLog()[c.id]||{})[s.id]=today();save();P.sent++;P.i++;setTimeout(puStep,400)}
+
+/* ---------- student alerts: a notification once when a student needs attention ---------- */
+const ALERT_T={abs:'Absence limit',miss:'Missed tasks in a row',fail:'Below passing'};
+function alCfg(){return Object.assign({on:true,abs:true,miss:true,fail:true},S.alerts||{})}
+function alItems(){const out=[];const C=alCfg();S.classes.forEach(c=>{if(!c.students.length)return;const A=c.asg.slice().filter(a=>a.date?a.date<=today():true).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  c.students.forEach(s=>{
+    if(C.abs){try{const x=absInfo(c,s);if(x.over&&!x.ok)out.push({k:c.id+'|'+s.id+'|abs',t:'abs',c,s,why:`${x.abs} absences — over the limit (${x.allowed})`});else if(x.near)out.push({k:c.id+'|'+s.id+'|absn',t:'abs',c,s,why:`${x.abs} absences — near the limit (${x.allowed})`})}catch(e){}}
+    if(C.miss){let run=0;for(let i=A.length-1;i>=0;i--){const v=String(c.scores[A[i].id]?.[s.id]??'').toUpperCase();if(v==='M')run++;else if(v===''||v==='EX')continue;else break}if(run>=3)out.push({k:c.id+'|'+s.id+'|miss',t:'miss',c,s,why:`missed the last ${run} tasks`})}
+    if(C.fail){try{const p=predict(c,s);if(p&&p.status==='risk')out.push({k:c.id+'|'+s.id+'|fail',t:'fail',c,s,why:'below passing'+(p.cur!=null&&isFinite(p.cur)?' ('+fmtP(p.cur)+')':'')})}catch(e){}}
+  })});return out}
+function alNotify(title,body){try{if(window.GDAndroid&&GDAndroid.notifyNow){GDAndroid.notifyNow(9,title,body,'alerts');return}if(window.GDDesktop&&GDDesktop.notify){GDDesktop.notify(title,body,'alerts');return}if('Notification' in window&&Notification.permission==='granted'){const n=new Notification(title,{body,tag:'td-alerts'});n.onclick=()=>{window.focus();alertsUI()};chime()}}catch(e){}}
+function alCheck(){try{if(window.TD_DEMO||window.PLAYMODE||!S.setup)return;const C=alCfg();if(!C.on)return;const L=alItems();const seen=S.alSeen=S.alSeen||{};const now=new Set(L.map(x=>x.k));
+  Object.keys(seen).forEach(k=>{if(!now.has(k))delete seen[k]});const fresh=L.filter(x=>!seen[x.k]);if(!fresh.length){save();return}
+  fresh.forEach(x=>seen[x.k]=today());save();
+  const nS=new Set(fresh.map(x=>x.s.name)).size;const title=nS===1?`${firstName(fresh[0].s.name)} needs attention`:`${nS} students need attention`;
+  const body=fresh.slice(0,4).map(x=>`${firstName(x.s.name)} (${x.c.name}): ${x.why}`).join('\n')+(fresh.length>4?`\n+${fresh.length-4} more`:'');alNotify(title,body)}catch(e){}}
+function alertsUI(){const L=alItems();window._al=L;
+  modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">🚩 Students needing attention</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  ${L.length?`<div class="list">${L.map((x,i)=>`<div class="li" onclick="alOpen(${i})"><b>${esc(x.s.name)}</b><small style="display:block" class="muted">${esc(x.c.name)} · ${esc(ALERT_T[x.t])}: ${esc(x.why)}</small></div>`).join('')}</div>`:'<p class="muted">Nobody right now. 🎉</p>'}
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm" onclick="closeModal();go('settings')">Alert settings</button></div>`)}
+function alOpen(i){const x=window._al[i];if(!x)return;S.active=x.c.id;closeModal();go('classes');setTimeout(()=>stuSheet(x.s.id),300)}
+function alCardHTML(){const C=alCfg();const T=(k,l)=>`<label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" ${C[k]?'checked':''} onchange="S.alerts=Object.assign(alCfg(),{${k}:this.checked});save()"> ${l}</label>`;
+  return `<div class="card"><h2>🚩 Student alerts</h2><p class="small muted" style="margin:0 0 6px">A notification once when a student needs attention — not again unless it clears and comes back.</p>${T('on','<b>Send alerts</b>')}<div style="padding-left:22px">${T('abs','Near or over the absence limit')}${T('miss','Missed 3 or more tasks in a row')}${T('fail','At risk of failing (below passing)')}</div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:8px"><button class="btn" onclick="alertsUI()">See the list</button></div></div>`}
+window.tdOpen=r=>{if(r==='alerts')alertsUI()};
+setTimeout(()=>{try{if(window.GDAndroid&&GDAndroid.takeRoute){const r=GDAndroid.takeRoute();if(r)tdOpen(r)}if(window.GDDesktop&&GDDesktop.onOpen)GDDesktop.onOpen(tdOpen)}catch(e){}},2200);
+setTimeout(alCheck,12000);setInterval(()=>{if(!document.hidden)alCheck()},30*60*1000);
+
+/* ---------- desktop: keep running by the clock (Windows) ---------- */
+function bgCardHTML(){if(!(window.GDDesktop&&GDDesktop.bgGet&&GDDesktop.platform==='win32'))return '';setTimeout(async()=>{try{const b=await GDDesktop.bgGet();const k=document.getElementById('bgKeep'),l=document.getElementById('bgLogin');if(k)k.checked=!!b.keep;if(l)l.checked=!!b.login}catch(e){}},0);
+  return `<div class="card"><h2>🖥️ Running in the background</h2><p class="small muted" style="margin:0 0 6px">So reminders and alerts keep coming after you close the window. Teacher Desk stays as an icon by the clock — right-click it to quit.</p><label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="bgKeep" onchange="GDDesktop.bgSet({keep:this.checked})"> Keep running when the window is closed</label><label class="row" style="gap:8px;margin:4px 0"><input type="checkbox" id="bgLogin" onchange="GDDesktop.bgSet({login:this.checked})"> Start with Windows (quietly, by the clock)</label></div>`}
+
+/* ---------- sync between devices through one file in Google Drive, iCloud Drive or OneDrive ---------- */
+const SY={busy:false,last:0,msg:''};
+const syKind=()=>window.GDAndroid&&GDAndroid.syncPick?'android':window.GDDesktop&&GDDesktop.syncPick?'desktop':('showSaveFilePicker' in window?'web':'');
+const syDev=()=>{try{let d=localStorage.getItem('td-sync-dev');if(!d){d=({android:'Android tablet',desktop:window.GDDesktop&&GDDesktop.platform==='darwin'?'Mac':'Windows PC',web:'Browser'})[syKind()]||'Device';localStorage.setItem('td-sync-dev',d)}return d}catch(e){return 'Device'}};
+const syCfg=()=>{try{return JSON.parse(localStorage.getItem('td-sync')||'null')||{}}catch(e){return {}}};
+const sySet=o=>{try{localStorage.setItem('td-sync',JSON.stringify(Object.assign(syCfg(),o)))}catch(e){}};
+function syHash(x){const s=JSON.stringify(x===undefined?null:x);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length.toString(36)}
+const SY_LOCAL=['sel','view','_t','alSeen'];
+function syParts(st){const P={};for(const k in st){if(SY_LOCAL.includes(k))continue;if(k==='classes')(st.classes||[]).forEach(c=>{if(c&&c.id)P['classes:'+c.id]=c});else P[k]=st[k]}return P}
+const syHashes=P=>{const o={};for(const k in P)o[k]=syHash(P[k]);return o};
+/* the web: a file handle kept in this browser */
+const syIdb=(mode,fn)=>new Promise((res,rej)=>{const r=indexedDB.open('td-sync',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const t=r.result.transaction('h',mode);const q=fn(t.objectStore('h'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}});
+async function syWebHandle(ask){const h=await syIdb('readonly',s=>s.get('f')).catch(()=>null);if(!h)return null;let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await h.requestPermission({mode:'readwrite'});return p==='granted'?h:null}
+/* platform file access */
+function syRead(){const k=syKind();
+  if(k==='android')return new Promise(r=>{window.tdSyncRead=t=>r(t);GDAndroid.syncRead()});
+  if(k==='desktop')return GDDesktop.syncRead();
+  return syWebHandle(false).then(h=>h?h.getFile().then(f=>f.text()):'ERR:Tap “Sync now” to let this browser use the sync file again')}
+function syWrite(text){const k=syKind();
+  if(k==='android')return new Promise(r=>{window.tdSyncWrote=t=>r(t);GDAndroid.syncWrite(text)});
+  if(k==='desktop')return GDDesktop.syncWrite(text);
+  return syWebHandle(false).then(async h=>{if(!h)return 'ERR:no access';const w=await h.createWritable();await w.write(text);await w.close();return 'ok'})}
+async function syPick(mode){const k=syKind();let name='';
+  if(k==='android')name=await new Promise(r=>{window.tdSyncPicked=n=>r(n||'');GDAndroid.syncPick(mode)});
+  else if(k==='desktop')name=await GDDesktop.syncPick(mode);
+  else if(k==='web'){try{const h=mode==='new'?await showSaveFilePicker({suggestedName:'Teacher Desk Sync.json',types:[{description:'Teacher Desk sync file',accept:{'application/json':['.json']}}]}):(await showOpenFilePicker({types:[{description:'Teacher Desk sync file',accept:{'application/json':['.json']}}]}))[0];await h.requestPermission({mode:'readwrite'});await syIdb('readwrite',s=>s.put(h,'f'));name=h.name}catch(e){name=''}}
+  if(!name)return;sySet({on:true,name,base:null,baseAll:null,seen:0,ask:false});closeModal();await syRun(true,true)}
+function syStop(){sySet({on:false,base:null});try{if(window.GDAndroid&&GDAndroid.syncForget)GDAndroid.syncForget();if(window.GDDesktop&&GDDesktop.syncForget)GDDesktop.syncForget()}catch(e){}toast('Sync stopped. Your data stays on this device.');render()}
+const syBlank=()=>S.classes.filter(c=>!/^Sample Class/i.test(c.name||'')).reduce((t,c)=>t+c.students.length,0)<=3&&!(S.lessons||[]).length&&!(S.quizzes||[]).length;
+function syMerge(L,R,B){const out={},conf=[];const keys=new Set([...Object.keys(L),...Object.keys(R)]);
+  keys.forEach(k=>{const lh=k in L?syHash(L[k]):null,rh=k in R?syHash(R[k]):null,bh=B?(B[k]??null):undefined;
+    if(lh===rh){if(lh!==null)out[k]=L[k];return}
+    if(B&&lh===bh){if(rh!==null)out[k]=R[k];return}
+    if(B&&rh===bh){if(lh!==null)out[k]=L[k];return}
+    if(lh===null){out[k]=R[k];return} if(rh===null){out[k]=L[k];return}
+    out[k]=L[k];conf.push(k)});
+  return{out,conf}}
+function syBuild(P,local,remote){const st={};SY_LOCAL.forEach(k=>{if(k in local&&k!=='sel'&&k!=='view'&&k!=='_t')st[k]=local[k]});for(const k in P)if(!k.startsWith('classes:'))st[k]=P[k];const ids=[...(local.classes||[]).map(c=>c.id),...(remote.classes||[]).map(c=>c.id)];const seen=new Set();st.classes=[];ids.forEach(id=>{if(seen.has(id))return;seen.add(id);if(P['classes:'+id])st.classes.push(P['classes:'+id])});if(!st.classes.some(c=>c.id===st.active))st.active=st.classes[0]&&st.classes[0].id;return st}
+async function syRun(manual,first){const cfg=syCfg();if(!cfg.on||SY.busy||window.TD_DEMO||window.PLAYMODE||(cfg.ask&&!first))return;SY.busy=true;syShow('Syncing…');
+  try{
+    const raw=await syRead();if(typeof raw==='string'&&raw.startsWith('ERR:'))throw new Error(raw.slice(4));
+    let R=null;if(raw&&raw.trim()){try{R=JSON.parse(raw)}catch(e){throw new Error('The sync file is not a Teacher Desk sync file')}if(R.app!=='teacher-desk-sync'||!R.state)throw new Error('The sync file is not a Teacher Desk sync file')}
+    const local=JSON.parse(stateJSON());const LP=syParts(local);
+    if(!R){await syPush(local,LP);syDone(first?'Sync is on. Now choose this same file on your other device.':'');return}
+    if(first&&!cfg.base&&R.dev!==syDev()+':'+syId()){ // first time with a file that already has data
+      if(syBlank()){await History.snap('Before sync').catch(()=>{});restoreJSON(JSON.stringify(R.state));sySet({base:syHashes(syParts(R.state)),seen:R.t});syDone('Synced: brought in the work from '+(R.devName||'your other device'));return}
+      SY.busy=false;sySet({ask:true});syFirstAsk(R);return}
+    if(cfg.seen===R.t&&cfg.base&&syHash(LP)===syHash(cfg.baseAll||null)){syDone('');return}
+    const RP=syParts(R.state);const {out,conf}=syMerge(LP,RP,cfg.base);const merged=syBuild(out,local,R.state);
+    const mj=JSON.stringify(merged);
+    if(mj!==JSON.stringify(local)){History.maybe(JSON.stringify(S));if(conf.length)await histEntry(Date.now(),JSON.stringify(Object.assign({},R.state,{sel:{},view:'home'})),'Other device’s copy ('+(R.devName||'other device')+')').then(e=>GLib.kvGet('teacher.hist').then(h=>{h=Array.isArray(h)?h:[];h.unshift(e);return GLib.kvSet('teacher.hist',h.slice(0,25))})).catch(()=>{});restoreJSON(mj)}
+    const MP=syParts(merged);if(syHash(MP)!==syHash(RP))await syPush(merged,MP);else sySet({base:syHashes(MP),baseAll:syHashes(MP),seen:R.t});
+    if(conf.length){const nm=conf.map(k=>{if(k.startsWith('classes:')){const c=merged.classes.find(x=>'classes:'+x.id===k);return c?c.name:'a class'}return k}).slice(0,3).join(', ');syDone('');toast(`${nm} changed on both devices — kept this device’s. The other copy is in Settings › History.`,7000)}
+    else syDone(manual?'Up to date':'');
+  }catch(e){SY.busy=false;SY.msg='⚠︎ '+(e.message||e);syShow();if(manual)toast(SY.msg,5000)}}
+const syId=()=>{try{let d=localStorage.getItem('td-sync-id');if(!d){d=uid()+uid();localStorage.setItem('td-sync-id',d)}return d}catch(e){return 'x'}};
+async function syPush(st,P){const t=Date.now();const r=await syWrite(JSON.stringify({app:'teacher-desk-sync',v:1,t,dev:syDev()+':'+syId(),devName:syDev(),state:st}));if(r!=='ok'&&!(r&&r.ok))throw new Error(typeof r==='string'?r.replace(/^ERR:/,''):'Could not write the sync file');const H=syHashes(P);sySet({base:H,baseAll:H,seen:t})}
+function syDone(m){SY.busy=false;SY.last=Date.now();sySet({lastOk:SY.last});SY.msg='';syShow();if(m)toast(m,5000)}
+function syFirstAsk(R){modal(`<div class="sheet-h"><i></i></div><h2>🔄 This sync file already has work</h2><p class="muted">From ${esc(R.devName||'another device')}, saved ${esc(new Date(R.t).toLocaleString())}: ${(R.state.classes||[]).length} class${(R.state.classes||[]).length===1?'':'es'}.</p>
+  <div class="sheet-list"><button onclick="syFirst('take')"><span>⬇️</span><b>Use the file’s work</b><small>This device becomes a copy of it. What’s here now is kept in Settings › History.</small></button>
+  <button onclick="syFirst('merge')"><span>🔀</span><b>Combine both</b><small>Classes from both devices. Where the same class differs, this device’s copy is kept.</small></button></div><button class="btn" style="width:100%;margin-top:10px" onclick="closeModal();sySet({ask:false});syStop()">Cancel</button>`)}
+async function syFirst(how){closeModal();sySet({ask:false});const raw=await syRead();const R=JSON.parse(raw);
+  if(how==='take'){await History.snap('Before sync').catch(()=>{});restoreJSON(JSON.stringify(R.state));const H=syHashes(syParts(R.state));sySet({base:H,baseAll:H,seen:R.t});syDone('Synced with '+(R.devName||'your other device'));return}
+  const H=syHashes(syParts(R.state));Object.keys(H).forEach(k=>{if(k.startsWith('classes:'))delete H[k]});sySet({base:H,seen:0});await syRun(true)}
+function syShow(m){if(m!==undefined)SY.msg=m;const el=document.getElementById('syStat');if(el)el.innerHTML=syStatHTML()}
+function syStatHTML(){const c=syCfg();if(SY.msg)return esc(SY.msg);const t=c.lastOk;if(!t)return 'Not synced yet';const m=Math.round((Date.now()-t)/60000);return 'Last synced '+(m<1?'just now':m<60?m+' min ago':new Date(t).toLocaleString())}
+function syCardHTML(){const k=syKind(),c=syCfg();
+  if(!k)return `<div class="card"><h2>🔄 Sync between devices</h2><p class="small muted">Open Teacher Desk in the Android, Mac or Windows app (or Chrome/Edge on a computer) to sync your work through Google Drive, iCloud Drive or OneDrive.</p></div>`;
+  const where=k==='android'?'Google Drive or OneDrive':k==='desktop'&&GDDesktop.platform==='darwin'?'Google Drive, iCloud Drive or OneDrive':'Google Drive or OneDrive';
+  return `<div class="card"><h2>🔄 Sync between devices</h2>${c.on?`<p style="margin:0 0 4px"><b>On</b> · ${esc(c.name||'sync file')} · this device: ${esc(syDev())}</p><p class="small muted" id="syStat" style="margin:0 0 8px">${syStatHTML()}</p><p class="small muted" style="margin:0 0 8px">Changes go both ways every couple of minutes and whenever you open the app. If the same class is changed on both devices before they sync, this device’s copy is kept and the other is saved in History.</p>
+   <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" onclick="syStop()">Stop syncing</button><button class="btn pri" onclick="syRun(true)">Sync now</button></div>`
+  :`<p class="small muted" style="margin:0 0 8px">Keep your tablet and computer in step through one file in ${where}. Make the file on one device, then pick the same file on the other.</p>
+   <div class="sheet-list"><button onclick="syPick('new')"><span>🆕</span><b>Create a sync file</b><small>Save it in ${where}</small></button><button onclick="syPick('open')"><span>📂</span><b>Use an existing sync file</b><small>The one you made on your other device</small></button></div>
+   ${k==='android'?'<p class="small muted" style="margin-top:8px">Tip: install Google Drive on the tablet and Google Drive for desktop on your Mac or PC, so both see the same file. iCloud Drive doesn’t open on Android.</p>':''}`}</div>`}
+let syT=null;function sySoon(){if(!syCfg().on)return;clearTimeout(syT);syT=setTimeout(()=>syRun(false),8000)}
+setTimeout(()=>syRun(false),4500);setInterval(()=>{if(!document.hidden)syRun(false)},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>syRun(false),800)});
+
+/* ---------- device check: try each feature on this device, one at a time ---------- */
+const DC_STEPS=[
+ ['notify','🔔','Notification','Sends a test notification now.','Did a notification appear?'],
+ ['sound','🔊','Sound','Plays the reminder sound (and vibrates on a phone).','Did you hear it?'],
+ ['alarm','⏰','On-time reminder','Schedules a reminder for 1 minute from now. Lock the screen or leave the app while you wait.','Did it arrive about 1 minute later?'],
+ ['camera','📷','Camera','Opens the photo picker — on a phone or tablet, choose “Take a photo”.','Did you get a photo?'],
+ ['email','✉️','Email with attachment','Opens your email app with a small test file attached, addressed to you.','Was the file attached?'],
+ ['location','📍','Location','Finds where this device is.','Did it find your location?'],
+ ['contacts','📇','Contacts','Lets you pick one contact’s email.','Did the email come in?']];
+function dcRes(){try{return JSON.parse(localStorage.getItem('td-dc')||'{}')}catch(e){return {}}}
+function dcSave(k,v){const r=dcRes();r[k]=v;try{localStorage.setItem('td-dc',JSON.stringify(r))}catch(e){}}
+function deviceCheck(){const r=dcRes();modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">🧪 Device check</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
+  <p class="small muted" style="margin:0 0 8px">Try each feature on ${permWhere()}. Tap Try, then answer.</p>
+  ${DC_STEPS.filter(([k])=>k!=='contacts'||canPick()).map(([k,ic,t,d,q])=>`<div class="pm-row"><span class="pm-ic">${ic}</span><div class="pm-tx"><b>${t}</b><small>${d}</small><small class="pm-note" id="dcN_${k}">${r[k]==='ok'?'✅ Works':r[k]==='no'?'❌ Didn’t work — check Device permissions':''}</small></div><div class="pm-act"><button class="btn sm pri" onclick="dcTry('${k}')">Try</button><span class="row" style="gap:4px"><button class="btn sm" onclick="dcAns('${k}','ok')">Yes</button><button class="btn sm" onclick="dcAns('${k}','no')">No</button></span></div></div>`).join('')}
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" onclick="dcCopy()">Copy results</button></div>`)}
+function dcAns(k,v){dcSave(k,v);const n=document.getElementById('dcN_'+k);if(n)n.textContent=v==='ok'?'✅ Works':'❌ Didn’t work — check Device permissions'}
+async function dcTry(k){const n=document.getElementById('dcN_'+k);const say=m=>{if(n)n.textContent=m};
+  if(k==='notify'){if(PERM.st&&PERM.st.notify&&PERM.st.notify.s==='prompt')await permAsk('notify');permTest('notify');say('Sent — watch for it')}
+  else if(k==='sound'){permTest('sound');say('Playing…')}
+  else if(k==='alarm'){const at=Date.now()+60000;if(window.GDAndroid&&GDAndroid.testAlarm)GDAndroid.testAlarm(60);else setTimeout(()=>{if(window.GDDesktop&&GDDesktop.notify)GDDesktop.notify('Teacher Desk','Test reminder — this came on time ⏰');else alNotify('Teacher Desk','Test reminder — this came on time ⏰')},60000);say('Set for '+new Date(at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}
+  else if(k==='camera'){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(f){const u=URL.createObjectURL(f);say('');if(n)n.innerHTML=`<img src="${u}" style="height:48px;border-radius:6px;margin-top:4px">`}};i.click()}
+  else if(k==='email'){await emailFile(new Blob(['Teacher Desk device check\n\nIf this file is attached, email attachments work on this device.\n'],{type:'text/plain'}),'Teacher Desk check.txt',S.email||'','Teacher Desk device check','This is a test from Teacher Desk. The file “Teacher Desk check.txt” should be attached.');say('Email opened')}
+  else if(k==='location'){say('Finding…');const p=await geoGet(15000);say(p?`📍 Found (±${p.c} m)`:'Not found — allow Location in Device permissions')}
+  else if(k==='contacts'){if(!canPick()){say('Contact picking isn’t available on this device');return}const b=document.createElement('div');b.innerHTML='<input><button></button>';await pickInto(b.querySelector('button'),'_dc','email').catch(()=>{});say(b.querySelector('input').value?'📇 '+b.querySelector('input').value:'Nothing picked')}}
+function dcCopy(){const r=dcRes();const t='Teacher Desk '+TD_VERSION+' device check ('+permWhere()+', '+navigator.userAgent.replace(/\s+/g,' ').slice(0,120)+')\n'+DC_STEPS.map(([k,,t])=>`${r[k]==='ok'?'✅':r[k]==='no'?'❌':'—'} ${t}`).join('\n');try{navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Couldn’t copy')}}
 
 
 /* ================= 2.4.0: student photos & call-on, test sets & answer sheets, sheet scanning, paper item analysis, consolidation, similarity pre-check, restore preview, read-only view ================= */
@@ -5842,7 +6015,7 @@ function fillTpl(text,c,s){
 function vMessages(){ smsAddTpls();if(isUni())uniAddTpls(); const c=cls();if(!c)return `<div class="head"><h1>Parent Messages</h1></div>`+noClass();
   const tp=getObj('tpl',S.sel.tpl)||S.tpls[0];if(!tp)return '';S.sel.tpl=tp.id;
   const sid=S.sel.msgStu&&c.students.find(s=>s.id===S.sel.msgStu)?S.sel.msgStu:c.students[0]?.id;S.sel.msgStu=sid;const s=c.students.find(x=>x.id===sid);
-  return `<div class="head"><h1>Parent Messages</h1><button class="btn" onclick="parentShare(S.sel.msgStu)">📤 Progress page</button><button class="btn" onclick="newTpl()">+ New template</button></div>
+  return `<div class="head"><h1>Parent Messages</h1><button class="btn pri" onclick="parentUpdates()">📬 Weekly updates</button><button class="btn" onclick="parentShare(S.sel.msgStu)">📤 Progress page</button><button class="btn" onclick="newTpl()">+ New template</button></div>
   <div class="split"><div class="card side"><h3>Templates</h3><div class="list">${S.tpls.map(t=>`<div class="li${t.id===tp.id?' on':''}" onclick="S.sel.tpl='${t.id}';save();render()"><b>${esc(t.name)}</b></div>`).join('')}</div></div>
   <div><div class="card"><div class="grid2">${fld('Template name',tp.name,`setF('tpl','${tp.id}','name',this.value)`)}${fld('Email subject',tp.subject,`setF('tpl','${tp.id}','subject',this.value);msgPrev()`)}</div>
    <div style="margin-top:10px">${fld('Message',tp.body,`setF('tpl','${tp.id}','body',this.value);msgPrev()`,{area:1,cls:'tall'})}</div>
@@ -5901,7 +6074,7 @@ function vSettings(){
    <div class="deped-box"><label class="row" style="margin:0;gap:8px;font-weight:700;color:var(--ink)"><input type="checkbox" class="switch" ${S.deped&&S.deped.on?'checked':''} onchange="depedEnable(this.checked)"> 🇵🇭 DepEd grading (Philippines)</label>
     <p class="small muted" style="margin:6px 0 0">DepEd Order No. 15, s. 2026: three terms; Written/Oral Works, Performance Tasks and Examinations weighted by subject; Examinations = Summative Test 1 (30%) + Summative Test 2 (30%) + Term Exam (40%). Name the term exam “Term Exam” in the Gradebook. Adds the class record, SF2 and SF9 (Form 138).</p>
     ${S.deped&&S.deped.on?`<label style="margin-top:8px">Transmutation</label><select onchange="S.deped.trans=this.value;save();render()">${Object.entries(DEPED_TRANS).map(([k,l])=>`<option value="${k}"${(S.deped.trans||'adj2026')===k?' selected':''}>${l}</option>`).join('')}</select>`:''}</div></div>
-  ${importCardHTML()} ${levelCardHTML()} ${permCardHTML()} ${a11yCardHTML()} ${abCardHTML()} ${paperCardHTML()} ${lockSettingsHTML()} ${syncSettingsHTML()}
+  ${importCardHTML()} ${levelCardHTML()} ${permCardHTML()} ${syCardHTML()} ${alCardHTML()} ${bgCardHTML()} ${a11yCardHTML()} ${abCardHTML()} ${paperCardHTML()} ${lockSettingsHTML()} ${syncSettingsHTML()}
   ${sampleCardHTML()}
   <div class="card"><h2>Backup, sync & history</h2>
    <div class="sync-row"><span class="sync-dot ${Cloud.ok?'on':''}"></span><div><b>${Cloud.ok?'Synced to your account':'Saved on this device'}</b><span>${Cloud.ok?'Your work follows you to any device where you open Teacher Desk'+(Cloud.at?' · last sync '+new Date(Cloud.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''):'Open the online Teacher Desk while signed in to sync between devices.'}</span></div></div>
