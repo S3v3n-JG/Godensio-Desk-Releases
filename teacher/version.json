@@ -1,6 +1,7 @@
 {
- "version": "2.4.2",
+ "version": "2.4.3",
  "notes": [
+  "Lighter: about 4× less memory for undo, 12× less storage for version history, faster saves, and decorative animation pauses when you are not using the app",
   "Phones: the page no longer slides sideways; the bottom tabs are even, with labels centred; the top bar fits (Style and Light/Dark are in Settings → Appearance on small phones)",
   "Legends for codes: INC, DRP and UW in college grading now say what they mean; also observed values (AO, SO, RO, NO), COI/NCOI, seminar participation 0–3, and the Excel exports",
   "Test sets A–D and bubble answer sheets with each student's name and set",
@@ -8,7 +9,6 @@
   "Item analysis for paper tests: difficulty, discrimination, distractors, reteach list",
   "Student photos, and Call on someone from the seat plan (skips absent students)",
   "Semester consolidation: all classes' pass rates, INC and DRP in one report",
-  "Similarity pre-check: compare a paper with drafts and other papers",
-  "Restore preview: choose which classes to bring back from a backup"
+  "Similarity pre-check: compare a paper with drafts and other papers"
  ]
 }

@@ -1459,6 +1459,8 @@ html,body{overflow-x:clip;max-width:100%}
  #tabbar.metro .mt .tb-l,#tabbar.metro .mt .tb-l.lg,#tabbar.six .mt.on .tb-l,#tabbar.six .tb-l{font-size:9.2px!important;letter-spacing:-.035em!important}
  #tabbar.metro .mt .mt-face{padding:6px 0 10px!important}
 }
+
+html.td-rest *,html.td-rest *::before,html.td-rest *::after,html.td-hidden *,html.td-hidden *::before,html.td-hidden *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -1544,7 +1546,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.4.2';
+const TD_VERSION='2.4.3';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1613,13 +1615,13 @@ setTimeout(()=>GLib.kvGet('teacher.state').then(r=>{if(r&&r.json&&(+r.t||0)>(+S.
 ['lessons','quizzes','rubrics','classes','syllabi'].forEach(k=>S[k]=S[k]||[]);S.sel=S.sel||{};S.tpls=S.tpls||DEFAULT_TPLS.map(t=>({...t}));if(!S.tpls.some(t=>t.id==='t6')){const w=DEFAULT_TPLS.find(t=>t.id==='t6');if(w)S.tpls.splice(Math.min(4,S.tpls.length),0,{...w})}
 /* saving: quick copy in localStorage, full copy in the device database, undo steps, history, daily Library backup, account sync */
 let saveT,lastJSON=null,lsFull=false;const UNDO=[],REDO=[];let undoing=false;
-const stateJSON=()=>{const o=Object.assign({},S);delete o.sel;delete o.view;return JSON.stringify(o)};
+const stateJSON=()=>{const o=Object.assign({},S);delete o.sel;delete o.view;delete o._t;return JSON.stringify(o)};
 function save(){clearTimeout(saveT);saveT=setTimeout(persist,250);if(window._NL&&_NL.key)_NL.seal()}
 function persist(){if(window.TD_DEMO){const j=stateJSON();if(j!==lastJSON&&lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>30)UNDO.shift();REDO.length=0}undoing=false;lastJSON=j;const u=document.getElementById('undoBtn');if(u)u.disabled=!UNDO.length;return}setTimeout(()=>{try{remSync()}catch(e){}},50);
   const j=stateJSON();if(j===lastJSON)return;
-  if(lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>60)UNDO.shift();{let tb=0;for(let i=UNDO.length-1;i>=0;i--){tb+=UNDO[i].length;if(tb>24e6){UNDO.splice(0,i+1);break}}}REDO.length=0}
+  if(lastJSON&&!undoing){UNDO.push(lastJSON);if(UNDO.length>60)UNDO.shift();{let tb=0;for(let i=UNDO.length-1;i>=0;i--){tb+=zLen(UNDO[i]);if(tb>10e6){UNDO.splice(0,i+1);break}}}REDO.length=0;undoSqueeze()}
   undoing=false;lastJSON=j;S._t=Date.now();if(window._syncT){S._t=window._syncT;window._syncT=0}else setTimeout(()=>{try{syncAfterSave()}catch(e){}},0);
-  const full=JSON.stringify(S);
+  const full=j.length>2?j.slice(0,-1)+',"_t":'+(+S._t||0)+',"sel":'+JSON.stringify(S.sel||{})+',"view":'+JSON.stringify(S.view||null)+'}':JSON.stringify(S);
   try{localStorage.setItem(KEY,full);lsFull=false}catch(e){if(!lsFull){lsFull=true}}
   GLib.kvSet('teacher.state',{t:S._t,json:full}).catch(()=>{if(lsFull)toast('Could not save on this device')});
   History.maybe(full);Backup.maybe(full);Cloud.push(full);
@@ -1627,15 +1629,15 @@ function persist(){if(window.TD_DEMO){const j=stateJSON();if(j!==lastJSON&&lastJ
 }
 function restoreJSON(j,msg){const keep={sel:S.sel,view:S.view};let o;try{o=JSON.parse(j)}catch(e){return}S=Object.assign(o,keep);['lessons','quizzes','rubrics','classes','syllabi'].forEach(k=>S[k]=S[k]||[]);S.classes.forEach(ensureClass);
   undoing=true;lastJSON=null;persist();lastView=null;render();if(msg)toast(msg)}
-function undo(){if(!UNDO.length){toast('Nothing to undo');return}const cur=stateJSON();REDO.push(cur);const prev=UNDO.pop();undoing=true;lastJSON=null;restoreJSON(prev,'Undone');}
+function undo(){if(!UNDO.length){toast('Nothing to undo');return}const cur=stateJSON();REDO.push(cur);if(REDO.length>20)REDO.shift();const prev=UNDO.pop();if(prev instanceof Blob){unzipS(prev).then(t=>{undoing=true;lastJSON=null;restoreJSON(t,'Undone')}).catch(()=>toast('Could not undo'));return}undoing=true;lastJSON=null;restoreJSON(prev,'Undone');}
 function redo(){if(!REDO.length){toast('Nothing to redo');return}UNDO.push(stateJSON());const nx=REDO.pop();undoing=true;lastJSON=null;restoreJSON(nx,'Redone')}
 addEventListener('keydown',e=>{const t=e.target;const typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);if(typing)return;
   if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo()}});
 /* version history: a snapshot every 15 minutes of work, the last 25 kept */
 const History={last:0,
-  maybe(full){const n=Date.now();if(n-this.last<15*60*1000)return;this.last=n;GLib.kvGet('teacher.hist').then(h=>{h=Array.isArray(h)?h:[];h.unshift({t:n,json:full,label:''});GLib.kvSet('teacher.hist',h.slice(0,25))}).catch(()=>{})},
+  maybe(full){const n=Date.now();if(n-this.last<15*60*1000)return;this.last=n;histEntry(n,full,'').then(e=>GLib.kvGet('teacher.hist').then(h=>{h=Array.isArray(h)?h:[];h.unshift(e);return GLib.kvSet('teacher.hist',h.slice(0,25))})).catch(()=>{})},
   list:()=>GLib.kvGet('teacher.hist').then(h=>Array.isArray(h)?h:[]).catch(()=>[]),
-  snap(label){const full=JSON.stringify(S);return GLib.kvGet('teacher.hist').then(h=>{h=Array.isArray(h)?h:[];h.unshift({t:Date.now(),json:full,label:label||'Saved by you'});return GLib.kvSet('teacher.hist',h.slice(0,25))})}};
+  snap(label){const full=JSON.stringify(S);return histEntry(Date.now(),full,label||'Saved by you').then(e=>GLib.kvGet('teacher.hist').then(h=>{h=Array.isArray(h)?h:[];h.unshift(e);return GLib.kvSet('teacher.hist',h.slice(0,25))}))}};
 /* automatic backup: once a day into the Godensio Library, the last 7 kept */
 const Backup={done:null,
   maybe(full){const d=today();if(this.done===d||S.autoBackup===false)return;this.done=d;
@@ -2236,7 +2238,7 @@ function liveInfo(){const R={};try{const c=cls(),T=today(),n=c?c.students.length
 let ltTimer=null,ltHush=0,ltK=0;
 function ltQuiet(){ltHush=Date.now()+12000;document.querySelectorAll('.lt.fl').forEach(x=>x.classList.remove('fl'))}
 function ltStart(){clearInterval(ltTimer);if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('td-tiles')==='still')return;
-  ltTimer=setInterval(()=>{if(document.hidden||Date.now()<ltHush||S.view!=='home')return;if(document.querySelector('#hDock .lt:hover'))return;const all=[...document.querySelectorAll('#hDock .lt')];if(!all.length)return;
+  ltTimer=setInterval(()=>{if(document.hidden||Date.now()<ltHush||S.view!=='home'||document.documentElement.classList.contains('td-rest'))return;if(document.querySelector('#hDock .lt:hover'))return;const all=[...document.querySelectorAll('#hDock .lt')];if(!all.length)return;
     if(document.querySelector('#hDock .lt.fl'))return;const el=all[ltK++%all.length];el.classList.add('fl');setTimeout(()=>el.classList.remove('fl'),5000)},7000)}
 document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.lt');ltQuiet();if(t)t.classList.add('press')},{passive:true});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('.lt.press').forEach(b=>b.classList.remove('press')),{passive:true}));
@@ -4261,6 +4263,17 @@ function show(D){const o=D.o||{};const r=D.rows;let h='<h1>'+e(D.cl)+(D.code?' �
 (async()=>{try{const j=await open1();if(j.p){show(j.p);return}const m=document.getElementById('m');m.innerHTML='<h1>Class summary</h1><p class="m">This page is locked. Type the password the teacher gave you.</p><p><input id="pw" type="password" autocomplete="off"> <button id="go">Open</button></p><p id="er" class="f"></p>';const go=async()=>{try{const b=j.e;const k=await key(document.getElementById('pw').value,b64d(b.s));const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(b.i)},k,b64d(b.c));show(JSON.parse(new TextDecoder().decode(pt)))}catch(x){document.getElementById('er').textContent='That password is not right.'}};document.getElementById('go').onclick=go;document.getElementById('pw').onkeydown=ev=>{if(ev.key==='Enter')go()}}catch(x){document.getElementById('m').innerHTML='<p>This view is damaged. Ask the teacher for a new one.</p>'}})();<\/script></body></html>`}
 function viewBoot(){const p=location.hash.slice(6);document.body.innerHTML='';const f=document.createElement('iframe');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';f.title='Class summary';f.srcdoc=viewHTML(p);document.body.appendChild(f)}
 
+/* ---------- 2.4.3: lighter on memory, storage and battery ---------- */
+const zLen=x=>typeof x==='string'?x.length:(x&&x.size)||0;
+async function zipS(str){const cs=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));return await new Response(cs).blob()}
+async function unzipS(b){return await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+let zBusy=false;
+function undoSqueeze(){if(zBusy||!window.CompressionStream)return;const i=UNDO.findIndex((x,k)=>typeof x==='string'&&k<UNDO.length-4&&x.length>20000);if(i<0)return;zBusy=true;const str=UNDO[i];zipS(str).then(b=>{const k=UNDO.indexOf(str);if(k>=0)UNDO[k]=b}).catch(()=>{}).finally(()=>{zBusy=false;setTimeout(undoSqueeze,30)})}
+const histSum=o=>`${(o.classes||[]).length} class${(o.classes||[]).length===1?'':'es'} · ${(o.lessons||[]).length} lessons · ${(o.quizzes||[]).length} quizzes`;
+async function histEntry(t,full,label){let n='';try{n=histSum(JSON.parse(full))}catch(e){}if(window.CompressionStream){try{return{t,z:await zipS(full),n,label}}catch(e){}}return{t,json:full,n,label}}
+/* pause decorative animation when the app is idle or out of sight */
+(function(){const H=document.documentElement;let tm;const wake=()=>{if(H.classList.contains('td-rest'))H.classList.remove('td-rest');clearTimeout(tm);tm=setTimeout(()=>H.classList.add('td-rest'),45000)};['pointerdown','keydown','wheel','touchstart','scroll'].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));document.addEventListener('visibilitychange',()=>H.classList.toggle('td-hidden',document.hidden));wake()})();
+
 function ltplKeys(){const K=Object.keys(LTPL),col=['College lecture (OBE: ILO · TLA · AT)','Seminar / graduate class','Laboratory session'];if(typeof isUni==='function'&&isUni())return col.concat(K.filter(k=>!col.includes(k)&&!/DepEd/.test(k)));return K.filter(k=>!col.includes(k)).concat(col)}
 function uniLine(v){const p=v.split(/[,;\t]/).map(x=>x.trim()).filter(Boolean),o={name:p.shift()||'',parent:'',rel:'',phone:'',email:'',sid:''};if(p[0]&&/^[^\d@]+$/.test(p[0]))o.name+=', '+p.shift();p.forEach(x=>{if(/@/.test(x))o.email=x;else if(/^(\+?63|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}$/.test(x))o.phone=x;else if(/\d/.test(x)&&!o.sid)o.sid=x});return o}
 function uniClassFields(c){const C=colCfg(c);return fld('Course code',C.code,`colCfg(cls()).code=this.value;save()`)+fld('Units',C.units,`colCfg(cls()).units=+this.value||0;save()`,{type:'number',min:0})+fld('Program & year (e.g. BSEd 2)',C.course,`colCfg(cls()).course=this.value;save()`)+`<div><label>Grading</label><button class="btn" style="width:100%;justify-content:flex-start" onclick="colUI()">🎓 ${esc(C.on?GSYS[C.sys][0].split(' (')[0]+' · '+C.periods.map(p=>p.n).join(' · '):'Set up college grading')}</button></div>`}
@@ -5678,9 +5691,9 @@ function vSettings(){
 }
 function quickYear(){const d=new Date(),y=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1;S.year={label:`${y}–${y+1}`,start:`${y}-09-01`,end:`${y+1}-06-19`,sys:(S.year&&S.year.sys)||'sem',days:[1,2,3,4,5]};S.year.terms=makeTerms(S.year.start,S.year.end,S.year.sys);save();render();toast('School year filled in. Adjust the dates if needed')}
 function loadHist(){History.list().then(h=>{const el=document.getElementById('histList');if(!el)return;
-  el.innerHTML=h.length?h.map((x,i)=>{let n='';try{const o=JSON.parse(x.json);n=`${o.classes.length} class${o.classes.length===1?'':'es'} · ${(o.lessons||[]).length} lessons · ${(o.quizzes||[]).length} quizzes`}catch(e){}
+  el.innerHTML=h.length?h.map((x,i)=>{let n=x.n||'';if(!n&&x.json)try{const o=JSON.parse(x.json);n=histSum(o)}catch(e){}
     return `<div class="hist-row"><div><b>${new Date(x.t).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b><span>${esc(x.label||'Automatic')} · ${esc(n)}</span></div><button class="btn sm" onclick="histRestore(${i})">Restore</button></div>`}).join(''):'<p class="small muted">Versions are saved automatically as you work (every 15 minutes).</p>'})}
-function histRestore(i){History.list().then(h=>{const x=h[i];if(!x)return;confirmBox2('Go back to the version from '+new Date(x.t).toLocaleString()+'? Your current work is saved as a version first.','Restore',()=>{History.snap('Before restoring').then(()=>restoreJSON(x.json,'Version restored'))})})}
+function histRestore(i){History.list().then(h=>{const x=h[i];if(!x)return;confirmBox2('Go back to the version from '+new Date(x.t).toLocaleString()+'? Your current work is saved as a version first.','Restore',()=>{History.snap('Before restoring').then(()=>x.z?unzipS(x.z):x.json).then(j=>restoreJSON(j,'Version restored'))})})}
 function confirmBox2(msg,yesTxt,yes){window._yes=yes;modal(`<h2>${esc(msg)}</h2><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn pri" onclick="closeModal();window._yes()">${esc(yesTxt)}</button></div>`)}
 /* ========== LINKED DEVICES: your phone, tablet and computer keep each other up to date while they are open and online ========== */
 const SYNC={peer:null,conns:{},status:'off',last:0,timer:null,
