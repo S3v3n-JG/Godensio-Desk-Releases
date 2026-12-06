@@ -1581,7 +1581,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.7.0';
+const TD_VERSION='2.7.1';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -2274,7 +2274,16 @@ function liveInfo(){const R={};try{const c=cls(),T=today(),n=c?c.students.length
 /* flip one tile now and then, like Metro live tiles */
 let ltTimer=null,ltHush=0,ltK=0;
 function ltQuiet(){ltHush=Date.now()+4000;document.querySelectorAll('.lt.fl').forEach(x=>x.classList.remove('fl'))}
-function ltStart(){clearInterval(ltTimer);const tm=localStorage.getItem('td-tiles'),still=tm==='still'||(tm!=='live'&&document.documentElement.classList.contains('a11y-rm'));document.documentElement.classList.toggle('tiles-live',!still);if(still)return; let busy=0;ltTimer=setInterval(()=>{try{if(document.hidden||Date.now()<ltHush||S.view!=='home')return;const all=[...document.querySelectorAll('#hDock .lt')].filter(x=>!x.matches(':hover'));if(!all.length)return;const up=document.querySelectorAll('#hDock .lt.fl').length;if(up>=2)return;const free=all.filter(x=>!x.classList.contains('fl'));if(!free.length)return;const el=free[(ltK++*5)%free.length];ltFlip(el)}catch(e){}},2400)} document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.lt');ltQuiet();if(t)t.classList.add('press')},{passive:true});
+/* 2.7.1: many tiles move at once — each tile keeps its own rhythm, and every so often a wave sweeps across them all */
+let ltNext=new WeakMap(),ltWaveAt=0,ltWaveN=0;
+function ltWave(L){const cols=Math.max(1,Math.round((document.getElementById('hDock')||{}).clientWidth/((L[0]&&L[0].offsetWidth)||160))||1);const pat=ltWaveN++%3;
+  L.forEach((el,i)=>{const r=Math.floor(i/cols),c=i%cols;const d=pat===0?(r+c)*110:pat===1?c*140+r*40:(Math.abs(c-(cols-1)/2)+r)*120;setTimeout(()=>{if(!document.hidden&&Date.now()>=ltHush&&!el.matches(':hover'))ltFlip(el,3600)},d)})}
+function ltStart(){clearInterval(ltTimer);const tm=localStorage.getItem('td-tiles'),still=tm==='still'||(tm!=='live'&&document.documentElement.classList.contains('a11y-rm'));document.documentElement.classList.toggle('tiles-live',!still);if(still)return;ltWaveAt=Date.now()+9000;
+ ltTimer=setInterval(()=>{try{if(document.hidden||Date.now()<ltHush||S.view!=='home')return;const all=[...document.querySelectorAll('#hDock .lt')];if(!all.length)return;const now=Date.now();
+  if(now>=ltWaveAt){ltWaveAt=now+16000+Math.random()*6000;all.forEach(el=>el.classList.remove('fl'));setTimeout(()=>ltWave(all),450);all.forEach(el=>ltNext.set(el,now+5200+Math.random()*3000));return}
+  const cap=Math.max(2,Math.ceil(all.length*.6));let up=all.filter(x=>x.classList.contains('fl')).length;
+  all.forEach((el,i)=>{let t=ltNext.get(el);if(t===undefined){t=now+400+i*380+Math.random()*1600;ltNext.set(el,t)}if(now<t||el.classList.contains('fl')||el.matches(':hover')||up>=cap)return;up++;const hold=3200+Math.random()*2600;ltFlip(el,hold);ltNext.set(el,now+hold+900+Math.random()*3200)})
+ }catch(e){}},400)} document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.lt');ltQuiet();if(t)t.classList.add('press')},{passive:true});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('.lt.press').forEach(b=>b.classList.remove('press')),{passive:true}));
 addEventListener('scroll',ltQuiet,{passive:true,capture:true});
 setTimeout(ltStart,1500);
@@ -4428,8 +4437,8 @@ function liveSlides(){const L={};const c=cls(),T=today(),n=c?c.students.length:0
  return L}
 function ltData(){if(Date.now()-LTS_T>30000){LTS=liveSlides();LTS_T=Date.now()}return LTS}
 function ltCount(el){const m=String(el.textContent).match(/^(\D*?)(\d{1,5})(\D.*)?$/);if(!m||document.documentElement.classList.contains('a11y-rm'))return;const to=+m[2];if(to<2)return;const t0=performance.now(),dur=650;const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=m[1]+Math.round(to*e)+(m[3]||'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function ltFlip(el){const k=el.dataset.k,sl=ltData()[k];const b=el.querySelector('.ft-b');if(sl&&sl.length&&b){const i=ltPos[k]=((ltPos[k]??-1)+1)%sl.length;const[big,small,x]=sl[i];const bg=b.querySelector('.lt-big'),sm=b.querySelector('.lt-sm');if(bg)bg.textContent=big;if(sm)sm.textContent=small||'';let xe=b.querySelector('.lt-x');if(x){if(!xe){xe=document.createElement('span');xe.className='lt-x';b.appendChild(xe)}xe.textContent=x}else if(xe)xe.textContent='';if(bg)setTimeout(()=>ltCount(bg),260);const dots=b.querySelector('.lt-dots');if(dots)dots.innerHTML=sl.length>1?sl.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join(''):''}
- el.classList.add('fl');setTimeout(()=>el.classList.remove('fl'),5600)}
+function ltFlip(el,hold){const k=el.dataset.k,sl=ltData()[k];const b=el.querySelector('.ft-b');if(sl&&sl.length&&b){const i=ltPos[k]=((ltPos[k]??-1)+1)%sl.length;const[big,small,x]=sl[i];const bg=b.querySelector('.lt-big'),sm=b.querySelector('.lt-sm');if(bg)bg.textContent=big;if(sm)sm.textContent=small||'';let xe=b.querySelector('.lt-x');if(x){if(!xe){xe=document.createElement('span');xe.className='lt-x';b.appendChild(xe)}xe.textContent=x}else if(xe)xe.textContent='';if(bg)setTimeout(()=>ltCount(bg),260);const dots=b.querySelector('.lt-dots');if(dots)dots.innerHTML=sl.length>1?sl.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join(''):''}
+ el.classList.add('fl');clearTimeout(el._lt);el._lt=setTimeout(()=>el.classList.remove('fl'),hold||5600)}
 
 /* ================= 2.6: combine the subjects you teach one section ================= */
 const cbList=()=>S.combos=S.combos||[];
