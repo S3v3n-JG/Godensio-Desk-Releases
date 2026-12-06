@@ -1486,6 +1486,17 @@ html.a11y-rm.tiles-live .lt .ft-f>svg{animation:ltBob 5.5s ease-in-out infinite!
 html.a11y-rm.tiles-live .lt .ft-f>.lt-sheen{animation:ltGlint 8s ease-in-out infinite!important;animation-delay:calc(var(--i)*.7s)!important}
 html.a11y-rm.tiles-live .lt.fl .lt-big{animation:ltRise .5s ease .25s backwards!important}
 </style>
+<style>
+.pm-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.pm-row:first-child{border-top:0}
+.pm-ic{font-size:22px;width:30px;text-align:center;flex:none}.pm-tx{flex:1;min-width:0}.pm-tx b{display:block}.pm-tx small{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}.pm-tx .pm-note{color:var(--ink);opacity:.8;margin-top:2px}
+.pm-act{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}.pm-chip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pm-chip.ok{background:#dff3ea;color:#0f6b55}.pm-chip.bad{background:#fde3e1;color:#a3261b}.pm-chip.ask{background:#e8eefc;color:#2b4a9b}.pm-chip.warn{background:#fff1d6;color:#8a5a00}.pm-chip.na{background:rgba(127,127,127,.16);color:var(--soft)}
+html[data-theme=dark] .pm-chip.ok{background:#173d33;color:#8fe0c4}html[data-theme=dark] .pm-chip.bad{background:#4a1f1c;color:#ffb4ab}html[data-theme=dark] .pm-chip.ask{background:#1f2c4d;color:#a9c0ff}html[data-theme=dark] .pm-chip.warn{background:#4a3a14;color:#ffd98a}
+.ss-pick{display:flex;gap:6px}.ss-pick input{flex:1;min-width:0}.ss-pick .btn{flex:none;padding:0 10px}
+.at-c .far{color:var(--red);font-weight:600}
+.at-stats .at-geo{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.at-stats .at-geo input{width:18px;height:18px;margin:0;flex:none}
+@media (max-width:440px){.pm-row{flex-wrap:wrap}.pm-act{flex-direction:row;width:100%;justify-content:flex-end;padding-left:40px}}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Godensio Teacher Desk is starting">
@@ -1570,7 +1581,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.6.1';
+const TD_VERSION='2.7.0';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -1926,17 +1937,19 @@ async function deliver(blob,name,toOffice,noLib){
 function out(kind,title,blocks){
   if(kind==='word')return deliver(makeDocx(blocks),fname(title)+'.docx');
   if(kind==='office')return deliver(makeDocx(blocks),fname(title)+'.docx',true);
+  if(kind==='email')return emailFile(blocksPdf(title,blocks),fname(title)+'.pdf','',title,'Good day,\n\nPlease find attached: '+title+'.\n\n'+(S.teacher||''));
   if(kind==='pdf'){if(noPrint())return pdfDeliver(title,blocksPdf(title,blocks));return printBlocks(blocks)}
   if(kind==='preview'){window._pv={title,blocks};modal(`<div class="head"><h2 style="flex:1;margin:0">${esc(title)}</h2>${exportBtns('pv')}<button class="btn ghost" onclick="closeModal()">Close</button></div><div class="doc">${blocksHtml(blocks)}</div>`)}
 }
 function exportBtns(key){
-  return `<span class="exp"><button class="btn sm" onclick="doOut('${key}','word')">📄 Word</button><button class="btn sm" onclick="doOut('${key}','pdf')">🖨️ PDF / Print</button><button class="btn sm pri" onclick="doOut('${key}','office')">Open in Office Desk</button></span><button class="btn sm pri exp-m" onclick="expSheet('${key}')">⬆ Share / Export</button>`;
+  return `<span class="exp"><button class="btn sm" onclick="doOut('${key}','word')">📄 Word</button><button class="btn sm" onclick="doOut('${key}','pdf')">🖨️ PDF / Print</button><button class="btn sm" onclick="doOut('${key}','email')">✉️ Email</button><button class="btn sm pri" onclick="doOut('${key}','office')">Open in Office Desk</button></span><button class="btn sm pri exp-m" onclick="expSheet('${key}')">⬆ Share / Export</button>`;
 }
 function expSheet(key){
   const back=document.getElementById('mbox').innerHTML&&document.getElementById('modal').classList.contains('on');
   modal(`<div class="sheet-h"><i></i></div><h2>Share or export</h2><div class="sheet-list">
    <button onclick="closeModal();doOut('${key}','word')"><span>📄</span><b>Word document</b><small>Save a .docx file</small></button>
    <button onclick="closeModal();doOut('${key}','pdf')"><span>🖨️</span><b>PDF / Print</b><small>Print or save as PDF</small></button>
+   <button onclick="closeModal();doOut('${key}','email')"><span>✉️</span><b>Email as PDF</b><small>Opens your email app with the PDF attached</small></button>
    <button onclick="closeModal();doOut('${key}','office')"><span>🗂️</span><b>Open in Office Desk</b><small>Edit it in Godensio Office Desk</small></button>
    ${key!=='pv'?`<button onclick="doOut('${key}','preview')"><span>👁</span><b>Preview</b><small>See it before you share</small></button>`:''}
   </div><button class="btn" style="width:100%;margin-top:10px" onclick="closeModal()">Cancel</button>`);
@@ -1982,7 +1995,7 @@ const GLib=(()=>{
 })();
 
 /* ========== UI helpers ========== */
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+function toast(m,ms){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||3200)}
 function modal(h){const m=document.getElementById('modal');if(!m.classList.contains('on'))window._mFocus=document.activeElement;document.getElementById('mbox').innerHTML=h;m.classList.add('on');
   const t=m.querySelector('h2');m.setAttribute('aria-label',t?t.textContent.trim():'Dialog');setTimeout(()=>{if(m.contains(document.activeElement))return;const f=m.querySelector('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea');if(f&&!matchMedia('(pointer:coarse)').matches)try{f.focus({preventScroll:true})}catch(e){}},60)}
 function closeModal(){document.getElementById('modal').classList.remove('on');const f=window._mFocus;window._mFocus=null;if(f&&f.isConnected)try{f.focus({preventScroll:true})}catch(e){}}
@@ -2377,7 +2390,7 @@ function stuSet(k,v){const c=cls(),s=c.students.find(x=>x.id===SS.id);if(!s)retu
 function stuActs(s){const a=[];if(s.phone){a.push(`<a class="btn sm" href="tel:${telHref(s.phone)}">📞 Call</a>`,`<a class="btn sm" href="sms:${telHref(s.phone)}">💬 Text</a>`)}if(s.email)a.push(`<a class="btn sm" href="mailto:${esc(s.email)}">✉️ Email</a>`);return a.join('')}
 function stuGapTxt(s){const g=stuGaps(s);return g.length?`<span class="sdot warn">Missing ${g.join(', ')}</span>`:'<span class="sdot ok">Contact info complete ✓</span>'}
 function stuSheet(id,missing){SS={id,missing:!!missing};const c=cls(),s=c.students.find(x=>x.id===id);if(!s)return;const i=c.students.indexOf(s),p2=s.p2||{};
-  const F=(l,k,v,t='text',ph='',ac='off')=>`<div><label>${l}</label><input type="${t}" value="${esc(v||'')}" placeholder="${ph}" autocomplete="${ac}" ${t==='tel'?'inputmode="tel"':''} oninput="stuSet('${k}',this.value)" onkeydown="ssEnter(event)"></div>`;
+  const F=(l,k,v,t='text',ph='',ac='off')=>{const inp=`<input type="${t}" value="${esc(v||'')}" placeholder="${ph}" autocomplete="${ac}" ${t==='tel'?'inputmode="tel"':''} oninput="stuSet('${k}',this.value)" onkeydown="ssEnter(event)">`;return (t==='email'||t==='tel')&&canPick()?`<div><label>${l}</label><div class="ss-pick">${inp}<button class="btn sm" type="button" title="Pick from contacts" aria-label="Pick from contacts" onclick="pickInto(this,'${k}','${t==='tel'?'phone':'email'}')">📇</button></div></div>`:`<div><label>${l}</label>${inp}</div>`};
   const R=(k,v)=>`<div><label>Relationship</label><select onchange="stuSet('${k}',this.value)"><option value="">—</option>${RELS.map(r=>`<option${r===v?' selected':''}>${r}</option>`).join('')}</select></div>`;
   const ini=s.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   modal(`<div class="sheet-h"><i></i></div><div class="ss-top"><button class="ss-av ss-avb" onclick="stuPhoto('${s.id}')" title="${s.photo?'Change the photo':'Add a photo'}">${s.photo?`<img src="${s.photo}" alt="">`:esc(ini)}<i>📷</i></button>${s.photo?`<button class="btn sm ghost" style="padding:4px 8px" onclick="stuPhotoDel('${s.id}')" title="Remove the photo">✕</button>`:''}<div style="flex:1;min-width:0"><h2 style="margin:0">${esc(s.name)}</h2><div id="ssGap" class="small">${stuGapTxt(s)}</div></div><button class="btn ghost sm" onclick="closeModal();render()">Done</button></div>
@@ -4076,15 +4089,15 @@ const devId=()=>{try{let d=localStorage.getItem('td-dev');if(!d){d='d'+Math.rand
 /* ---------- QR attendance: a 4-digit check-in number that changes every 30 seconds ---------- */
 let AT={on:false};
 const attTok=()=>String(1000+Math.floor(Math.random()*9000));
-async function attHost(){const c=cls();if(!c||!c.students.length){toast('Add students to this class first');return}if(!liveNS()){toast('QR check-in needs an internet connection');return}attStop();AT={on:true,cid:c.id,date:S.sel.attDate||today(),start:Date.now(),late:+(S.attLate??15),tok:attTok(),old:[],seen:{},bad:{},dev:{},v:1,ros:c.students.map(s=>s.name),left:30};
+async function attHost(){const c=cls();if(!c||!c.students.length){toast('Add students to this class first');return}if(!liveNS()){toast('QR check-in needs an internet connection');return}attStop();AT={on:true,cid:c.id,date:S.sel.attDate||today(),start:Date.now(),late:+(S.attLate??15),tok:attTok(),old:[],seen:{},bad:{},dev:{},v:1,ros:c.students.map(s=>s.name),left:30,geo:!!S.attGeo,me:null};if(AT.geo)attGeoMe();
  try{await liveRoomOpen(AT,()=>{attPush();attModal(true)});AT.room.onPeers(ch=>attPeers(ch));attPush();attModal();AT.iv=setInterval(()=>{if(!AT.on)return;AT.left--;if(AT.left<=0){AT.old=[AT.tok,...AT.old].slice(0,2);AT.tok=attTok();AT.left=30;attPush();attModal(true)}else{const e=document.getElementById('atLeft');if(e)e.textContent=AT.left+' s'}},1000)}catch(e){AT.on=false;toast('Could not open a live session. Check the internet connection.')}}
-function attPush(){if(!AT.room)return;const c=S.classes.find(x=>x.id===AT.cid);AT.room.presence({r:'host',mode:'att',v:AT.v,code:AT.code,title:(c?c.name:'Class')+' · check-in',ros:AT.ros,ok:Object.fromEntries(Object.entries(AT.seen).map(([n,x])=>[n,x.k])),bad:AT.bad}).catch(()=>{})}
-function attPeers(ch){const c=S.classes.find(x=>x.id===AT.cid);if(!c)return;let ch2=false;(ch.peers||[]).forEach(p=>{const q=p.presence||{};if(q.r!=='p'||q.mode!=='att'||!q.name||!AT.ros.includes(q.name)||AT.seen[q.name])return;const t=String(q.tok||'');if([AT.tok,...AT.old].includes(t)){const st=c.students.find(s=>s.name===q.name);if(!st)return;const k=(Date.now()-AT.start)/60000>AT.late?'L':'P';const kA=S.active,kD=S.sel.attDate;S.active=c.id;S.sel.attDate=AT.date;try{setAtt(st.id,k,false)}finally{S.active=kA;S.sel.attDate=kD}AT.seen[q.name]={k,t:Date.now(),dev:q.dev||''};delete AT.bad[q.name];if(q.dev){AT.dev[q.dev]=AT.dev[q.dev]||[];if(!AT.dev[q.dev].includes(q.name))AT.dev[q.dev].push(q.name)}ch2=true}else if(AT.bad[q.name]!==t){AT.bad[q.name]=t;ch2=true}});if(ch2){save();AT.v++;attPush();attModal(true)}}
-function attModal(quiet){if(!AT.on)return;if(quiet&&!document.getElementById('atBox'))return;const c=S.classes.find(x=>x.id===AT.cid);const link=liveLinkFor(AT,AT.tok);const seen=Object.entries(AT.seen).sort((a,b)=>a[1].t-b[1].t);const shared=new Set(Object.values(AT.dev).filter(a=>a.length>1).flat());const miss=AT.ros.filter(n=>!AT.seen[n]);
+function attPush(){if(!AT.room)return;const c=S.classes.find(x=>x.id===AT.cid);AT.room.presence({r:'host',mode:'att',v:AT.v,code:AT.code,title:(c?c.name:'Class')+' · check-in',geo:!!AT.geo,ros:AT.ros,ok:Object.fromEntries(Object.entries(AT.seen).map(([n,x])=>[n,x.k])),bad:AT.bad}).catch(()=>{})}
+function attPeers(ch){const c=S.classes.find(x=>x.id===AT.cid);if(!c)return;let ch2=false;(ch.peers||[]).forEach(p=>{const q=p.presence||{};if(q.r!=='p'||q.mode!=='att'||!q.name||!AT.ros.includes(q.name)||AT.seen[q.name])return;const t=String(q.tok||'');if([AT.tok,...AT.old].includes(t)){const st=c.students.find(s=>s.name===q.name);if(!st)return;const k=(Date.now()-AT.start)/60000>AT.late?'L':'P';const kA=S.active,kD=S.sel.attDate;S.active=c.id;S.sel.attDate=AT.date;try{setAtt(st.id,k,false)}finally{S.active=kA;S.sel.attDate=kD}AT.seen[q.name]={k,t:Date.now(),dev:q.dev||'',loc:q.loc&&typeof q.loc==='object'&&isFinite(q.loc.a)&&isFinite(q.loc.o)?{a:+q.loc.a,o:+q.loc.o,c:+q.loc.c||0}:(q.loc==='no'?'no':null)};delete AT.bad[q.name];if(q.dev){AT.dev[q.dev]=AT.dev[q.dev]||[];if(!AT.dev[q.dev].includes(q.name))AT.dev[q.dev].push(q.name)}ch2=true}else if(AT.bad[q.name]!==t){AT.bad[q.name]=t;ch2=true}});if(ch2){save();AT.v++;attPush();attModal(true)}}
+function attModal(quiet){if(!AT.on)return;if(quiet&&!document.getElementById('atBox'))return;const c=S.classes.find(x=>x.id===AT.cid);const link=liveLinkFor(AT,AT.tok);const seen=Object.entries(AT.seen).sort((a,b)=>a[1].t-b[1].t);const shared=new Set(Object.values(AT.dev).filter(a=>a.length>1).flat());const miss=AT.ros.filter(n=>!AT.seen[n]);const far=attFar();
  modal(`<div id="atBox"><div class="sheet-h"><i></i></div><h2>📱 QR check-in · ${esc(c?c.name:'')}</h2><div class="at-top">${link?`<div class="lv-qr at-qr">${qrSVG(link)}</div>`:''}<div class="at-num"><span>Check-in number</span><b>${AT.tok}</b><small>changes in <span id="atLeft">${AT.left} s</span></small><span class="small at-code">Code <span class="at-cv">${AT.code}</span> · ${link?esc(link.replace(/^https?:\/\//,'').replace(/-\d{4}$/,'')):'Teacher Desk → 🙋 Join'}</span></div></div>
- <div class="at-stats"><span><b>${seen.filter(x=>x[1].k==='P').length}</b> present</span><span><b>${seen.filter(x=>x[1].k==='L').length}</b> late</span><span><b>${miss.length}</b> not yet</span><label>Late after <input type="number" min="0" value="${AT.late}" style="width:64px" onchange="AT.late=+this.value||0;S.attLate=AT.late;save()"> min</label></div>
- ${seen.length?`<div class="at-list">${seen.map(([n,x])=>`<span class="at-c ${x.k==='L'?'l':''}">${esc(n)}${x.k==='L'?' · late':''}${shared.has(n)?' <b title="Checked in from the same phone as another student">⚠︎ same phone</b>':''}</span>`).join('')}</div>`:'<p class="muted small">Students scan the QR code or open the join page and type the code and the check-in number.</p>'}
- ${shared.size?'<p class="small" style="color:var(--red)">⚠︎ Some names were checked in from one phone. Check that those students are here.</p>':''}
+ <div class="at-stats"><span><b>${seen.filter(x=>x[1].k==='P').length}</b> present</span><span><b>${seen.filter(x=>x[1].k==='L').length}</b> late</span><span><b>${miss.length}</b> not yet</span><label>Late after <input type="number" min="0" value="${AT.late}" style="width:64px" onchange="AT.late=+this.value||0;S.attLate=AT.late;save()"> min</label><label class="at-geo" title="Students’ phones share their location once; anyone far from the class is flagged. Locations are never saved."><input type="checkbox" ${AT.geo?'checked':''} onchange="attGeoSet(this.checked)"> 📍 Check they’re in the room</label></div>
+ ${seen.length?`<div class="at-list">${seen.map(([n,x])=>`<span class="at-c ${x.k==='L'?'l':''}">${esc(n)}${x.k==='L'?' · late':''}${shared.has(n)?' <b title="Checked in from the same phone as another student">⚠︎ same phone</b>':''}${far[n]?` <b class="far" title="${far[n]==='no'?'This phone didn’t share its location':'This phone was about '+far[n]+' m from the class'}">📍 ${far[n]==='no'?'no location':'far · '+(far[n]>=1000?(far[n]/1000).toFixed(1)+' km':far[n]+' m')}</b>`:''}</span>`).join('')}</div>`:'<p class="muted small">Students scan the QR code or open the join page and type the code and the check-in number.</p>'}
+ ${shared.size?'<p class="small" style="color:var(--red)">⚠︎ Some names were checked in from one phone. Check that those students are here.</p>':''}${Object.keys(far).length?'<p class="small" style="color:var(--red)">📍 Some check-ins came from far away or without a location. Check that those students are here.</p>':''}${AT.geo?`<p class="small muted">📍 ${AT.me?'Comparing with your location (±'+AT.me.c+' m).':'Comparing students with each other — allow location on this device to compare with yours.'} Locations are only used during check-in and are never saved.</p>`:''}
  ${miss.length&&seen.length?`<details><summary class="small">Not checked in yet (${miss.length})</summary><p class="small">${miss.map(esc).join(', ')}</p></details>`:''}
  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="attFinish(false)">Stop</button><button class="btn pri" onclick="attFinish(true)">Finish · mark the rest absent</button></div></div>`)}
 function attFinish(abs){const c=S.classes.find(x=>x.id===AT.cid);let n=0;if(abs&&c){const kA=S.active,kD=S.sel.attDate;S.active=c.id;S.sel.attDate=AT.date;try{const day=((+c.periods||1)>1?(((c.attP||{})[AT.date]||{})[+S.sel.attP||1]||{}):(c.att[AT.date]||{}));c.students.forEach(s=>{if(!AT.seen[s.name]&&!day[s.id]){setAtt(s.id,'A',false);n++}})}finally{S.active=kA;S.sel.attDate=kD}}const k=Object.keys(AT.seen).length;attStop();save();closeModal();render();toast(`${k} checked in`+(abs?` · ${n} marked absent`:''))}
@@ -4093,7 +4106,10 @@ function attDraw(H){const me=PLAY.attName,ok=me&&H.ok&&H.ok[me];
  if(ok)return `<div class="pl-card"><div class="pl-big">✅</div><h2>${ok==='L'?'Marked late':'You’re marked present'}, ${esc(me)}</h2><p class="muted">${esc(H.title||'')} · ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</p></div>`;
  const bad=me&&H.bad&&H.bad[me]&&H.bad[me]===String(PLAY.tok||'');const ask=!PLAY.tok||bad;
  return `<div class="pl-card"><h2>${esc(H.title||'Check-in')}</h2>${ask?`<label>Check-in number on the board</label><input id="atTok" inputmode="numeric" maxlength="4" class="pl-code" placeholder="0000" autocomplete="off">`:''}${bad?'<p class="small" style="color:var(--red)">That number has changed. Type the new number from the board, then tap your name.</p>':''}<p class="muted" style="margin:12px 0 6px">Tap your name</p><div class="at-ros">${(H.ros||[]).map(n=>`<button class="btn${n===me?' pri':''}" data-n="${esc(n)}" onclick="attSend(this.dataset.n)">${esc(n)}</button>`).join('')}</div>${me&&!bad?'<p class="small muted" style="margin-top:10px">Checking in…</p>':''}</div>`}
-function attSend(n){const t=document.getElementById('atTok');if(t){const v=t.value.trim();if(!/^\d{4}$/.test(v)){toast('Type the 4-digit number from the board');return}PLAY.tok=v}PLAY.attName=n;PLAY.room.presence({r:'p',mode:'att',name:n,tok:String(PLAY.tok),dev:devId()}).catch(()=>{});playDraw()}
+async function attSend(n){const t=document.getElementById('atTok');if(t){const v=t.value.trim();if(!/^\d{4}$/.test(v)){toast('Type the 4-digit number from the board');return}PLAY.tok=v}PLAY.attName=n;playDraw();let loc;if(PLAY.host&&PLAY.host.geo){toast('Your teacher checks that you’re in the room — allow location');if(PLAY.loc===undefined)PLAY.loc=(await geoGet(10000))||'no';loc=PLAY.loc}PLAY.room.presence({r:'p',mode:'att',name:n,tok:String(PLAY.tok),dev:devId(),loc}).catch(()=>{})}
+function attGeoSet(on){AT.geo=on;S.attGeo=on;save();AT.v++;attPush();attModal(true);if(on&&!AT.me)attGeoMe()}
+async function attGeoMe(){const p=await geoGet(12000);if(p&&AT.on){AT.me=p;attModal(true)}}
+function attFar(){const o={};if(!AT.geo)return o;const E=Object.entries(AT.seen);const pts=E.map(e=>e[1].loc).filter(l=>l&&l!=='no');const ref=AT.me||(pts.length>=3?geoMid(pts):null);E.forEach(([n,x])=>{if(x.loc==='no'){o[n]='no';return}if(!x.loc||!ref)return;const d=geoDist(ref,x.loc),lim=150+Math.min(400,(x.loc.c||0)+(ref.c||0));if(d>lim)o[n]=d});return o}
 /* ---------- grade check: each student sees only their own grades, unlocked with a PIN ---------- */
 let GC={on:false};
 const PIN_A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -4155,7 +4171,7 @@ async function abRun(manual){if(window.TD_DEMO)return false;const name='Teacher 
 async function abPick(){try{if(window.GDDesktop&&GDDesktop.chooseFolder){const d=await GDDesktop.chooseFolder();if(d){S.abDir=d;save();await abRun(true)}return}const h=await window.showDirectoryPicker({id:'td-backup',mode:'readwrite'});AB.h=h;await abIDB(1,h);S.abOn=true;save();await abRun(true)}catch(e){if(e&&e.name!=='AbortError')toast('This browser can’t use a backup folder here. Use “Back up now” and save the file to Google Drive or iCloud.')}}
 function abDue(){return !S.abLast||daysSince(S.abLast)>=(+S.abEvery||7)}
 function abAuto(){if(window.PLAYMODE||window.TD_DEMO||S.abOn===false||!S.setup)return;if(abDue())abRun(false).then(ok=>{if(S.view==='settings')render()})}
-setTimeout(()=>{try{abAuto()}catch(e){}},9000);setInterval(()=>{try{abAuto()}catch(e){}},6*3600*1000);
+setTimeout(()=>{try{abAuto()}catch(e){}},9000);setTimeout(()=>{try{if(S.view==='home')permFirst()}catch(e){}},5000);setInterval(()=>{try{abAuto()}catch(e){}},6*3600*1000);
 function abCardHTML(){const k=abKind(),on=S.abOn!==false;const where={desktop:S.abWhere||S.abDir||'your iCloud Drive or OneDrive folder (or Documents)',android:'Downloads › Teacher Desk on this tablet or phone',folder:AB.h||S.abWhere?'the “'+esc(S.abWhere||(AB.h&&AB.h.name)||'')+'” folder':'a folder you choose',manual:''}[k];
  return `<div class="card"><h2>☁️ Automatic backup</h2>${k==='manual'?`<p class="small muted" style="margin-top:0">This browser can’t save files on its own. Teacher Desk reminds you on Home when a backup is due; tap <b>Back up now</b> and choose <b>Save to Files → iCloud Drive</b> or Google Drive.</p>`:`<label class="row" style="gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" ${on?'checked':''} onchange="S.abOn=this.checked;save();render()"> Back up automatically</label><p class="small muted">${on?`Every <select style="width:auto;display:inline-block;padding:2px 6px" onchange="S.abEvery=+this.value;save()">${[[1,'day'],[7,'week'],[14,'2 weeks']].map(([v,l])=>`<option value="${v}"${(+S.abEvery||7)===v?' selected':''}>${l}</option>`).join('')}</select> to ${where}.`:'Off.'} ${k==='desktop'?'Choose your Google Drive, iCloud Drive or OneDrive folder so the copy also leaves this computer. The last 12 are kept.':k==='android'?'Copy them to Google Drive now and then (Drive → + → Upload) so a lost tablet doesn’t lose them.':'Pick a folder inside Google Drive or iCloud Drive on this computer so the copy leaves this device. The last 12 are kept.'}</p>`}
  <p class="small">${S.abLast?'Last automatic backup: '+niceD(S.abLast)+(S.abWhere?' · '+esc(S.abWhere):''):'No automatic backup yet.'}${S.abNeedOk?' <b style="color:var(--red)">Tap “Back up now” to allow the folder again.</b>':''}</p><div class="row">${k==='desktop'||k==='folder'?`<button class="btn" onclick="abPick()">📁 ${k==='folder'&&!S.abWhere?'Choose folder':'Change folder'}</button>`:''}<button class="btn pri" onclick="abRun(true)">Back up now</button></div></div>`}
@@ -4167,6 +4183,89 @@ function a11yCardHTML(){const a=a11yGet();const sz=a.size||100;return `<div clas
  <label class="row" style="gap:8px;font-weight:500;color:var(--ink);margin-top:12px"><input type="checkbox" class="switch" ${a.contrast?'checked':''} onchange="a11ySet('contrast',this.checked)"> High contrast</label><p class="small muted" style="margin:2px 0 8px">Solid backgrounds, darker text and clear borders.</p>
  <label class="row" style="gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" ${a.bold?'checked':''} onchange="a11ySet('bold',this.checked)"> Bolder text</label>
  <label class="row" style="gap:8px;font-weight:500;color:var(--ink);margin-top:8px"><input type="checkbox" class="switch" ${a.motion?'checked':''} onchange="a11ySet('motion',this.checked)"> Reduce motion</label><p class="small muted" style="margin:2px 0 0">No animations or sliding tiles; easier on older devices.</p><p class="small muted">These settings are for this device.</p></div>`}
+/* ================= 2.7.0: device permissions (notifications, sounds, camera, microphone, location, email, files) on Android, Mac, Windows and the web ================= */
+const PERM_L=[['notify','🔔','Notifications','Reminders for classes, due dates and attendance.'],['sound','🔊','Alert sounds','A sound and vibration with each reminder and timer.'],['camera','📷','Camera','Student photos and scanning answer sheets.'],['mic','🎙️','Microphone','The classroom noise meter. Sound is never recorded.'],['location','📍','Location','QR check-in can confirm students are really in the room.'],['email','✉️','Email','Email parents, and send reports as attachments.'],['files','📁','Files','Save reports and backups; open class lists.']];
+const permKind=()=>window.GDAndroid&&GDAndroid.perms?'android':window.GDDesktop&&GDDesktop.perms?'desktop':'web';
+const PERM={st:null};
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function permWebQ(n){try{return (await navigator.permissions.query({name:n})).state}catch(e){return 'prompt'}}
+async function permStatus(){const k=permKind();let o={};
+ try{if(k==='android')o=JSON.parse(GDAndroid.perms())||{};else if(k==='desktop')o=(await GDDesktop.perms())||{}}catch(e){o={}}
+ if(!o.notify)o.notify='Notification' in window?{s:Notification.permission==='granted'?'granted':Notification.permission==='denied'?'denied':'prompt'}:{s:'na',note:isIOS()?'On iPhone and iPad: tap Share → Add to Home Screen, then open Teacher Desk from the Home Screen to get notifications.':'This browser can’t show notifications.'};
+ if(!o.sound)o.sound={s:'granted',note:'Tap Test to hear the reminder sound.'};
+ if(k==='desktop'&&!o.location){const g=localStorage.getItem('td-geo');o.location=g==='ok'?{s:'granted'}:g==='fail'?{s:'off',note:'Location didn’t answer. Turn on Location Services for Teacher Desk, then tap Allow again.'}:{s:'prompt'}}
+ for(const [key,n] of [['camera','camera'],['mic','microphone'],['location','geolocation']])if(!o[key]){const has=key==='location'?'geolocation' in navigator:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);o[key]=has?{s:await permWebQ(n)}:{s:'na'}}
+ if(k==='web'&&o.location&&o.location.s==='granted'&&localStorage.getItem('td-geo')==='fail')o.location={s:'off',note:'The last location check failed. Turn on Location Services for Teacher Desk.'};
+ if(!o.email)o.email={s:'granted',note:'Opens your default email app.'};
+ if(!o.files)o.files={s:'granted',note:k==='android'?'Saved to Downloads › Teacher Desk.':''};
+ PERM.st=o;return o}
+const PERM_CHIP={granted:['ok','Allowed'],denied:['bad','Blocked'],prompt:['ask','Not asked yet'],off:['warn','Off in system settings'],na:['na','Not on this device']};
+function permRowsHTML(o){return PERM_L.map(([k,ic,t,d])=>{const x=o[k]||{s:'na'},c=PERM_CHIP[x.s]||PERM_CHIP.na;
+  const btn=x.s==='prompt'?`<button class="btn sm pri" onclick="permAsk('${k}')">Allow</button>`:(x.s==='denied'||x.s==='off')?`<button class="btn sm pri" onclick="permSettings('${k}')">Open settings</button>`:(x.s==='granted'&&['notify','sound','email'].includes(k))?`<button class="btn sm" onclick="permTest('${k}')">Test</button>`:'';
+  const extra=x.fix?`<button class="btn sm" onclick="permSettings('${x.fix}')">${esc(x.fixL||'Fix')}</button>`:'';
+  return `<div class="pm-row"><span class="pm-ic">${ic}</span><div class="pm-tx"><b>${t}</b><small>${d}</small>${x.note?`<small class="pm-note">${esc(x.note)}</small>`:''}</div><div class="pm-act"><span class="pm-chip ${c[0]}">${c[1]}</span>${btn}${extra}</div></div>`}).join('')}
+function permDraw(){document.querySelectorAll('.pm-rows').forEach(el=>{el.innerHTML=PERM.st?permRowsHTML(PERM.st):'<p class="small muted">Checking…</p>'});const a=document.getElementById('pmAll');if(a&&PERM.st)a.style.display=Object.values(PERM.st).some(x=>x.s==='prompt')?'':'none'}
+function permRefresh(){if(!document.querySelector('.pm-rows'))return;permStatus().then(permDraw).catch(()=>{})}
+const permWhere=()=>({android:'your phone or tablet',desktop:window.GDDesktop&&GDDesktop.platform==='darwin'?'this Mac':'this PC',web:'this browser'})[permKind()];
+function permCardHTML(){setTimeout(permRefresh,0);return `<div class="card"><h2>🔐 Device permissions</h2><p class="small muted" style="margin:0 0 6px">What Teacher Desk may use on ${permWhere()}. Nothing is shared; each one is only used for the job shown.</p><div class="pm-rows">${PERM.st?permRowsHTML(PERM.st):'<p class="small muted">Checking…</p>'}</div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" onclick="permRefresh()">Check again</button><button class="btn pri" id="pmAll" onclick="permAll()">Allow all</button></div></div>`}
+function permSheet(){modal(`<div class="sheet-h"><i></i></div><h2>🔐 Let Teacher Desk work fully</h2><p class="small muted" style="margin:0 0 8px">So reminders can ring, photos and answer sheets can be scanned, check-in can confirm the room, and emails open with files attached. You can change these any time in Settings › Device permissions.</p><div class="pm-rows"><p class="small muted">Checking…</p></div><div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" onclick="closeModal()">Later</button><button class="btn pri" id="pmAll" onclick="permAll()">Allow all</button></div>`);permRefresh()}
+function permFirst(){try{if(localStorage.getItem('td-perm1')||window.TD_DEMO||window.PLAYMODE||!S.setup||/#(join|view|parent)/.test(location.hash))return;if(document.getElementById('modal')?.classList.contains('on'))return;localStorage.setItem('td-perm1','1');permSheet()}catch(e){}}
+async function permAndroid(key){return new Promise(r=>{let done=false;window.tdPermDone=()=>{if(!done){done=true;r()}};try{GDAndroid.ask(key)}catch(e){done=true;r()}setTimeout(()=>{if(!done){done=true;r()}},90000)})}
+async function permWebAsk(key){try{
+  if(key==='notify'&&'Notification' in window)await Notification.requestPermission();
+  else if(key==='camera'||key==='mic'){const st=await navigator.mediaDevices.getUserMedia(key==='camera'?{video:true}:{audio:true});st.getTracks().forEach(t=>t.stop())}
+  else if(key==='location'){const p=await geoGet(12000);if(!p&&permKind()==='desktop')toast('Location didn’t answer. Turn on Location Services for Teacher Desk.')}
+  else if(key==='sound')chime(true)}catch(e){}}
+async function permAsk(key){const k=permKind();
+  if(k==='android')await permAndroid(key);
+  else{let h=false;if(k==='desktop'&&GDDesktop.ask){try{h=await GDDesktop.ask(key)}catch(e){}}if(!h)await permWebAsk(key)}
+  await permStatus();permDraw()}
+async function permAll(){const o=PERM.st||await permStatus();const k=permKind();
+  if(k==='android')await permAndroid('all');
+  else for(const key of ['notify','camera','mic','location'])if((o[key]||{}).s==='prompt'){let h=false;if(k==='desktop'&&GDDesktop.ask){try{h=await GDDesktop.ask(key)}catch(e){}}if(!h)await permWebAsk(key)}
+  await permStatus();permDraw();const left=Object.values(PERM.st).filter(x=>x.s==='denied'||x.s==='off').length;toast(left?'Some are still blocked — tap Open settings next to them':'All set ✓')}
+function permSettings(key){const k=permKind();
+  if(k==='android'){try{GDAndroid.openSettings(key)}catch(e){}return}
+  if(k==='desktop'&&GDDesktop.openSettings){GDDesktop.openSettings(key);return}
+  toast(isIOS()?'Open the Settings app › Safari (or Teacher Desk) to allow it':'Click the lock icon next to the address bar to allow it',4200)}
+function permTest(key){const k=permKind();
+  if(key==='notify'){const t='Teacher Desk',b='Test reminder — notifications are working.';
+    if(k==='android'&&GDAndroid.testNotify){GDAndroid.testNotify(t,b);toast('Sent a test notification');return}
+    if(k==='desktop'&&GDDesktop.notify){GDDesktop.notify(t,b);chime();toast('Sent a test notification');return}
+    try{new Notification(t,{body:b});chime();toast('Sent a test notification')}catch(e){toast('This browser blocked the notification')}return}
+  if(key==='sound'){if(k==='android'&&GDAndroid.testNotify){GDAndroid.testNotify('Teacher Desk','Test sound 🔊')}chime(true);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}return}
+  if(key==='email')emailTo(S.email||'','Teacher Desk email test','If you can read this, Teacher Desk can open your email app.\n\n'+(S.teacher||''))}
+window.tdResume=permRefresh;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)permRefresh()});
+
+/* a gentle two-note chime for reminders (the loud alarm stays for timers) */
+function chime(loud){try{const a=audioCtx();if(!a)return;const t=a.currentTime;[[880,0],[1318.5,.18]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(loud?.5:.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.9);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+1)})}catch(e){}}
+
+/* location: only asked for when it's used, never saved */
+function geoGet(ms){return new Promise(r=>{if(!('geolocation' in navigator)){r(null);return}let done=false;const fin=v=>{if(done)return;done=true;try{localStorage.setItem('td-geo',v?'ok':'fail')}catch(e){}r(v)};
+  try{navigator.geolocation.getCurrentPosition(p=>fin({a:+p.coords.latitude.toFixed(5),o:+p.coords.longitude.toFixed(5),c:Math.round(p.coords.accuracy||0)}),()=>fin(null),{enableHighAccuracy:true,timeout:ms||10000,maximumAge:60000})}catch(e){fin(null)}setTimeout(()=>fin(null),(ms||10000)+2000)})}
+function geoDist(p,q){const R=6371000,toR=x=>x*Math.PI/180,dA=toR(q.a-p.a),dO=toR(q.o-p.o);const h=Math.sin(dA/2)**2+Math.cos(toR(p.a))*Math.cos(toR(q.a))*Math.sin(dO/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+function geoMid(L){if(!L.length)return null;const m=a=>{const s=a.slice().sort((x,y)=>x-y);return s[s.length>>1]};return{a:m(L.map(p=>p.a)),o:m(L.map(p=>p.o)),c:0}}
+
+/* email: one place that opens the mail app, with or without an attached file */
+const mE=x=>encodeURIComponent(x||'').replace(/%40/g,'@').replace(/%2C/g,',');
+function mailHref(to,subj,body,bcc){const q=[];if(bcc)q.push('bcc='+mE(bcc));if(subj)q.push('subject='+encodeURIComponent(subj));if(body)q.push('body='+encodeURIComponent(body));return 'mailto:'+mE(to)+(q.length?'?'+q.join('&'):'')}
+function emailTo(to,subj,body,bcc){location.href=mailHref(to,subj,body,bcc)}
+async function emailFile(blob,name,to,subj,body){subj=subj||name;body=body||'';
+  try{
+  if(window.GDAndroid&&GDAndroid.emailFile){const b64=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=j;f.readAsDataURL(blob)});const r=GDAndroid.emailFile(name,blob.type||'application/octet-stream',b64,to||'',subj,body);if(r==='ok')return;toast(r||'No email app found')}
+  else if(window.GDDesktop&&GDDesktop.emailFile){const r=await GDDesktop.emailFile({name,data:new Uint8Array(await blob.arrayBuffer()),to:to||'',subject:subj,body});if(r&&r.ok){toast(r.msg||'Email opened',5000);return}}
+  else{const f=new File([blob],name,{type:blob.type||'application/octet-stream'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:subj,text:body});return}catch(e){if(e&&e.name==='AbortError')return}}}
+  }catch(e){}
+  await download(blob,name);toast('Saved “'+name+'”. Attach it to the email that opens.',5000);setTimeout(()=>emailTo(to,subj,body+(body?'\n\n':'')+'(Attachment: '+name+')'),700)}
+
+/* pick a parent's email or number from the device's contacts */
+const canPick=()=>!!(window.GDAndroid&&GDAndroid.pickContact)||('contacts' in navigator&&'select' in (navigator.contacts||{}));
+async function pickInto(btn,key,kind){const inp=btn.parentElement.querySelector('input');let v='';
+  if(window.GDAndroid&&GDAndroid.pickContact){v=await new Promise(r=>{window.tdPicked=x=>r(x&&x.value||'');try{GDAndroid.pickContact(kind)}catch(e){r('')}});}
+  else{try{const L=await navigator.contacts.select([kind==='email'?'email':'tel'],{multiple:false});v=((L[0]||{})[kind==='email'?'email':'tel']||[])[0]||''}catch(e){}}
+  if(v&&inp){inp.value=v;stuSet(key,v);toast('Added from contacts')}}
+
 
 /* ================= 2.4.0: student photos & call-on, test sets & answer sheets, sheet scanning, paper item analysis, consolidation, similarity pre-check, restore preview, read-only view ================= */
 /* ---------- student photos ---------- */
@@ -5654,10 +5753,11 @@ let _wLast='';
 function remSync(){let L=[];try{L=remList()}catch(e){return}
   if(window.GDAndroid&&GDAndroid.setWidget){try{const w=JSON.stringify(widgetData());if(w!==_wLast){_wLast=w;GDAndroid.setWidget(w)}}catch(e){}}
   if(window.GDAndroid&&GDAndroid.setReminders){try{const j=JSON.stringify(L.slice(0,60).map(x=>({id:x.id,at:x.at,title:x.title,body:x.body})));if(j!==window._rLast){window._rLast=j;GDAndroid.setReminders(j)}}catch(e){}}
+  if(window.GDDesktop&&GDDesktop.setReminders){try{const j=JSON.stringify(L.slice(0,60).map(x=>({id:x.id,at:x.at,title:x.title,body:x.body})));if(j!==window._rLast){window._rLast=j;GDDesktop.setReminders(j)}}catch(e){}}
   clearTimeout(remTimer);const nx=L.find(x=>x.at>Date.now());if(nx&&nx.at-Date.now()<864e5)remTimer=setTimeout(()=>remFire(nx),Math.max(1000,nx.at-Date.now()));
   const b=document.getElementById('remBadge');if(b){const n=L.filter(x=>x.at-Date.now()<864e5).length;b.textContent=n||'';b.style.display=n?'':'none'}}
 function remFire(x){if(remSent[x.id])return;remSent[x.id]=1;
-  if(!(window.GDAndroid&&GDAndroid.setReminders)&&'Notification' in window&&Notification.permission==='granted'){try{const n=new Notification(x.title,{body:x.body,tag:x.id});n.onclick=()=>{window.focus();remGo(x)}}catch(e){}}
+  if(!(window.GDAndroid&&GDAndroid.setReminders)&&!(window.GDDesktop&&GDDesktop.setReminders)&&'Notification' in window&&Notification.permission==='granted'){try{const n=new Notification(x.title,{body:x.body,tag:x.id});n.onclick=()=>{window.focus();remGo(x)}}catch(e){}}if(!(window.GDAndroid&&GDAndroid.setReminders)&&!(window.GDDesktop&&GDDesktop.setReminders)&&!document.hidden){chime();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
   toast('🔔 '+x.title+' — '+x.body);setTimeout(remSync,1500)}
 function remGo(x){if(x.cls)S.active=x.cls;closeModal();go(x.go||'home')}
 function remPanel(){const L=remList();window._rl=L;const R=remCfg();
@@ -5666,7 +5766,7 @@ function remPanel(){const L=remList();window._rl=L;const R=remCfg();
    <h3 class="hc-sub" style="margin-top:16px">Remind me about</h3>
    ${[['att','Taking attendance (if not done)'],['evt','Events, holidays and term dates (the day before)'],['due','Assignments due (the day before)'],['week','Friday: send weekly progress']].map(([k,l])=>`<label class="row" style="margin:6px 0;gap:8px;font-weight:500;color:var(--ink)"><input type="checkbox" class="switch" ${R[k]?'checked':''} onchange="remCfg().${k}=this.checked;save();remSync();remPanel()"> ${l}</label>`).join('')}
    <div class="grid2" style="margin-top:8px"><div><label>Attendance reminder (minutes after class starts)</label><select onchange="remCfg().attMin=+this.value;save();remSync()">${[5,10,15,20,30].map(n=>`<option${n===+R.attMin?' selected':''}>${n}</option>`).join('')}</select></div><div><label>Day-before reminders at</label><input type="time" value="${esc(R.time||'18:00')}" onchange="remCfg().time=this.value;save();remSync()"></div></div>
-   ${window.GDAndroid&&GDAndroid.setReminders?'<p class="small muted">Reminders appear as phone notifications, even when Teacher Desk is closed.</p>':'Notification' in window?(Notification.permission==='granted'?'<p class="small muted">✅ Notifications are on while Teacher Desk is open in this browser.</p>':`<button class="btn" style="margin-top:8px" onclick="Notification.requestPermission().then(()=>remPanel())">Allow notifications in this browser</button><p class="small muted">Without notifications, reminders show inside Teacher Desk while it’s open.</p>`):''}`)}
+   ${window.GDAndroid&&GDAndroid.setReminders?'<p class="small muted">Reminders appear as phone notifications with sound, even when Teacher Desk is closed.</p><button class="btn sm" onclick="closeModal();go(\'settings\')">Check notification permissions</button>':window.GDDesktop&&GDDesktop.setReminders?'<p class="small muted">Reminders appear as desktop notifications with sound while Teacher Desk is running'+(GDDesktop.platform==='darwin'?' (even with the window closed)':'')+'.</p>':'Notification' in window?(Notification.permission==='granted'?'<p class="small muted">✅ Notifications are on while Teacher Desk is open in this browser.</p>':`<button class="btn" style="margin-top:8px" onclick="Notification.requestPermission().then(()=>remPanel())">Allow notifications in this browser</button><p class="small muted">Without notifications, reminders show inside Teacher Desk while it’s open.</p>`):''}`)}
 
 /* ========== PARENT PROGRESS PAGES ========== */
 function parentData(c,s){const f=stuFinal(c,s.id);const A=c.asg.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,12).map(a=>{const v=c.scores[a.id]?.[s.id];const cv=cellVal(v);
@@ -5708,12 +5808,12 @@ async function parentBoot(){try{const h=location.hash.slice(8).replace(/-/g,'+')
   const d=JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
   document.body.innerHTML='';const f=document.createElement('iframe');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';f.title='Progress';f.srcdoc=parentHTML(d);document.body.appendChild(f)}
   catch(e){document.body.innerHTML='<p style="font:16px sans-serif;padding:30px">This progress link is damaged. Please ask the teacher for a new one.</p>'}}
-async function parentShare(sid){const c=cls(),s=c.students.find(x=>x.id===sid);if(!s)return;const D=parentData(c,s);const link=await parentLink(D).catch(()=>null);window._pd=D;window._pl=link;
+async function parentShare(sid){const c=cls(),s=c.students.find(x=>x.id===sid);if(!s)return;const D=parentData(c,s);const link=await parentLink(D).catch(()=>null);window._pd=D;window._pl=link;window._pdTo=s.email||s.pemail||'';
   const body=`Hello ${s.parent||''},\n\nHere is ${firstName(s.name)}'s latest progress in ${c.name}:\n${link||'(see the attached page)'}\n\nBest regards,\n${S.teacher||''}`;
   modal(`<div class="sheet-h"><i></i></div><div class="head" style="margin-bottom:6px"><h2 style="flex:1;margin:0">Share ${esc(firstName(s.name))}’s progress</h2><button class="btn ghost sm" onclick="closeModal()">Close</button></div>
   <p class="small muted" style="margin:0 0 12px">A private page with grades, recent work, missing work, attendance and your comment. It’s a snapshot of today — share a new one any time.</p>
   ${link?`<div class="lv-join" style="margin:0 0 12px"><div class="lv-qr">${qrSVG(link)}</div><div style="flex:1;min-width:180px"><span>Parents scan or open this link</span><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn sm" style="background:#fff;color:#14806a" onclick="navigator.clipboard.writeText(window._pl).then(()=>toast('Link copied'))">Copy link</button>${s.email?`<a class="btn sm" style="background:#fff;color:#14806a" href="mailto:${esc(s.email)}?subject=${encodeURIComponent(firstName(s.name)+' – progress in '+c.name)}&body=${encodeURIComponent(body)}">Email ${esc(s.parent||'parent')}</a>`:''}</div></div></div>`:''}
-  <div class="sheet-list"><button onclick="deliver(new Blob([parentHTML(window._pd)],{type:'text/html'}),window._pd.name+' - progress.html',false)"><span>📄</span><b>Download the progress page</b><small>Attach it to an email or message. Opens in any browser</small></button>
+  <div class="sheet-list"><button onclick="emailFile(new Blob([parentHTML(window._pd)],{type:'text/html'}),window._pd.name+' - progress.html',window._pdTo,'Progress report: '+window._pd.name,'Good day,\\n\\nAttached is the latest progress page for '+window._pd.name+'. Open it in any browser.\\n\\n'+(S.teacher||''))"><span>✉️</span><b>Email the page as an attachment</b><small>Opens your email app with the progress page attached</small></button><button onclick="deliver(new Blob([parentHTML(window._pd)],{type:'text/html'}),window._pd.name+' - progress.html',false)"><span>📄</span><b>Download the progress page</b><small>Attach it to an email or message. Opens in any browser</small></button>
    <button onclick="closeModal();parentAll()"><span>🗂️</span><b>Pages for the whole class</b><small>One page per student, in a single .zip</small></button></div>`)}
 function parentAll(){const c=cls();const files=c.students.map(s=>({name:s.name.replace(/[\\/:*?"<>|]+/g,'')+' - progress.html',data:parentHTML(parentData(c,s))}));
   deliver(new Blob(zip(files),{type:'application/zip'}),c.name+' - progress pages.zip',false);toast(files.length+' progress pages made')}
@@ -5792,7 +5892,7 @@ function vSettings(){
    <div class="deped-box"><label class="row" style="margin:0;gap:8px;font-weight:700;color:var(--ink)"><input type="checkbox" class="switch" ${S.deped&&S.deped.on?'checked':''} onchange="depedEnable(this.checked)"> 🇵🇭 DepEd grading (Philippines)</label>
     <p class="small muted" style="margin:6px 0 0">DepEd Order No. 15, s. 2026: three terms; Written/Oral Works, Performance Tasks and Examinations weighted by subject; Examinations = Summative Test 1 (30%) + Summative Test 2 (30%) + Term Exam (40%). Name the term exam “Term Exam” in the Gradebook. Adds the class record, SF2 and SF9 (Form 138).</p>
     ${S.deped&&S.deped.on?`<label style="margin-top:8px">Transmutation</label><select onchange="S.deped.trans=this.value;save();render()">${Object.entries(DEPED_TRANS).map(([k,l])=>`<option value="${k}"${(S.deped.trans||'adj2026')===k?' selected':''}>${l}</option>`).join('')}</select>`:''}</div></div>
-  ${importCardHTML()} ${levelCardHTML()} ${a11yCardHTML()} ${abCardHTML()} ${paperCardHTML()} ${lockSettingsHTML()} ${syncSettingsHTML()}
+  ${importCardHTML()} ${levelCardHTML()} ${permCardHTML()} ${a11yCardHTML()} ${abCardHTML()} ${paperCardHTML()} ${lockSettingsHTML()} ${syncSettingsHTML()}
   ${sampleCardHTML()}
   <div class="card"><h2>Backup, sync & history</h2>
    <div class="sync-row"><span class="sync-dot ${Cloud.ok?'on':''}"></span><div><b>${Cloud.ok?'Synced to your account':'Saved on this device'}</b><span>${Cloud.ok?'Your work follows you to any device where you open Teacher Desk'+(Cloud.at?' · last sync '+new Date(Cloud.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''):'Open the online Teacher Desk while signed in to sync between devices.'}</span></div></div>
@@ -6101,7 +6201,7 @@ function wzFinish(){ const d=window._wz.d; if(d.level){S.level=d.level;if(d.leve
   if(made.length){S.classes=[...made,...(d.keepSample?S.classes.filter(c=>c.sample):[])];S.active=made[0].id}
   S.setup=true;save();
   const el=document.getElementById('setup');el.classList.add('leaving');setTimeout(()=>{el.classList.remove('on','leaving')},500);
-  S.view='home';lastView=null;render();toast('Your desk is ready');
+  S.view='home';lastView=null;render();toast('Your desk is ready');setTimeout(permFirst,1600);
 }
 
 /* ========== render ========== */
