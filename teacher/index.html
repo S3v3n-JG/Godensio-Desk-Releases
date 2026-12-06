@@ -1581,7 +1581,7 @@ async function lockSave(){const a=document.getElementById('lp1').value,b=documen
 function lockOff(){const c=Lock.cfg;if(!c)return;modal(`<h2>Turn off the app lock?</h2><label>Enter your PIN</label><input id="lpOff" type="password" inputmode="numeric" maxlength="8"><p class="small" id="lpMsg" style="color:var(--red);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="Lock.check(document.getElementById('lpOff').value).then(ok=>{if(ok){Lock.cfg=null;closeModal();render();toast('App lock is off')}else document.getElementById('lpMsg').textContent='Wrong PIN'})">Turn off</button></div>`)}
 
 /* ========== VERSION & UPDATES ========== */
-const TD_VERSION='2.7.1';
+const TD_VERSION='2.7.2';
 const UPD={info:null,newer:false,feed:'https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json'};
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
 const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(location.hostname)&&!window.claude;
@@ -2277,12 +2277,12 @@ function ltQuiet(){ltHush=Date.now()+4000;document.querySelectorAll('.lt.fl').fo
 /* 2.7.1: many tiles move at once — each tile keeps its own rhythm, and every so often a wave sweeps across them all */
 let ltNext=new WeakMap(),ltWaveAt=0,ltWaveN=0;
 function ltWave(L){const cols=Math.max(1,Math.round((document.getElementById('hDock')||{}).clientWidth/((L[0]&&L[0].offsetWidth)||160))||1);const pat=ltWaveN++%3;
-  L.forEach((el,i)=>{const r=Math.floor(i/cols),c=i%cols;const d=pat===0?(r+c)*110:pat===1?c*140+r*40:(Math.abs(c-(cols-1)/2)+r)*120;setTimeout(()=>{if(!document.hidden&&Date.now()>=ltHush&&!el.matches(':hover'))ltFlip(el,3600)},d)})}
-function ltStart(){clearInterval(ltTimer);const tm=localStorage.getItem('td-tiles'),still=tm==='still'||(tm!=='live'&&document.documentElement.classList.contains('a11y-rm'));document.documentElement.classList.toggle('tiles-live',!still);if(still)return;ltWaveAt=Date.now()+9000;
+  L.forEach((el,i)=>{const r=Math.floor(i/cols),c=i%cols;const d=pat===0?(r+c)*170:pat===1?c*210+r*60:(Math.abs(c-(cols-1)/2)+r)*180;setTimeout(()=>{if(!document.hidden&&Date.now()>=ltHush&&!el.matches(':hover'))ltFlip(el,3600)},d)})}
+function ltStart(){clearInterval(ltTimer);const tm=localStorage.getItem('td-tiles'),still=tm==='still'||(tm!=='live'&&document.documentElement.classList.contains('a11y-rm'));document.documentElement.classList.toggle('tiles-live',!still);if(still)return;ltWaveAt=Date.now()+20000;
  ltTimer=setInterval(()=>{try{if(document.hidden||Date.now()<ltHush||S.view!=='home')return;const all=[...document.querySelectorAll('#hDock .lt')];if(!all.length)return;const now=Date.now();
-  if(now>=ltWaveAt){ltWaveAt=now+16000+Math.random()*6000;all.forEach(el=>el.classList.remove('fl'));setTimeout(()=>ltWave(all),450);all.forEach(el=>ltNext.set(el,now+5200+Math.random()*3000));return}
-  const cap=Math.max(2,Math.ceil(all.length*.6));let up=all.filter(x=>x.classList.contains('fl')).length;
-  all.forEach((el,i)=>{let t=ltNext.get(el);if(t===undefined){t=now+400+i*380+Math.random()*1600;ltNext.set(el,t)}if(now<t||el.classList.contains('fl')||el.matches(':hover')||up>=cap)return;up++;const hold=3200+Math.random()*2600;ltFlip(el,hold);ltNext.set(el,now+hold+900+Math.random()*3200)})
+  if(now>=ltWaveAt){ltWaveAt=now+40000+Math.random()*15000;all.forEach(el=>el.classList.remove('fl'));setTimeout(()=>ltWave(all),450);all.forEach(el=>ltNext.set(el,now+6500+Math.random()*4000));return}
+  const cap=Math.max(2,Math.ceil(all.length*.34));let up=all.filter(x=>x.classList.contains('fl')).length;
+  all.forEach((el,i)=>{let t=ltNext.get(el);if(t===undefined){t=now+600+i*700+Math.random()*2500;ltNext.set(el,t)}if(now<t||el.classList.contains('fl')||el.matches(':hover')||up>=cap)return;up++;const hold=4200+Math.random()*2400;ltFlip(el,hold);ltNext.set(el,now+hold+3500+Math.random()*6000)})
  }catch(e){}},400)} document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.lt');ltQuiet();if(t)t.classList.add('press')},{passive:true});
 ['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('.lt.press').forEach(b=>b.classList.remove('press')),{passive:true}));
 addEventListener('scroll',ltQuiet,{passive:true,capture:true});

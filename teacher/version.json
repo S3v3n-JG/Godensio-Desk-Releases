@@ -1,7 +1,7 @@
 {
- "version": "2.7.1",
+ "version": "2.7.2",
  "notes": [
-  "Livelier home tiles: many tiles flip at once, each on its own rhythm, and waves sweep across all of them every so often",
+  "Livelier home tiles at a calmer pace: several tiles flip at once on their own rhythm, with a gentle wave across all of them about once a minute",
   "Settings › Device permissions: see and allow notifications, alert sounds, camera, microphone, location, email and files in one place (Android, Mac, Windows and browsers), with a one-time “Allow all” prompt",
   "Reminders ring with sound and vibration and arrive on time (Android “Alarms & reminders”); desktop reminders show as Mac/Windows notifications",
   "Email any report as a PDF attachment, and email a parent’s progress page as an attachment — Gmail/Outlook on Android, Apple Mail on Mac, Outlook on Windows",
