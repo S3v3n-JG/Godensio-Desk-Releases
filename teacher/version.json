@@ -1,10 +1,10 @@
 {
- "version": "2.18.1",
+ "version": "2.18.2",
  "notes": [
-  "Every Word, Excel, PowerPoint and PDF file Teacher Desk makes opens straight in Office Desk",
-  "PIN slips (PDF) and other PDFs now work in the Android app",
-  "Certificates, ID cards and name tags open the print screen with Save as PDF on Android"
+  "Mac: the app is now signed, so macOS no longer calls it damaged",
+  "Every Word, Excel, PowerPoint and PDF file opens straight in Office Desk",
+  "PIN slips (PDF) work in the Android app"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.1/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.1"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.2/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.2"
 }
