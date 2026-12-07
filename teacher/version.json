@@ -1,10 +1,10 @@
 {
- "version": "2.17.1",
+ "version": "2.17.2",
  "notes": [
-  "User guide: new section on updates",
-  "The website shows a download page for Mac, Windows and Android; student and parent links work as before",
-  "Smaller, faster website pages for the live quiz, parent updates, grade views and certificate checks"
+  "New-mail alerts even when Teacher Desk is closed: instant on Mac and Windows; about every 15 minutes on Android, or instant if you turn it on",
+  "Closing the window frees its memory; only a small background part keeps running",
+  "Reminders come back after a restart, and no double alerts while Email Desk is open"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.1/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.17.1"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.2/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.17.2"
 }
