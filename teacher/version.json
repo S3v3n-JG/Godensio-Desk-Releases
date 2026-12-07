@@ -1,11 +1,10 @@
 {
- "version": "2.18.16",
+ "version": "2.18.17",
  "notes": [
-  "Godensio AI is ready for every teacher with nothing to set up: free questions included (60 a day per device)",
-  "Godensio AI switches to a backup service automatically when the main one is busy, so answers keep coming",
-  "New floating Godensio AI bubble on every page, including the Office desks: tap to ask, drag it to either side",
-  "Teachers can still add their own free key in Settings for their own allowance"
+  "Question bank: new ready-made 20-item exams for Senior High School (10 subjects), College (8 general education courses) and Master's and PhD (6 courses)",
+  "Updates arrive sooner: the app also checks when you switch back to it or the internet returns",
+  "Includes everything from 2.18.16: Godensio AI ready with no setup and the floating Godensio AI bubble"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.16/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.16"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.17"
 }
