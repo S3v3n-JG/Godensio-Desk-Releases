@@ -1905,7 +1905,7 @@ const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(loca
 async function updFeed(){let f=null;try{const r=await fetch(UPD.feed+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
   if(!f){try{const a=await fetch(UPD.api+'&t='+Date.now(),{cache:'no-store'});if(a.ok){const j=await a.json();f=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(j.content||'').replace(/\s+/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
   if(!f){try{const r=await fetch('https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}}return f}
-const TD_DL_TAG='teacher-2.18.15',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
+const TD_DL_TAG='teacher-2.18.16',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
 async function tdLanding(){const R='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/'+TD_DL_TAG;let f=null;try{f=await updFeed()}catch(e){}const d=Object.assign({},TD_DL_FB,(f&&f.downloads)||{}),v=f&&f.version?f.version:'';
   const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   const B=(k,ic,t,sub)=>`<a class="ld-b${os&&k.startsWith(os)?' on':''}" href="${esc((k==='win'&&d['win-setup'])||d[k]||R)}"><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
@@ -2515,5 +2515,57 @@ if(!TD_WEBLINK){window.PLAYMODE='practice';tdLanding()}
 else if(/^#parent=/.test(location.hash)){window.PLAYMODE='practice';parentBoot()} else if(/^#view=/.test(location.hash)){window.PLAYMODE='practice';viewBoot()} else if(/^#cp=/.test(location.hash)){window.PLAYMODE='practice';cpBoot()} else if(/^#verify=/.test(location.hash)){window.PLAYMODE='practice';tbVerifyBoot()}
 else if(/^#(join|play)(-[a-z]{4})?(-\d{4})?$/i.test(location.hash)){window.PLAYMODE=true;const m=location.hash.match(/-([a-z]{4})(?:-(\d{4}))?$/i);playBoot();if(m){PLAY.code=m[1].toUpperCase();if(m[2])PLAY.tok=m[2];playDraw()}}
 else{window.PLAYMODE='practice';tdLanding()}</script>
+<style>/* Godensio AI floating bubble: on every page, drag it to either side */
+#aiFab{position:fixed;z-index:45;right:18px;top:auto;bottom:22px;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:#0c1d36;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 26px rgba(12,29,54,.45),0 0 0 1.5px rgba(246,213,139,.55);transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1),left .35s cubic-bezier(.22,1,.36,1),top .35s cubic-bezier(.22,1,.36,1);animation:aiBob 4.5s ease-in-out infinite}
+#aiFab img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;display:block;pointer-events:none;-webkit-user-drag:none}
+#aiFab::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(246,213,139,.6) 0%,rgba(79,127,198,.38) 42%,transparent 70%);animation:aiGlow 2.6s ease-in-out infinite;pointer-events:none}
+#aiFab::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,#f6d58b 22%,transparent 38% 60%,#7aa6e8 72%,transparent 86%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:aiSpin 3.8s linear infinite;pointer-events:none;z-index:2}
+#aiFab:hover{transform:scale(1.08)}#aiFab:active{transform:scale(.94)}
+#aiFab.drag{transition:opacity .3s;animation:none;cursor:grabbing;transform:scale(1.1)}
+#aiFab.hide{opacity:0;pointer-events:none;transform:scale(.5)}
+#aiFab:focus-visible{outline:3px solid #f6d58b;outline-offset:4px}
+#aiFab .tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#0c1d36;color:#fff;font:600 12.5px/1 system-ui,sans-serif;padding:8px 11px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+#aiFab.left .tip{right:auto;left:calc(100% + 12px)}
+@media (hover:hover){#aiFab:hover .tip{opacity:1}}
+@keyframes aiGlow{0%,100%{opacity:.75;transform:scale(.92)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+@keyframes aiBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media (prefers-reduced-motion:reduce){#aiFab,#aiFab::before,#aiFab::after{animation:none}}
+@media print{#aiFab{display:none!important}}
+</style>
+<script>(function(){
+if(window.PLAYMODE)return;
+const S0={side:'r',y:null};let pos=S0;try{pos=Object.assign({},S0,JSON.parse(localStorage.getItem('td-ai-fab')||'{}'))}catch(e){}
+const f=document.createElement('button');f.id='aiFab';f.type='button';f.setAttribute('aria-label','Godensio AI');
+const ic=document.querySelector('link[rel="icon"]');f.innerHTML=`<img alt="" src="${ic?ic.href:''}"><span class="tip">Godensio AI · Ctrl+J</span>`;
+document.body.appendChild(f);
+const SZ=58,M=16;
+const vis=el=>{const e=document.getElementById(el);if(!e)return false;const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight};
+function limits(){const top=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--toph'))||60)+10;
+  let bot=22;if(vis('tabbar')){const t=document.getElementById('tabbar').getBoundingClientRect();if(t.bottom>=innerHeight-24&&t.width>innerWidth*.5)bot=Math.max(bot,innerHeight-t.top+12)}
+  /* Office has its own chat button in the bottom-right corner: stay above it */
+  if(pos.side==='r'&&vis('officeView'))bot=Math.max(bot,96);
+  return {min:top,max:innerHeight-SZ-bot}}
+function place(){const L=limits();let y=pos.y==null?L.max:Math.round(pos.y*innerHeight);y=Math.min(Math.max(y,L.min),Math.max(L.min,L.max));
+  f.style.top=y+'px';f.style.bottom='auto';f.style.left=(pos.side==='l'?M:innerWidth-SZ-M)+'px';f.style.right='auto';f.classList.toggle('left',pos.side==='l')}
+function sync(){const p=document.getElementById('aiPanel');f.classList.toggle('hide',!!(p&&p.classList.contains('on'))||document.body.classList.contains('locked'))}
+let st=null;
+f.addEventListener('pointerdown',e=>{if(e.button)return;st={x:e.clientX,y:e.clientY,ox:f.offsetLeft,oy:f.offsetTop,moved:false};try{f.setPointerCapture(e.pointerId)}catch(x){}});
+f.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.moved&&Math.hypot(dx,dy)<7)return;st.moved=true;f.classList.add('drag');
+  f.style.left=Math.min(Math.max(st.ox+dx,4),innerWidth-SZ-4)+'px';f.style.top=Math.min(Math.max(st.oy+dy,4),innerHeight-SZ-4)+'px'});
+function end(e){if(!st)return;const s=st;st=null;f.classList.remove('drag');
+  if(s.moved){pos={side:f.offsetLeft+SZ/2<innerWidth/2?'l':'r',y:f.offsetTop/innerHeight};try{localStorage.setItem('td-ai-fab',JSON.stringify(pos))}catch(x){}place()}
+  else if(e.type==='pointerup'){try{aiToggle()}catch(x){}setTimeout(sync,30)}}
+f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();aiToggle();setTimeout(sync,30)}});
+f.addEventListener('dblclick',e=>e.preventDefault());
+['aiOpen','aiClose'].forEach(n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const r=o.apply(this,arguments);Promise.resolve(r).then(()=>setTimeout(sync,20));setTimeout(sync,20);return r}});
+addEventListener('resize',place);
+new MutationObserver(()=>{place();sync()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+const ov=document.getElementById('officeView');if(ov)new MutationObserver(place).observe(ov,{attributes:true,attributeFilter:['style','class']});
+setInterval(()=>{place();sync()},1500);
+place();sync();
+})();</script>
+
 </body>
 </html>

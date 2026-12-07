@@ -1,11 +1,11 @@
 {
- "version": "2.18.15",
+ "version": "2.18.16",
  "notes": [
-  "Godensio AI is much faster: add a free Groq key (no card needed) for answers that start in under a second",
-  "Godensio AI with a Google key also answers quicker: fastest free models first, minimal thinking",
-  "Student first names are now also kept on this device, not just full names",
-  "Office desks: Save as always stays visible on narrow windows; extra buttons move into a new More menu, and document tabs wrap instead of being cut off"
+  "Godensio AI is ready for every teacher with nothing to set up: free questions included (60 a day per device)",
+  "Godensio AI switches to a backup service automatically when the main one is busy, so answers keep coming",
+  "New floating Godensio AI bubble on every page, including the Office desks: tap to ask, drag it to either side",
+  "Teachers can still add their own free key in Settings for their own allowance"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.15/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.15"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.16/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.16"
 }
