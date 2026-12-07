@@ -1,20 +1,14 @@
 {
- "version": "2.18.10",
+ "version": "2.18.11",
  "notes": [
-  "New app icon and splash screen",
-  "Email notifications fixed: new mail is announced once, whichever part of the app sees it first, also while you're in another app",
-  "Undo after big changes, and search everything from Quick add (learners, classes, quizzes, lessons, files, settings)",
-  "Settings in tabs with a search box",
-  "Number pad for typing scores on tablets",
-  "Missing-work alerts that build up step by step, with a ready message to the parent in English or Filipino",
-  "Print preview: choose paper and pages before printing",
-  "Answer sheets like last time",
-  "Accessibility: keyboard and screen reader support everywhere, bigger touch targets",
-  "Stack scanning with the camera, voice Quick add, remedial quiz and reteach lesson, offline installer and app sharing, guided tour",
-  "Quick add, auto seating, weekly summary, portfolios, parent replies and RSVP, Filipino parent pages",
-  "Faster start and a Faster mode for Windows, problem reports, safer updates, spell check switch, new school year",
-  "The About box shows the right version"
+  "New navy app icon and a new splash screen: a book opens into the Godensio logo",
+  "Free assistant that runs on your device: lesson plans, quiz questions, parent messages, questions about your class and help using the app. Private, no account, works offline after one download",
+  "Notifications: dismissing one or Clear all now animates smoothly without redrawing Home",
+  "Email notifications fixed: new mail is announced once, whichever part of the app sees it first",
+  "Undo after big changes, search everything from Quick add, Settings in tabs with search",
+  "Number pad for scores on tablets, step-by-step missing-work alerts with a ready parent message",
+  "Print preview with paper and page choice, answer sheets like last time, accessibility improvements"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.10"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.11/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.11"
 }
