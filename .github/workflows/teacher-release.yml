@@ -1,0 +1,37 @@
+name: Teacher Desk release
+# Builds a GitHub Release from an upload branch: the installers arrive split into parts (GitHub's 100 MB file limit),
+# are joined, checked against release.json, attached to the release, and the upload branch is deleted afterwards.
+on:
+  push:
+    branches: ['upload/**']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the parts and check them
+        run: |
+          set -e
+          mkdir out
+          for f in $(jq -r '.assets[].name' release.json); do
+            cat $(ls "parts/$f".part-* | sort) > "out/$f"
+            want=$(jq -r --arg n "$f" '.assets[] | select(.name==$n) | .sha256' release.json)
+            got=$(sha256sum "out/$f" | cut -d' ' -f1)
+            [ "$want" = "$got" ] || { echo "Checksum mismatch for $f"; exit 1; }
+          done
+          (cd out && sha256sum * > SHA256SUMS.txt)
+          ls -la out
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          tag=$(jq -r .tag release.json); title=$(jq -r .title release.json)
+          jq -r .notes release.json > notes.md
+          gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" out/* --title "$title" --notes-file notes.md --latest=false
+      - name: Remove the upload branch
+        if: always()
+        run: git push origin --delete "${GITHUB_REF_NAME}" || true
