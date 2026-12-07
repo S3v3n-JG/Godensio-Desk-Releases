@@ -1,27 +1,35 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.5",
+ "version": "2.18.8",
  "date": "2026-12-07",
  "notes": [
-  "College grade sheet (Excel): a properly formatted sheet with a centred heading, class details, a bordered grade table with two-decimal grades, and signature lines for the instructor, chair, dean and registrar; prints on your paper size",
-  "The college window closes when the grade sheet opens in Office Desk",
-  "Report cards: sort students by first name, surname, Z–A, or highest / lowest grade",
-  "Every email opens in Office Desk Mail with the file already attached; class-wide messages use Bcc",
-  "Office Desk: find words in PDFs (Ctrl/⌘ + F), pinch or Ctrl/⌘ + wheel to zoom, more keyboard shortcuts (press ?)",
-  "Fixed every switch overlapping its label"
+  "Timetable your way: set the class or activity, subject, room and times for any box, for one day or every week; periods can have different times on different days; changes show at once",
+  "Timetable from Excel, CSV, PDF or a photo of the school's schedule",
+  "School bell times: share periods and times with a code, file or QR; co-teachers keep their classes",
+  "Google Calendar: see your Google events in Month and under the Timetable, and add your timetable to Google Calendar",
+  "Class reminders a few minutes before each class, with the room and today's lesson",
+  "Notifications on Home with Clear all",
+  "New styles: Aero (Windows 7) and Playful (Light and Dark)",
+  "Live quiz winner card with badge and confetti",
+  "Branding: DepEd heading, gold seal, serial numbers and issued log, stamps, page numbers, Dark-mode logo, lock-screen logo, branded emails, renewal reminders",
+  "Printables: honors certificates in one tap, recognition program, invitation letters, labels, door sign, schedule poster",
+  "Backup check with a monthly reminder",
+  "Email notifications show inside the app too; Windows setup file; download buttons always give Teacher Desk"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.5/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.5/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.5/Teacher-Desk-Windows.zip",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.5/Teacher-Desk-Android.apk"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Android.apk"
  },
  "sha256": {
-  "mac-arm": "86f50b61f8739c22ef98dd37c22fb8b92fa2dbd270680fff470b9d7e588f67c5",
-  "mac-intel": "ffa96b8ad7e6888bc81ddec67edd1b6f468c83932cc4cfa15b46c9db28ee9526",
-  "win": "ef5153152b3a6bcee1cdd1fd6f56ec54661c9b9fbb23a186114c737cf3861756",
-  "android": "04b054c82f214af4dda52ddd44dea700c060e7350f7e845df0a412bfd9833342"
+  "mac-arm": "9763552bef0d58c85cfc97d9fc9891520ac4f7a9847338a4dba632c64028dae2",
+  "mac-intel": "603030835fe4a66ba0429d5edbf4042256c1c901e6f775d0296660d613747464",
+  "win": "e6381047bac1b9e6f8b2a6885ff8ed046bdbb5415ce2f54c66786b4fa75398d0",
+  "win-setup": "a5c05cdc2ea787254056099594bae8b2a8ecaf03a0545c8613828e6bb0c6186d",
+  "android": "81946fa96f253e1b386edee7ed6aea3f8e73fa07f31e98c66fcb3b695116673f"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.5",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.8",
  "revoked": []
 }
