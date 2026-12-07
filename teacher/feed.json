@@ -1,8 +1,9 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.8",
+ "version": "2.18.9",
  "date": "2026-12-07",
  "notes": [
+  "Playful style: Home tiles are easy to read, with dark labels, coloured numbers and icons on coloured bubbles, in Light and Dark mode",
   "Timetable your way: set the class or activity, subject, room and times for any box, for one day or every week; periods can have different times on different days; changes show at once",
   "Timetable from Excel, CSV, PDF or a photo of the school's schedule",
   "School bell times: share periods and times with a code, file or QR; co-teachers keep their classes",
@@ -17,19 +18,19 @@
   "Email notifications show inside the app too; Windows setup file; download buttons always give Teacher Desk"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Windows.zip",
-  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Windows-Setup.exe",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Android.apk"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Android.apk"
  },
  "sha256": {
-  "mac-arm": "9763552bef0d58c85cfc97d9fc9891520ac4f7a9847338a4dba632c64028dae2",
-  "mac-intel": "603030835fe4a66ba0429d5edbf4042256c1c901e6f775d0296660d613747464",
-  "win": "e6381047bac1b9e6f8b2a6885ff8ed046bdbb5415ce2f54c66786b4fa75398d0",
-  "win-setup": "a5c05cdc2ea787254056099594bae8b2a8ecaf03a0545c8613828e6bb0c6186d",
-  "android": "81946fa96f253e1b386edee7ed6aea3f8e73fa07f31e98c66fcb3b695116673f"
+  "mac-arm": "5255495e0c093da48ead85fd61be1f4d20c90833b94f44992ab8b694c1ffb4a7",
+  "mac-intel": "295aa0f15c339c76b5c84e9c0cdf0ec9c523c2ad862d7f97602ee55437f1963b",
+  "win": "740c7ce0b2969de61166f2aed18254905192d3708996575bf67ae31b48e7bae5",
+  "win-setup": "b4b6e67c537b1f73d3b5168ab6482a8181cb675bcc7abc0b5a157e49e873c501",
+  "android": "386e6c8c119518cfe3cda1bf5f70c2ee5d830c2dd07ea6bbb0a66df281cc46a2"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.8",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.9",
  "revoked": []
 }
