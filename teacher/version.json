@@ -1,12 +1,10 @@
 {
- "version": "2.18.13",
+ "version": "2.18.14",
  "notes": [
-  "Godensio AI: the teaching assistant now works online, so it is quick on every device and uses almost no memory. Free with your own key from Google; your students' names stay on this device",
-  "QR check-in: the time each student checked in is saved and shown on the Attendance list and on the student's record",
-  "The student's record has an Attendance part with totals and the latest days",
-  "Teacher Desk always opens on Home",
-  "Checks for updates more often"
+  "Godensio AI: when the service is busy it tries again and switches to another free model automatically, so answers come through",
+  "Godensio AI: clearer messages for busy service, too many questions at once and the daily limit; the exact reason is kept for problem reports",
+  "Includes everything from 2.18.13: Godensio AI online, QR check-in times on the student's record, always opens on Home"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.13/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.13"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.14/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.14"
 }
