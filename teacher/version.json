@@ -1,10 +1,11 @@
 {
- "version": "2.18.14",
+ "version": "2.18.15",
  "notes": [
-  "Godensio AI: when the service is busy it tries again and switches to another free model automatically, so answers come through",
-  "Godensio AI: clearer messages for busy service, too many questions at once and the daily limit; the exact reason is kept for problem reports",
-  "Includes everything from 2.18.13: Godensio AI online, QR check-in times on the student's record, always opens on Home"
+  "Godensio AI is much faster: add a free Groq key (no card needed) for answers that start in under a second",
+  "Godensio AI with a Google key also answers quicker: fastest free models first, minimal thinking",
+  "Student first names are now also kept on this device, not just full names",
+  "Office desks: Save as always stays visible on narrow windows; extra buttons move into a new More menu, and document tabs wrap instead of being cut off"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.14/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.14"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.15/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.15"
 }
