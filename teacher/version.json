@@ -1,0 +1,10 @@
+{
+ "version": "2.17.0",
+ "notes": [
+  "Automatic updates: an Update button appears when a new version is ready; Download and install updates the app and reopens it",
+  "Android: the update downloads inside the app and opens the installer",
+  "The website now serves only the live quiz, parent updates, online grade views and certificate checks; teachers use the Mac, Windows or Android app"
+ ],
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.0/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.17.0"
+}
