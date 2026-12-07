@@ -1,36 +1,38 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.9",
+ "version": "2.18.10",
  "date": "2026-12-07",
  "notes": [
-  "Playful style: Home tiles are easy to read, with dark labels, coloured numbers and icons on coloured bubbles, in Light and Dark mode",
-  "Timetable your way: set the class or activity, subject, room and times for any box, for one day or every week; periods can have different times on different days; changes show at once",
-  "Timetable from Excel, CSV, PDF or a photo of the school's schedule",
-  "School bell times: share periods and times with a code, file or QR; co-teachers keep their classes",
-  "Google Calendar: see your Google events in Month and under the Timetable, and add your timetable to Google Calendar",
-  "Class reminders a few minutes before each class, with the room and today's lesson",
-  "Notifications on Home with Clear all",
-  "New styles: Aero (Windows 7) and Playful (Light and Dark)",
-  "Live quiz winner card with badge and confetti",
-  "Branding: DepEd heading, gold seal, serial numbers and issued log, stamps, page numbers, Dark-mode logo, lock-screen logo, branded emails, renewal reminders",
-  "Printables: honors certificates in one tap, recognition program, invitation letters, labels, door sign, schedule poster",
-  "Backup check with a monthly reminder",
-  "Email notifications show inside the app too; Windows setup file; download buttons always give Teacher Desk"
+  "New app icon and splash screen",
+  "Email notifications fixed: new mail is announced once, whichever part of the app sees it first, also while you're in another app",
+  "Undo after big changes, and search everything from Quick add (learners, classes, quizzes, lessons, files, settings)",
+  "Settings in tabs with a search box",
+  "Number pad for typing scores on tablets",
+  "Missing-work alerts that build up step by step, with a ready message to the parent in English or Filipino",
+  "Print preview: choose paper and pages before printing",
+  "Answer sheets like last time",
+  "Accessibility: keyboard and screen reader support everywhere, bigger touch targets",
+  "Stack scanning with the camera, voice Quick add, remedial quiz and reteach lesson, offline installer and app sharing, guided tour",
+  "Quick add, auto seating, weekly summary, portfolios, parent replies and RSVP, Filipino parent pages",
+  "Faster start and a Faster mode for Windows, problem reports, safer updates, spell check switch, new school year",
+  "The About box shows the right version"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Windows.zip",
-  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Windows-Setup.exe",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Android.apk"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-Android.apk",
+  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.10/Teacher-Desk-Offline-Installer.zip"
  },
  "sha256": {
-  "mac-arm": "5255495e0c093da48ead85fd61be1f4d20c90833b94f44992ab8b694c1ffb4a7",
-  "mac-intel": "295aa0f15c339c76b5c84e9c0cdf0ec9c523c2ad862d7f97602ee55437f1963b",
-  "win": "740c7ce0b2969de61166f2aed18254905192d3708996575bf67ae31b48e7bae5",
-  "win-setup": "b4b6e67c537b1f73d3b5168ab6482a8181cb675bcc7abc0b5a157e49e873c501",
-  "android": "386e6c8c119518cfe3cda1bf5f70c2ee5d830c2dd07ea6bbb0a66df281cc46a2"
+  "mac-arm": "d5e77e1611389d35126b7297e166742f6763a89d5a3e010a7bb8cb49f73532a4",
+  "mac-intel": "951057e4ba03542ab790a6c28b03ae773985745f4c1be22c13c57f15b3214494",
+  "win": "d62ac02c05b1f1c3645effa09d5f041a85c95463c2d4780f54c155f644687972",
+  "win-setup": "0845470e7c7efd811d8c351a2790f376a08afef4913a22f776c3fcc7a77558a5",
+  "android": "0f8c197e6cd137cce0edcd5f0fc90e93db157e1bf7e5d9109fb33483e8be7f8d",
+  "offline": "fd93613d28bbb0be1808e3d009c434afb12d3d5ad64bbb119a31ff6a4bbd0ed7"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.9",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.10",
  "revoked": []
 }
