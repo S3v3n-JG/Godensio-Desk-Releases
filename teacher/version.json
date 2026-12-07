@@ -1,6 +1,7 @@
 {
- "version": "2.18.8",
+ "version": "2.18.9",
  "notes": [
+  "Playful style: Home tiles are easy to read, with dark labels, coloured numbers and icons on coloured bubbles, in Light and Dark mode",
   "Timetable your way: set the class or activity, subject, room and times for any box, for one day or every week; periods can have different times on different days; changes show at once",
   "Timetable from Excel, CSV, PDF or a photo of the school's schedule",
   "School bell times: share periods and times with a code, file or QR; co-teachers keep their classes",
@@ -14,6 +15,6 @@
   "Backup check with a monthly reminder",
   "Email notifications show inside the app too; Windows setup file; download buttons always give Teacher Desk"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.8"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.9/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.9"
 }
