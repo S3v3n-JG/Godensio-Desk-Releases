@@ -1,13 +1,19 @@
 {
- "version": "2.18.5",
+ "version": "2.18.8",
  "notes": [
-  "College grade sheet (Excel): a properly formatted sheet with a centred heading, class details, a bordered grade table with two-decimal grades, and signature lines for the instructor, chair, dean and registrar; prints on your paper size",
-  "The college window closes when the grade sheet opens in Office Desk",
-  "Report cards: sort students by first name, surname, Z–A, or highest / lowest grade",
-  "Every email opens in Office Desk Mail with the file already attached; class-wide messages use Bcc",
-  "Office Desk: find words in PDFs (Ctrl/⌘ + F), pinch or Ctrl/⌘ + wheel to zoom, more keyboard shortcuts (press ?)",
-  "Fixed every switch overlapping its label"
+  "Timetable your way: set the class or activity, subject, room and times for any box, for one day or every week; periods can have different times on different days; changes show at once",
+  "Timetable from Excel, CSV, PDF or a photo of the school's schedule",
+  "School bell times: share periods and times with a code, file or QR; co-teachers keep their classes",
+  "Google Calendar: see your Google events in Month and under the Timetable, and add your timetable to Google Calendar",
+  "Class reminders a few minutes before each class, with the room and today's lesson",
+  "Notifications on Home with Clear all",
+  "New styles: Aero (Windows 7) and Playful (Light and Dark)",
+  "Live quiz winner card with badge and confetti",
+  "Branding: DepEd heading, gold seal, serial numbers and issued log, stamps, page numbers, Dark-mode logo, lock-screen logo, branded emails, renewal reminders",
+  "Printables: honors certificates in one tap, recognition program, invitation letters, labels, door sign, schedule poster",
+  "Backup check with a monthly reminder",
+  "Email notifications show inside the app too; Windows setup file; download buttons always give Teacher Desk"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.5/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.2"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.8/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.8"
 }
