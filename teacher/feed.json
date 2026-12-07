@@ -1,24 +1,25 @@
 {
  "app": "Teacher Desk",
- "version": "2.17.2",
+ "version": "2.18.0",
  "date": "2026-12-07",
  "notes": [
-  "New-mail alerts even when Teacher Desk is closed: instant on Mac and Windows; about every 15 minutes on Android, or instant if you turn it on",
-  "Closing the window frees its memory; only a small background part keeps running",
-  "Reminders come back after a restart, and no double alerts while Email Desk is open"
+  "Question bank: ready-made quizzes and exams for DepEd Grades 7\u20138 (all subjects), Mathematics 7\u201310 and Science 9",
+  "Live quiz and exam: students type their own PIN; each sees only their own score",
+  "Parent progress pages open only with the student's PIN; class views need a password",
+  "Fixes for the Office bar on tablets, attention cards and Settings checkboxes"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.2/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.2/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.2/Teacher-Desk-Windows.zip",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.17.2/Teacher-Desk-Android.apk"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.0/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.0/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.0/Teacher-Desk-Windows.zip",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.0/Teacher-Desk-Android.apk"
  },
  "sha256": {
-  "mac-arm": "c3b64f4f4cfbbe541cf6f9ec6632ee1aa556c35a3650f01e69d13b33c0a61c99",
-  "mac-intel": "7f5f1328d25e0a1b234c0ea7424f6be90cab423c50dc80a088c047757b83650f",
-  "win": "15776bb5930e6ab2ce39656a58d8d7ad4992881676a82c9bf6b18ca1be648c75",
-  "android": "c0edff396bd70e08588aa1a63295b6c2d9d0e1cdd5e0af941af61afea1d683c0"
+  "mac-arm": "a6731642cc9402f75652d3766ab0c9054e08c939f13582143153bef7969b986e",
+  "mac-intel": "54a45b907f84ef294d5c8512c47ab0191f935bdc83277dfc38b38579fdb3a209",
+  "win": "ade7fa3eeca2c920db375accea6bef8009802db6454d9be797e5dee34cb5a75b",
+  "android": "a70b493976341806549f20e57dd65a35a042b6116168987b6403215e099b05df"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.17.2",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.0",
  "revoked": []
 }
