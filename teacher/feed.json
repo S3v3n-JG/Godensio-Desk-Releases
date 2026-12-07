@@ -1,24 +1,24 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.1",
+ "version": "2.18.2",
  "date": "2026-12-07",
  "notes": [
-  "Every Word, Excel, PowerPoint and PDF file Teacher Desk makes opens straight in Office Desk",
-  "PIN slips (PDF) and other PDFs now work in the Android app",
-  "Certificates, ID cards and name tags open the print screen with Save as PDF on Android"
+  "Mac: the app is now signed, so macOS no longer calls it damaged",
+  "Every Word, Excel, PowerPoint and PDF file opens straight in Office Desk",
+  "PIN slips (PDF) work in the Android app"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.1/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.1/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.1/Teacher-Desk-Windows.zip",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.1/Teacher-Desk-Android.apk"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.2/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.2/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.2/Teacher-Desk-Windows.zip",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.2/Teacher-Desk-Android.apk"
  },
  "sha256": {
-  "mac-arm": "8c5affff203e3ff96140f5d9484074affa93c8f7487072ebaf5a74b685e4b388",
-  "mac-intel": "fcefcb3f823ecb4e4e7149de0126c81d000c1b85d6d396a05f5e84ef8362a66b",
-  "win": "8d2df5e418a0eb283cc4bb5bf880473fda9d321562b0c765078fead253ae05f4",
-  "android": "9e9453c24fa5354013cd05cefd286e4f7f7c25981635270f5cbc895058c89b2b"
+  "mac-arm": "0e854cf871415c98fee1d78a129d82dd4c5f3286fcd285733f71730ab891197a",
+  "mac-intel": "67fa362b7c94ff53b5c6c8226f39f7dad8dea509a51d0e9e0656e4b3e3f7dfa7",
+  "win": "350ea2213bfa5aaff74789813a715f4bbd125b8ff136784fe7f3eaad82a786e8",
+  "android": "469b1ad72e0c6ec69df56bea3e5beaa58301eadd6bff5162ab48005c0b5c82e5"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.1",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.2",
  "revoked": []
 }
