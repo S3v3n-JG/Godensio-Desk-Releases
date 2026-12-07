@@ -1,14 +1,15 @@
 {
- "version": "2.18.11",
+ "version": "2.18.12",
  "notes": [
-  "New navy app icon and a new splash screen: a book opens into the Godensio logo",
-  "Free assistant that runs on your device: lesson plans, quiz questions, parent messages, questions about your class and help using the app. Private, no account, works offline after one download",
-  "Notifications: dismissing one or Clear all now animates smoothly without redrawing Home",
-  "Email notifications fixed: new mail is announced once, whichever part of the app sees it first",
-  "Undo after big changes, search everything from Quick add, Settings in tabs with search",
-  "Number pad for scores on tablets, step-by-step missing-work alerts with a ready parent message",
-  "Print preview with paper and page choice, answer sheets like last time, accessibility improvements"
+  "Assistant rebuilt: about a third of the memory and up to 6 times faster, so it no longer slows down or freezes the computer",
+  "Three assistant sizes: Standard for computers, Light for tablets and phones, and Deep thinking for maths and reasoning",
+  "The assistant downloads straight to storage and frees its memory when not in use",
+  "\"Who needs help?\" uses the class's real grades, missing work and absences",
+  "Quiz questions from the assistant: simple number and fraction answers are checked and corrected",
+  "Notifications: new emails grouped into one line, old update notices removed, steady layout in every style, Show all",
+  "Home: recent items no longer repeat",
+  "Mail: folder list fixed on narrow screens"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.11/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.11"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.12/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.12"
 }

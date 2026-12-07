@@ -1830,7 +1830,12 @@ html.lite main>.card,html.lite main>section,html.lite .rc-list>.li,html.lite .sa
 .hc-stack .hc-h{display:flex;align-items:center;gap:8px}.hc-stack .hc-h h2{flex:1}.nc-clear{margin-left:4px}
 .nc-g{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:12px 2px 6px}
 .nc-l{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
-.nc-r{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.nc-r{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;flex:none}
+#app .nc-r .nc-m{height:auto!important;min-height:54px;align-items:center;padding:9px 12px;line-height:1.35;box-shadow:none;border-radius:0;background:none}
+#app .nc-r .nc-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#app .nc-r .nc-t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:12.5px;margin-top:1px}
+#app .nc-r .nc-i{flex:none;width:30px;text-align:center}#app .nc-r .nc-x{height:auto!important;min-width:40px;box-shadow:none;background:none;border-radius:0}
+.nc-more{flex:none;align-self:center;margin-top:2px;border:0;background:none;color:var(--accent,#2f6f5e);font-weight:600;font-size:13px;padding:6px 10px;cursor:pointer}
 .nc-m{flex:1;min-width:0;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .nc-i{font-size:20px;line-height:1.2}.nc-t{flex:1;min-width:0}.nc-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nc-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft);font-size:12.5px;line-height:1.35}
 .nc-w{font-size:11.5px;color:var(--soft);white-space:nowrap}.nc-x{border:0;background:none;color:var(--soft);padding:0 12px;cursor:pointer;font-size:13px}.nc-x:hover{color:var(--red)}
@@ -1900,7 +1905,7 @@ const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(loca
 async function updFeed(){let f=null;try{const r=await fetch(UPD.feed+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
   if(!f){try{const a=await fetch(UPD.api+'&t='+Date.now(),{cache:'no-store'});if(a.ok){const j=await a.json();f=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(j.content||'').replace(/\s+/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
   if(!f){try{const r=await fetch('https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}}return f}
-const TD_DL_TAG='teacher-2.18.11',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
+const TD_DL_TAG='teacher-2.18.12',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
 async function tdLanding(){const R='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/'+TD_DL_TAG;let f=null;try{f=await updFeed()}catch(e){}const d=Object.assign({},TD_DL_FB,(f&&f.downloads)||{}),v=f&&f.version?f.version:'';
   const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   const B=(k,ic,t,sub)=>`<a class="ld-b${os&&k.startsWith(os)?' on':''}" href="${esc((k==='win'&&d['win-setup'])||d[k]||R)}"><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
