@@ -1,11 +1,10 @@
 {
- "version": "2.18.0",
+ "version": "2.18.1",
  "notes": [
-  "Question bank: ready-made quizzes and exams for DepEd Grades 7\u20138 (all subjects), Mathematics 7\u201310 and Science 9",
-  "Live quiz and exam: students type their own PIN; each sees only their own score",
-  "Parent progress pages open only with the student's PIN; class views need a password",
-  "Fixes for the Office bar on tablets, attention cards and Settings checkboxes"
+  "Every Word, Excel, PowerPoint and PDF file Teacher Desk makes opens straight in Office Desk",
+  "PIN slips (PDF) and other PDFs now work in the Android app",
+  "Certificates, ID cards and name tags open the print screen with Save as PDF on Android"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.0/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.0"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.1/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.1"
 }
