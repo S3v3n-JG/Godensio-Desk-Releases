@@ -1,16 +1,14 @@
 {
- "version": "2.18.18",
+ "version": "2.18.19",
  "notes": [
-  "New Godensio AI screen: a greeting, suggestions from your class, presets, one ask bar with Think and Tools, and full screen",
-  "Live talk: talk with Godensio AI out loud, hands-free, in English, Filipino or Taglish; it can mark attendance and more when you say yes",
-  "Godensio AI is smarter: it thinks harder on exams and checking, knows your day, does things for you after you confirm and suggests next steps",
-  "More Godensio AI tools: TOS, essay checking, report comments, reteach plans, slides, photo grading, week plans, translator and double-check",
-  "Accessibility for teachers with disabilities: bigger text, high contrast, voice commands and grading, switch scanning, read aloud, captions and more",
-  "Reminders: give an event a time and get a reminder at that time; missed reminders come when your computer wakes",
-  "Morning hello, a voice picker for Live talk, and a short tour of the new screen",
-  "Lighter on your device: moving effects rest when you are not using the app",
-  "Question bank: topics checked and Senior High updated to the strengthened curriculum"
+  "Godensio AI: say where to import and it goes there: Quiz & Worksheet Maker, Lessons, slides, TOS, the calendar, report comments or a document. It checks first and tells you if something can't go there",
+  "Godensio AI: just type what you need; quizzes, exams, lesson plans and parent messages go to the right tool by themselves",
+  "Godensio AI: exams and quizzes import from any answer, from an answer key at the end, or from questions you paste (it adds the answers)",
+  "Godensio AI: presets open their own screen with examples; the ask box clears when you press Enter; confirmations such as Clear history show on top again",
+  "Live talk: works on Mac (sound and microphone start when you tap), shows a bar when it hears you, and says how to allow the microphone",
+  "Student profile: each student's Grade check PIN, with show, copy, print slip and reset",
+  "Sync: the newest change wins, so settings such as DepEd grading no longer switch themselves off"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.18"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.19/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.19"
 }
