@@ -1,10 +1,16 @@
 {
- "version": "2.18.17",
+ "version": "2.18.18",
  "notes": [
-  "Question bank: new ready-made 20-item exams for Senior High School (10 subjects), College (8 general education courses) and Master's and PhD (6 courses)",
-  "Updates arrive sooner: the app also checks when you switch back to it or the internet returns",
-  "Includes everything from 2.18.16: Godensio AI ready with no setup and the floating Godensio AI bubble"
+  "New Godensio AI screen: a greeting, suggestions from your class, presets, one ask bar with Think and Tools, and full screen",
+  "Live talk: talk with Godensio AI out loud, hands-free, in English, Filipino or Taglish; it can mark attendance and more when you say yes",
+  "Godensio AI is smarter: it thinks harder on exams and checking, knows your day, does things for you after you confirm and suggests next steps",
+  "More Godensio AI tools: TOS, essay checking, report comments, reteach plans, slides, photo grading, week plans, translator and double-check",
+  "Accessibility for teachers with disabilities: bigger text, high contrast, voice commands and grading, switch scanning, read aloud, captions and more",
+  "Reminders: give an event a time and get a reminder at that time; missed reminders come when your computer wakes",
+  "Morning hello, a voice picker for Live talk, and a short tour of the new screen",
+  "Lighter on your device: moving effects rest when you are not using the app",
+  "Question bank: topics checked and Senior High updated to the strengthened curriculum"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.17"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.18"
 }

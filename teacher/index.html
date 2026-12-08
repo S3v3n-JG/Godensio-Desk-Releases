@@ -1690,9 +1690,9 @@ html.td-rest *,html.td-rest *::before,html.td-rest *::after,html.td-hidden *,htm
 @media(prefers-reduced-motion:reduce){html.tiles-live .lt,html.tiles-live .lt *{transition-duration:.55s!important}}
 
 /* 2.5: lively tiles */
-html.tiles-live .lt .ft-f>svg{animation:ltBob 5.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
+html.tiles-live .lt:is(.fl,:hover,:focus-within) .ft-f>svg{animation:ltBob 5.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
 @keyframes ltBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg) scale(1.04)}}
-html.tiles-live .lt .ft-f>.lt-sheen{animation:ltGlint 8s ease-in-out infinite;animation-delay:calc(var(--i)*.7s)}
+html.tiles-live .lt:is(.fl,:hover,:focus-within) .ft-f>.lt-sheen{animation:ltGlint 8s ease-in-out infinite;animation-delay:calc(var(--i)*.7s)}
 @keyframes ltGlint{0%,84%{left:-60%;opacity:0}85%{opacity:1}100%{left:120%;opacity:1}}
 html.tiles-live .lt-peek,html.tiles-live .lt-bd{animation:ltPulse 3.2s ease-in-out infinite}
 @keyframes ltPulse{50%{transform:scale(1.08)}}
@@ -1905,7 +1905,7 @@ const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(loca
 async function updFeed(){let f=null;try{const r=await fetch(UPD.feed+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
   if(!f){try{const a=await fetch(UPD.api+'&t='+Date.now(),{cache:'no-store'});if(a.ok){const j=await a.json();f=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(j.content||'').replace(/\s+/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
   if(!f){try{const r=await fetch('https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}}return f}
-const TD_DL_TAG='teacher-2.18.17',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
+const TD_DL_TAG='teacher-2.18.18',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
 async function tdLanding(){const R='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/'+TD_DL_TAG;let f=null;try{f=await updFeed()}catch(e){}const d=Object.assign({},TD_DL_FB,(f&&f.downloads)||{}),v=f&&f.version?f.version:'';
   const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   const B=(k,ic,t,sub)=>`<a class="ld-b${os&&k.startsWith(os)?' on':''}" href="${esc((k==='win'&&d['win-setup'])||d[k]||R)}"><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
@@ -2565,6 +2565,186 @@ new MutationObserver(()=>{place();sync()}).observe(document.body,{attributes:tru
 const ov=document.getElementById('officeView');if(ov)new MutationObserver(place).observe(ov,{attributes:true,attributeFilter:['style','class']});
 setInterval(()=>{place();sync()},1500);
 place();sync();
+})();</script>
+
+<style>/* ===== Accessibility ===== */
+html.a11y-hc{--soft:#1a1a1a;--line:#1a1a1a;--ink:#000}
+html.a11y-hc body,html.a11y-hc .card,html.a11y-hc .modal .box,html.a11y-hc #mbox,html.a11y-hc #aiPanel{background:#fff!important;color:#000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.a11y-hc .btn,html.a11y-hc button,html.a11y-hc input,html.a11y-hc select,html.a11y-hc textarea{border:2px solid #000!important}
+html.a11y-hc .btn.pri{background:#000!important;color:#fff!important}
+html.a11y-hc a{text-decoration:underline!important}
+html.a11y-hc .muted,html.a11y-hc .small,html.a11y-hc small{color:#222!important}
+html.a11y-cb{--green:#0072B2;--red:#D55E00;--orange:#E69F00}
+html.a11y-font body,html.a11y-font button,html.a11y-font input,html.a11y-font select,html.a11y-font textarea{font-family:"Atkinson Hyperlegible",Verdana,Tahoma,"Segoe UI",sans-serif!important;letter-spacing:.02em;word-spacing:.08em}
+html.a11y-font p,html.a11y-font li{line-height:1.7}
+html.a11y-big button,html.a11y-big .btn,html.a11y-big select,html.a11y-big input:not([type=checkbox]):not([type=radio]),html.a11y-big .tb-btn{min-height:46px;min-width:46px}
+html.a11y-big input[type=checkbox],html.a11y-big input[type=radio]{width:24px!important;height:24px!important}
+html.a11y-rm *,html.a11y-rm *::before,html.a11y-rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-focus *:focus-visible{outline:4px solid #ffbf00!important;outline-offset:3px!important;box-shadow:0 0 0 7px rgba(0,0,0,.65)!important}
+.a11y-skip{position:fixed;left:12px;top:-60px;z-index:2147483600;background:#000;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.a11y-skip:focus{top:12px}
+#a11yFlash{position:fixed;inset:0;z-index:2147483500;pointer-events:none;border:14px solid #ffbf00;background:rgba(255,191,0,.18);opacity:0}
+#a11yFlash.on{animation:a11yfl .9s ease-out 3}@keyframes a11yfl{0%,100%{opacity:0}30%{opacity:1}}
+html.a11y-rm #a11yFlash.on{animation:none!important;opacity:1}
+#a11yBtn{position:fixed;z-index:45;width:42px;height:42px;border-radius:50%;border:0;background:#0b57d0;color:#fff;font-size:21px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:opacity .3s}
+#a11yBtn.hide{opacity:0;pointer-events:none}
+#a11yQ{position:fixed;z-index:2147483300;width:min(340px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink,#111);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:14px}
+#a11yQ h3{margin:0 0 10px;font-size:16px}#a11yQ .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#a11yQ .g button{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer;font:inherit;font-size:13.5px;text-align:left}#a11yQ .g button.on{background:#0b57d0;color:#fff;border-color:#0b57d0}
+#a11yQ .sz{display:flex;align-items:center;gap:8px;margin-bottom:10px}#a11yQ .sz button{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:18px;cursor:pointer}#a11yQ .sz b{flex:1;text-align:center}
+#a11yCmd{position:fixed;left:50%;top:12vh;transform:translateX(-50%);z-index:2147483400;width:min(560px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink,#111);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.4);padding:14px;border:1px solid var(--line)}
+html.a11y-calm .home-pre,html.a11y-calm .lt-tiles,html.a11y-calm .sp-bg{display:none!important}
+html.a11y-calm #app .card:not(:hover):not(:focus-within){opacity:.55;transition:opacity .2s}html.a11y-calm #app .card{line-height:1.65}
+html.a11y-visual .ai-a .ai-li{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:1.06em;background:var(--card)}
+#a11yRuler{position:fixed;left:0;right:0;height:56px;z-index:2147483200;pointer-events:none;background:rgba(255,230,120,.28);border-top:2px solid rgba(180,140,0,.75);border-bottom:2px solid rgba(180,140,0,.75);box-shadow:0 0 0 100vmax rgba(0,0,0,.18)}
+.a11y-scan{outline:5px solid #ff3b30!important;outline-offset:3px!important;box-shadow:0 0 0 10px rgba(255,59,48,.25)!important;position:relative;z-index:1}
+.a11y-scanbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483600;background:#000;color:#fff;border:0;border-radius:99px;padding:10px 18px;font:700 15px system-ui,sans-serif}
+#a11yCap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483300;width:min(900px,calc(100vw - 24px));background:rgba(0,0,0,.88);color:#fff;border-radius:16px;padding:14px 46px 14px 18px;font:600 22px/1.4 system-ui,sans-serif}
+#a11yCap button{position:absolute;right:10px;top:10px;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:99px;width:30px;height:30px;cursor:pointer}
+#a11yCmd input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px}#a11yCmd p{margin:8px 2px 0;font-size:13px;color:var(--soft)}
+</style>
+<script>(function(){
+/* settings: kept on this device */
+const D={size:100,hc:false,cb:false,font:false,big:false,rm:false,focus:true,flash:false,longmsg:false,btn:true,simple:false,autoread:false,rate:1,talk:true,ruler:false,calm:false,visual:false,scanMs:1500,_t:0};
+let A=Object.assign({},D);try{Object.assign(A,JSON.parse(localStorage.getItem('td-a11y')||'{}'))}catch(e){}
+try{if(!localStorage.getItem('td-a11y')&&matchMedia('(prefers-reduced-motion: reduce)').matches)A.rm=true;if(!localStorage.getItem('td-a11y')&&matchMedia('(prefers-contrast: more)').matches)A.hc=true}catch(e){}
+window.A11Y=A;const H=document.documentElement;
+try{if(S.a11yPrefs&&(+S.a11yPrefs._t||0)>(+A._t||0))Object.assign(A,S.a11yPrefs)}catch(e){}
+setInterval(()=>{try{if(S.a11yPrefs&&(+S.a11yPrefs._t||0)>(+A._t||0)){Object.assign(A,S.a11yPrefs);try{localStorage.setItem('td-a11y',JSON.stringify(A))}catch(e){}apply()}}catch(e){}},5000);
+function apply(){ruler();['hc','cb','font','big','rm','focus','calm','visual'].forEach(k=>H.classList.toggle('a11y-'+k,!!A[k]));document.body.style.zoom=A.size&&A.size!==100?A.size/100:'';const b=document.getElementById('a11yBtn');if(b)b.style.display=A.btn?'':'none'}
+function store(){A._t=Date.now();try{localStorage.setItem('td-a11y',JSON.stringify(A))}catch(e){}try{S.a11yPrefs=Object.assign({},A);save()}catch(e){}apply();try{if(S.view==='settings')render()}catch(e){}qDraw()}
+window.a11ySet=(k,v)=>{A[k]=v;store()};
+window.a11yToggle=k=>{A[k]=!A[k];store();a11ySay(({ruler:'Reading ruler',calm:'Focus mode',visual:'Picture steps',talk:'Spoken confirmations',hc:'High contrast',cb:'Colour-blind safe colours',font:'Easy-read font',big:'Bigger buttons',rm:'Reduce motion',flash:'Flash the screen for alerts',longmsg:'Longer messages',simple:'Simple answers',autoread:'Read answers aloud',btn:'Accessibility button'})[k]+(A[k]?' on':' off'))};
+window.a11ySize=d=>{A.size=Math.max(80,Math.min(200,(A.size||100)+d));store();a11ySay('Text size '+A.size+' percent')};
+/* longer messages, spoken messages for read-aloud users, flash for alerts */
+const t0=window.toast;window.toast=function(m,ms){t0(m,A.longmsg?Math.max((ms||3200)*2.5,8000):ms);try{if(A.autoread&&A.speakToasts)a11ySpeak(String(m))}catch(e){}};
+function flash(){if(!A.flash)return;let f=document.getElementById('a11yFlash');if(!f){f=document.createElement('div');f.id='a11yFlash';f.setAttribute('aria-hidden','true');document.body.appendChild(f)}f.classList.remove('on');void f.offsetWidth;f.classList.add('on');try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}setTimeout(()=>f.classList.remove('on'),3000)}
+window.a11yFlash=flash;
+['chime','beep'].forEach(n=>{const o=window[n];if(typeof o==='function')window[n]=function(){flash();return o.apply(this,arguments)}});
+try{if(window.GDDesktop&&GDDesktop.onAlert)GDDesktop.onAlert(()=>flash())}catch(e){}
+/* read aloud */
+let speaking=false;
+window.a11ySpeak=function(t,lang){t=String(t||'').replace(/[#*_`>|]/g,' ').replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,'').replace(/\s+/g,' ').trim();if(!t)return;a11yStop();
+  if(window.GDAndroid&&GDAndroid.speak){GDAndroid.speak(t.slice(0,20000),String(A.rate||1));speaking=true;return}
+  if(!window.speechSynthesis){toast('Reading aloud isn’t available here. Your computer’s own screen reader can read the page.');return}
+  const parts=t.match(/[^.!?\n]{1,220}[.!?]?/g)||[t];speaking=true;parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(p);u.rate=+A.rate||1;u.lang=lang||(/[ñ]|\b(ang|ng|mga|sa|ay)\b/i.test(t)?'fil-PH':'en-US');if(k===parts.length-1)u.onend=()=>{speaking=false};speechSynthesis.speak(u)})};
+window.a11yStop=function(){speaking=false;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}try{window.GDAndroid&&GDAndroid.stopSpeak&&GDAndroid.stopSpeak()}catch(e){}};
+function a11ySay(m){try{let r=document.getElementById('a11yLive');if(!r){r=document.createElement('div');r.id='a11yLive';r.setAttribute('role','status');r.setAttribute('aria-live','polite');r.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';document.body.appendChild(r)}r.textContent='';setTimeout(()=>r.textContent=m,50)}catch(e){}}
+window.a11yAnnounce=a11ySay;
+window.a11yReadPage=function(){const m=document.querySelector('#aiPanel.on .ai-list')||document.getElementById('app')||document.querySelector('main')||document.body;const sel=String(getSelection&&getSelection()||'').trim();
+  a11ySpeak(sel||((document.title?document.title+'. ':'')+(m.innerText||'')).slice(0,20000))};
+/* what Godensio AI should do for this teacher */
+window.a11ySys=()=>(A.visual?' Give each step on its own numbered line that starts with one fitting emoji, with at most 10 words per step.':'')+(A.simple?' Write for easy reading: short sentences, plain words, numbered steps, one idea per line, no tables.':'')+(A.autoread?' The answer will be read aloud, so avoid symbols, emoji and tables.':'');
+/* voice and typed commands */
+const PAGES={home:'home',lessons:'lessons',lesson:'lessons',grades:'grades',gradebook:'grades',grade:'grades',attendance:'attendance',quizzes:'quizzes',quiz:'quizzes',worksheets:'quizzes',calendar:'calendar',timetable:'calendar',schedule:'calendar',rubrics:'rubrics',rubric:'rubrics',messages:'messages',parents:'messages',library:'library',classes:'classes',students:'classes',settings:'settings',tools:'tools',tos:'tos',specifications:'tos',syllabus:'syllabus',deped:'deped',forms:'deped',school:'school'};
+const ATT={present:'P',absent:'A',late:'L',tardy:'L',excused:'E'};
+const HELP=['“Quiz 3: Juan 15, Maria 18, Pedro absent” saves scores','“Open grades” (or lessons, attendance, quizzes, calendar, rubrics, messages, library, settings)','“Mark Juan absent” · “Mark Maria late” · “Everyone present”','“Ask Godensio … how do I teach fractions?”','“Read this page” · “Stop reading”','“New quiz” · “New lesson”','“Bigger text” · “Smaller text” · “High contrast” · “Focus mode” · “Ruler”','“Start scanning” · “Captions”','“Undo” · “Go back”','Anything else is passed to Godensio AI as a question'];
+window.a11yRun=function(raw){const t=String(raw||'').trim();const x=t.toLowerCase().replace(/[.!?,]+$/,'').trim();if(!x)return false;let m;const done=msg=>{a11ySay(msg);toast(msg);if(A.talk&&window._a11yVoice)a11ySpeak(msg);return true};
+  if(/^(stop|stop reading|be quiet|quiet)$/.test(x)){a11yStop();return done('Stopped')}
+  if(/^(read|read this|read (this|the) page|read aloud|read it)$/.test(x)){a11yReadPage();return true}
+  if(/^(help|what can i say|commands)$/.test(x)){a11yCmdOpen(true);return true}
+  if(/^(bigger|larger) text$|^zoom in$/.test(x)){a11ySize(15);return true}
+  if(/^smaller text$|^zoom out$/.test(x)){a11ySize(-15);return true}
+  if(/^(high )?contrast( on| off)?$/.test(x)){a11yToggle('hc');return true}
+  if(/^(undo)$/.test(x)){try{undo()}catch(e){}return done('Undone')}
+  if(/^(go back|back)$/.test(x)){try{history.length>1&&history.back()}catch(e){}return true}
+  if(/^new quiz$/.test(x)){go('quizzes');try{newQuiz()}catch(e){}return done('New quiz')}
+  if(/^new lesson$/.test(x)){go('lessons');try{newLesson()}catch(e){}return done('New lesson')}
+  if(m=x.match(/^(?:open|go to|show|show me|take me to)\s+(?:the\s+|my\s+)?(.+?)(?:\s+page)?$/)){const p=PAGES[m[1].replace(/s$/,'')]||PAGES[m[1]];if(p){go(p);setTimeout(()=>a11ySay((VIEWS[p]||p)+' opened'),300);return true}}
+  if(/^(everyone|all|mark (everyone|all)|all students) (is |are )?present$/.test(x)){go('attendance');try{allPresent()}catch(e){}return done('Everyone marked present for today')}
+  if(!/[\d,:;]/.test(x)&&!/^(quiz|test|exam|long test|activity|assignment|project|seatwork|recitation|performance task|pt|homework|output)\b/.test(x)&&((m=x.match(/^(?:mark\s+)?(.+?)\s+(?:as\s+|is\s+)?(present|absent|late|tardy|excused)$/))||x.match(/^(present|absent|late|tardy|excused)\s+(.+)$/)&&[0,x.match(/^(present|absent|late|tardy|excused)\s+(.+)$/)[2],x.match(/^(present|absent|late|tardy|excused)\s+(.+)$/)[1]])){
+    const nm=m[1].trim(),k=ATT[m[2]];const c=cls();if(c){const L=c.students.filter(s=>s.name.toLowerCase().includes(nm)||nm.split(/\s+/).every(w=>s.name.toLowerCase().includes(w)));
+      if(L.length===1){go('attendance');setAtt(L[0].id,k);save();render();return done(L[0].name+' marked '+m[2])}
+      if(L.length>1)return done('More than one student matches “'+nm+'”: '+L.slice(0,4).map(s=>s.name).join(', ')+'. Say the full name.');return done('No student named “'+nm+'” in '+c.name)}}
+  if(/^(start )?(scanning|switch control|switch access)( on)?$/.test(x)){a11yScan(true);return true}
+  if(/^(stop scanning|scanning off)$/.test(x)){a11yScan(false);return done('Scanning stopped')}
+  if(/^(live )?captions( on)?$/.test(x)){a11yCaptions(true);return true}
+  if(/^(reading )?ruler( on| off)?$/.test(x)){a11yToggle('ruler');return true}
+  if(/^focus mode( on| off)?$/.test(x)){a11yToggle('calm');return true}
+  /* voice grading: "Quiz 3: Juan 15, Maria 18, Pedro absent" */
+  {const g=t.match(/^\s*((?:quiz|test|exam|long test|activity|assignment|project|seatwork|recitation|performance task|pt|homework|output)\s*(?:no\.?\s*)?[\w-]*)\s*[,:]?\s+(.+)$/i);
+    if(g&&typeof qaParse==='function'){const task=g[1].trim(),parts=g[2].split(/\s*(?:,|;|\band\b|\bthen\b)\s*/i).filter(Boolean);const said=[],bad=[];
+      for(const p of parts){let mm=p.match(/^(.+?)\s+(absent|missing|wala|m|excused|ex)$/i),q2=null;if(mm)q2=task+' '+(/^(ex|excused)$/i.test(mm[2])?'EX':'M')+' '+mm[1];else if(mm=p.match(/^(.+?)\s+(\S+(?:\s+(?:out of|over)\s+\S+)?)$/i))q2=task+' '+mm[2]+' '+mm[1];else if(mm=p.match(/^(\S+)\s+(.+)$/))q2=task+' '+mm[1]+' '+mm[2];
+        const o=q2&&qaParse(q2);if(o&&o.go&&!o.err&&/^Score/.test(o.say||'')){o.go();said.push(o.say.replace(/^Score /,''))}else bad.push(p+(o&&o.err?' ('+o.err+')':''))}
+      if(said.length){try{render()}catch(e){}return done(`Saved ${said.length} score${said.length>1?'s':''}: ${said.join('; ')}`+(bad.length?`. Not saved: ${bad.join('; ')}`:''))}}}
+  if(typeof qaParse==='function'){const o=qaParse(t);if(o&&o.go&&!o.err&&!o.nav&&/^(Score|Mark|Add|Give)/.test(o.say||'')){o.go();try{render()}catch(e){}return done(o.say)}}
+  if(m=t.match(/^(?:ask\s+)?(?:godensio(?:\s+ai)?|ai)[,:]?\s+(.+)$/i)||t.match(/^ask\s+(.+)$/i)){aiOpen();setTimeout(()=>aiAsk(m[1]),200);return true}
+  aiOpen();setTimeout(()=>{aiMode(/^(how|where|can i|what is the way)/i.test(x)?'help':'chat');aiAsk(t)},200);return true};
+/* the command box: type or dictate a command, Enter runs it */
+window.a11yCmdOpen=function(help){let b=document.getElementById('a11yCmd');if(b){b.remove();return}b=document.createElement('div');b.id='a11yCmd';b.setAttribute('role','dialog');b.setAttribute('aria-label','Command');
+  b.innerHTML=`<label for="a11yCmdIn" style="font-weight:700;display:block;margin-bottom:6px">Say or type what you want to do</label><div style="display:flex;gap:8px"><input id="a11yCmdIn" autocomplete="off" placeholder="e.g. Mark Juan absent · Open grades · Read this page"><button class="btn pri" aria-label="Speak a command" onclick="a11yListen()">🎙️</button></div><p>${help?'<b>You can say:</b><br>'+HELP.join('<br>'):'Enter to run · Esc to close · Say “help” for the list'}</p>`;
+  document.body.appendChild(b);const i=b.querySelector('input');i.focus();i.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=i.value;b.remove();a11yRun(v)}if(e.key==='Escape')b.remove()})};
+window.a11yListen=function(){const got=t=>{t=String(t||'').trim();const b=document.getElementById('a11yCmd');if(b)b.remove();if(!t){toast('Didn’t catch that. Try again.');return}toast('🎙️ “'+t+'”');window._a11yVoice=true;try{a11yRun(t)}finally{setTimeout(()=>window._a11yVoice=false,500)}};
+  if(window.GDAndroid&&GDAndroid.listen){window.tdHeard=got;if(!GDAndroid.listen('en-PH'))toast('Voice typing isn’t set up on this device. Turn on Google voice typing in Android settings.',7000);return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR&&!window.GDDesktop){try{const r=new SR();r.lang='en-PH';r.interimResults=false;r.onresult=e=>got(e.results[0][0].transcript);r.onerror=()=>toast('Didn’t catch that. Try again.');r.start();a11ySay('Listening');toast('🎙️ Listening…',3000)}catch(e){a11yCmdOpen()}return}
+  if(!document.getElementById('a11yCmd'))a11yCmdOpen();toast(window.GDDesktop&&GDDesktop.platform==='darwin'?'Press Fn twice and speak, then press Enter':'Press Windows key + H and speak, then press Enter',7000)};
+/* keyboard shortcuts */
+addEventListener('keydown',e=>{const mod=e.ctrlKey||e.metaKey;if(mod&&!e.shiftKey&&(e.key==='k'||e.key==='K')){e.preventDefault();a11yCmdOpen()}
+  else if(e.altKey&&(e.code==='KeyR')){e.preventDefault();speaking?a11yStop():a11yReadPage()}
+  else if(e.altKey&&e.code==='KeyV'){e.preventDefault();a11yListen()}
+  else if(e.altKey&&e.code==='KeyA'){e.preventDefault();a11yQuick()}
+  else if(e.altKey&&(e.key==='='||e.key==='+'||e.code==='Equal')){e.preventDefault();a11ySize(10)}else if(e.altKey&&(e.key==='-'||e.code==='Minus')){e.preventDefault();a11ySize(-10)}});
+/* names for screen readers: icon-only buttons get their tooltip as a label */
+function labels(root){(root||document).querySelectorAll('button:not([aria-label]),a.btn:not([aria-label]),[role=button]:not([aria-label])').forEach(b=>{const t=b.getAttribute('title');if(t&&!b.textContent.replace(/[^\p{L}\p{N}]/gu,'').trim())b.setAttribute('aria-label',t)})}
+let lt=0;new MutationObserver(()=>{clearTimeout(lt);lt=setTimeout(()=>{labels();const m=document.getElementById('app');if(m&&!m.getAttribute('role'))m.setAttribute('role','main');if(m&&!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1')},400)}).observe(document.body,{childList:true,subtree:true});
+const sk=document.createElement('a');sk.className='a11y-skip';sk.href='#app';sk.textContent='Skip to content';sk.onclick=e=>{e.preventDefault();const m=document.getElementById('app');m&&m.focus()};document.body.prepend(sk);
+/* the ♿ button next to the Godensio AI bubble, and its quick panel */
+const btn=document.createElement('button');btn.id='a11yBtn';btn.type='button';btn.textContent='♿';btn.title='Accessibility (Alt+A)';btn.setAttribute('aria-label','Accessibility options');btn.onclick=e=>{e.stopPropagation();a11yQuick()};document.body.appendChild(btn);
+function place(){const f=document.getElementById('aiFab');if(!f||!A.btn){btn.style.display='none';return}btn.style.display='';const r=f.getBoundingClientRect();btn.classList.toggle('hide',f.classList.contains('hide')||r.width===0);
+  let y=r.top-52;if(y<70)y=r.bottom+10;btn.style.left=(r.left+(r.width-42)/2)+'px';btn.style.top=y+'px'}
+setInterval(()=>{if(!document.hidden&&!document.documentElement.classList.contains('td-rest'))place()},2500);addEventListener('resize',place);addEventListener('pointerup',()=>setTimeout(place,60),true);setTimeout(()=>{const f=document.getElementById('aiFab');if(f)new MutationObserver(place).observe(f,{attributes:true,attributeFilter:['style','class']})},1500);
+function qDraw(){const q=document.getElementById('a11yQ');if(!q)return;const o=k=>A[k]?' on':'';
+  q.innerHTML=`<h3>♿ Accessibility</h3><div class="sz"><button aria-label="Smaller text" onclick="a11ySize(-10)">A−</button><b>Text ${A.size||100}%</b><button aria-label="Larger text" onclick="a11ySize(10)">A+</button></div>
+  <div class="g"><button onclick="a11yReadPage()">🔊 Read this page</button><button onclick="a11yStop()">⏹ Stop reading</button><button onclick="a11yListen()">🎙️ Voice command</button><button onclick="a11yCmdOpen()">⌨️ Command box</button>
+  <button class="${o('hc')}" aria-pressed="${!!A.hc}" onclick="a11yToggle('hc')">◐ High contrast</button><button class="${o('big')}" aria-pressed="${!!A.big}" onclick="a11yToggle('big')">👆 Bigger buttons</button><button class="${o('font')}" aria-pressed="${!!A.font}" onclick="a11yToggle('font')">🔤 Easy-read font</button><button class="${o('rm')}" aria-pressed="${!!A.rm}" onclick="a11yToggle('rm')">🌙 Less motion</button>
+  <button class="${o('flash')}" aria-pressed="${!!A.flash}" onclick="a11yToggle('flash')">💡 Flash alerts</button><button class="${o('autoread')}" aria-pressed="${!!A.autoread}" onclick="a11yToggle('autoread')">🗣️ Read AI answers</button>
+  <button class="${o('ruler')}" aria-pressed="${!!A.ruler}" onclick="a11yToggle('ruler')">📏 Reading ruler</button><button class="${o('calm')}" aria-pressed="${!!A.calm}" onclick="a11yToggle('calm')">🎯 Focus mode</button>
+  <button onclick="document.getElementById('a11yQ').remove();a11yScan(true)">🔘 Switch scanning</button><button onclick="document.getElementById('a11yQ').remove();a11yCaptions(true)">💬 Live captions</button></div>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="document.getElementById('a11yQ').remove();go('settings');setTimeout(()=>{const c=document.getElementById('a11yCard');c&&c.scrollIntoView({block:'start'})},300)">All accessibility settings</button>`}
+window.a11yQuick=function(){let q=document.getElementById('a11yQ');if(q){q.remove();return}q=document.createElement('div');q.id='a11yQ';q.setAttribute('role','dialog');q.setAttribute('aria-label','Accessibility');document.body.appendChild(q);qDraw();
+  const r=btn.getBoundingClientRect();const w=Math.min(340,innerWidth-24);q.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px';q.style.top=Math.max(12,r.top-q.offsetHeight-10)+'px';if(r.top-q.offsetHeight-10<12)q.style.top=(r.bottom+10)+'px';
+  const first=q.querySelector('button');first&&first.focus();
+  setTimeout(()=>document.addEventListener('click',function c(e){if(!q.contains(e.target)&&e.target!==btn){q.remove();document.removeEventListener('click',c)}}),0);q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.remove();btn.focus()}})};
+/* Settings card */
+window.a11yCardHTML=function(){const row=(k,t,d)=>`<label class="a11y-row" style="display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-weight:500"><input type="checkbox" style="width:20px;height:20px;margin-top:2px;flex:none" ${A[k]?'checked':''} onchange="a11ySet('${k}',this.checked)"><span><b>${t}</b><br><span class="small muted">${d}</span></span></label>`;
+  return `<div class="card" id="a11yCard"><h2>♿ Accessibility</h2><p class="small muted" style="margin-top:0">Make Teacher Desk easier to see, hear, read and use. These settings are saved with your work, so they follow you to any device where you sign in.</p>
+  <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><b style="min-width:110px">Text size</b><button class="btn" aria-label="Smaller text" onclick="a11ySize(-10)">A−</button><b>${A.size||100}%</b><button class="btn" aria-label="Larger text" onclick="a11ySize(10)">A+</button><button class="btn ghost" onclick="a11ySet('size',100)">Reset</button></div>
+  <h3 style="margin-top:16px">Seeing</h3>${row('hc','High contrast','Black text on white, thick borders, underlined links')}${row('cb','Colour-blind safe colours','Blue and orange instead of green and red for grades and alerts')}${row('font','Easy-read font','A clearer font with more space between letters and lines (helps with dyslexia and low vision)')}${row('focus','Strong focus outline','A thick yellow outline shows where you are when using the keyboard')}
+${row('ruler','Reading ruler','A bright band follows your pointer or finger, so you keep your place on the line')}${row('calm','Focus mode','Hides extras and fades everything except the part you are working on (helps with ADHD, dyslexia and low vision)')}
+  <h3 style="margin-top:16px">Moving and touching</h3>${row('big','Bigger buttons','Larger buttons, boxes and checkboxes that are easier to tap')}${row('rm','Reduce motion','Turn off animations and moving effects')}
+  <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><b style="min-width:110px">Switch scanning</b><button class="btn" onclick="a11yScan(true)">🔘 Start scanning</button><select aria-label="Scanning speed" style="width:auto;flex:none" onchange="a11ySet('scanMs',+this.value)">${[[2500,'Slow'],[1500,'Normal'],[1000,'Fast']].map(([v,n])=>`<option value="${v}"${+A.scanMs===v?' selected':''}>${n}</option>`).join('')}</select><span class="small muted" style="flex-basis:100%">Buttons light up one at a time. Press Space, Enter, an adaptive switch, or tap anywhere to choose. Esc or “Stop scanning” ends it.</span></div>
+  <h3 style="margin-top:16px">Hearing</h3><div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><b style="min-width:110px">Live captions</b><button class="btn" onclick="a11yCaptions(true)">💬 Turn on captions</button><span class="small muted" style="flex-basis:100%">Shows what people near you are saying as large text. In the apps it opens your device’s own live captions.</span></div>${row('flash','Flash the screen for alerts','Reminders, timers and alerts also flash the screen and vibrate (on tablets and phones)')}${row('longmsg','Keep messages longer','Pop-up messages stay on screen for at least 8 seconds')}
+  <h3 style="margin-top:16px">Reading aloud and voice</h3>${row('autoread','Read Godensio AI answers aloud','Each answer is read out as soon as it is ready')}${row('simple','Simple answers from Godensio AI','Short sentences, plain words and numbered steps')}${row('visual','Picture steps','Godensio AI answers as short steps, each with a picture symbol, shown as cards (helps sign language users and visual learners)')}${row('talk','Spoken confirmations','After a voice command, Teacher Desk says what it did, for example “Juan marked absent”')}
+  <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><b style="min-width:110px">Reading speed</b><select aria-label="Reading speed" style="width:auto;flex:none" onchange="a11ySet('rate',+this.value)">${[[.7,'Slow'],[.85,'A little slow'],[1,'Normal'],[1.2,'Fast'],[1.4,'Faster']].map(([v,n])=>`<option value="${v}"${+A.rate===v?' selected':''}>${n}</option>`).join('')}</select><button class="btn" onclick="a11ySpeak('This is how Teacher Desk sounds when it reads aloud.')">🔊 Test</button></div>
+  ${row('btn','Show the ♿ button','A small button above the Godensio AI bubble with these options')}
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn pri" onclick="a11yListen()">🎙️ Try a voice command</button><button class="btn" onclick="a11yCmdOpen(true)">⌨️ Command box and what you can say</button><button class="btn" onclick="a11yReadPage()">🔊 Read this page</button></div>
+  <p class="small muted" style="margin-top:10px"><b>Shortcuts:</b> Ctrl+K (⌘K on Mac) command box · Alt+V voice command · Alt+R read aloud or stop · Alt+A accessibility · Alt+ + / Alt+ − text size · Ctrl+J Godensio AI · Tab moves between buttons, Enter presses. Teacher Desk also works with VoiceOver (Mac), Narrator (Windows) and TalkBack (Android).</p></div>`};
+try{V.settings=(f=>()=>a11yCardHTML()+f())(V.settings)}catch(e){}
+/* Godensio AI: read answers aloud when they finish */
+setInterval(()=>{try{if(!A.autoread||typeof AI==='undefined')return;const m=AI.chat[AI.chat.length-1];if(m&&m.role==='assistant'&&m.done&&!m._read){m._read=1;a11ySpeak(aiClean(m.text))}}catch(e){}},700);
+/* reading ruler: a bright band that follows your pointer or finger */
+function ruler(){let r=document.getElementById('a11yRuler');if(!A.ruler){if(r)r.remove();return}if(r)return;r=document.createElement('div');r.id='a11yRuler';r.setAttribute('aria-hidden','true');document.body.appendChild(r);
+  const mv=y=>{r.style.top=(y-28)+'px'};addEventListener('mousemove',e=>A.ruler&&mv(e.clientY),{passive:true});addEventListener('touchmove',e=>A.ruler&&e.touches[0]&&mv(e.touches[0].clientY),{passive:true});mv(innerHeight/3)}
+/* one-switch scanning: buttons light up one by one; press Space, Enter, a switch, or tap anywhere to choose */
+let SC=null;
+function scanTargets(){const root=document.querySelector('#a11yCmd')||document.querySelector('#a11yQ')||document.querySelector('#modal.on #mbox')||document.querySelector('#aiPanel.on')||document;
+  const L=[...root.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[role=button],[tabindex="0"]')].filter(e=>{if(e.disabled||e.closest('[aria-hidden=true]'))return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&getComputedStyle(e).visibility!=='hidden'});
+  const stop=document.getElementById('a11yScanStop');return stop?[stop,...L.filter(e=>e!==stop)]:L}
+window.a11yScan=function(on){if(on===undefined)on=!SC;if(!on){if(SC){clearInterval(SC.t);document.querySelectorAll('.a11y-scan').forEach(e=>e.classList.remove('a11y-scan'));SC.bar.remove();removeEventListener('keydown',SC.key,true);removeEventListener('pointerdown',SC.tap,true);SC=null}return}
+  if(SC)return;const bar=document.createElement('button');bar.id='a11yScanStop';bar.className='a11y-scanbar';bar.textContent='⏹ Stop scanning';bar.onclick=()=>{a11yScan(false);toast('Scanning stopped')};document.body.appendChild(bar);
+  SC={i:-1,bar};const step=()=>{const L=scanTargets();if(!L.length)return;document.querySelectorAll('.a11y-scan').forEach(e=>e.classList.remove('a11y-scan'));SC.i=(SC.i+1)%L.length;const e=L[SC.i];SC.cur=e;e.classList.add('a11y-scan');try{e.scrollIntoView({block:'nearest'})}catch(x){}if(A.talk)a11ySay(e.getAttribute('aria-label')||e.title||e.textContent.trim().slice(0,60)||e.placeholder||'')};
+  const pick=()=>{const e=SC&&SC.cur;if(!e)return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)){e.focus();if(e.tagName==='SELECT')try{e.showPicker&&e.showPicker()}catch(x){}}else e.click();SC&&(SC.i=-1)};
+  SC.key=ev=>{if(ev.key===' '||ev.key==='Enter'){if(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)&&ev.key===' ')return;ev.preventDefault();ev.stopPropagation();pick()}else if(ev.key==='Escape'){a11yScan(false)}};
+  SC.tap=ev=>{if(ev.target&&ev.target.closest&&ev.target.closest('input,textarea'))return;ev.preventDefault();ev.stopPropagation();pick()};
+  addEventListener('keydown',SC.key,true);addEventListener('pointerdown',SC.tap,true);SC.t=setInterval(step,Math.max(700,+A.scanMs||1500));step();toast('Scanning on: press Space, Enter, your switch, or tap anywhere when the right button lights up',7000)};
+/* live captions: what people say near you, shown as text */
+let CAP=null;
+window.a11yCaptions=function(on){if(on===undefined)on=!CAP;if(!on){if(CAP){CAP.stop=true;try{CAP.r.stop()}catch(e){}CAP.el.remove();CAP=null}return}if(CAP)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||window.GDDesktop||window.GDAndroid){const mac=window.GDDesktop&&GDDesktop.platform==='darwin';toast(window.GDAndroid?'Use Android’s Live Caption: press a volume button, then tap the captions icon (or Settings → Accessibility → Live Caption).':mac?'Use Live Captions on your Mac: System Settings → Accessibility → Live Captions.':window.GDDesktop?'Use Windows Live captions: press Windows key + Ctrl + L.':'Live captions aren’t available in this browser. Try Chrome or Edge.',12000);return}
+  const el=document.createElement('div');el.id='a11yCap';el.setAttribute('role','log');el.setAttribute('aria-live','polite');el.innerHTML='<button aria-label="Stop captions" onclick="a11yCaptions(false)">✕</button><div class="t">💬 Listening… captions will appear here.</div>';document.body.appendChild(el);
+  const r=new SR();r.lang='en-PH';r.continuous=true;r.interimResults=true;CAP={r,el,fin:''};
+  r.onresult=e=>{let fin='',tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const x=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=x+' ';else tmp+=x}CAP.fin=(CAP.fin+fin).slice(-400);el.querySelector('.t').textContent=(CAP.fin+tmp).trim().slice(-260)||'…'};
+  r.onend=()=>{if(CAP&&!CAP.stop)try{r.start()}catch(e){}};r.onerror=ev=>{if(ev.error==='not-allowed'){toast('Allow the microphone to use live captions');a11yCaptions(false)}};try{r.start()}catch(e){}};
+apply();
 })();</script>
 
 </body>
