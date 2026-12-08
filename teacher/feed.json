@@ -1,28 +1,34 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.17",
+ "version": "2.18.18",
  "date": "2026-12-08",
  "notes": [
-  "Question bank: new ready-made 20-item exams for Senior High School (10 subjects), College (8 general education courses) and Master's and PhD (6 courses)",
-  "Updates arrive sooner: the app also checks when you switch back to it or the internet returns",
-  "Includes everything from 2.18.16: Godensio AI ready with no setup and the floating Godensio AI bubble"
+  "New Godensio AI screen: a greeting, suggestions from your class, presets, one ask bar with Think and Tools, and full screen",
+  "Live talk: talk with Godensio AI out loud, hands-free, in English, Filipino or Taglish; it can mark attendance and more when you say yes",
+  "Godensio AI is smarter: it thinks harder on exams and checking, knows your day, does things for you after you confirm and suggests next steps",
+  "More Godensio AI tools: TOS, essay checking, report comments, reteach plans, slides, photo grading, week plans, translator and double-check",
+  "Accessibility for teachers with disabilities: bigger text, high contrast, voice commands and grading, switch scanning, read aloud, captions and more",
+  "Reminders: give an event a time and get a reminder at that time; missed reminders come when your computer wakes",
+  "Morning hello, a voice picker for Live talk, and a short tour of the new screen",
+  "Lighter on your device: moving effects rest when you are not using the app",
+  "Question bank: topics checked and Senior High updated to the strengthened curriculum"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-Windows.zip",
-  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-Windows-Setup.exe",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-Android.apk",
-  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.17/Teacher-Desk-Offline-Installer.zip"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-Android.apk",
+  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.18/Teacher-Desk-Offline-Installer.zip"
  },
  "sha256": {
-  "mac-arm": "2a30bf6f3041fe402c27e6b698ba3d5b1e216998659a901e2c52e088dd59033c",
-  "mac-intel": "54d1e8c64d69f0ee07e43b07f1ddb9b8096533c8601559573b8c1d17b62e9f3a",
-  "win": "4cd98fe7608c7118c3127edff1c07256d23422ae1aaf141703587f521465acf8",
-  "win-setup": "53cfdd3dcab9f9c3ac205af4ed747c2cfdbe350a80e2622fc607a4183fa8dd78",
-  "android": "0f3714b36bd4eaf96548020a368e153f79413373efec41040f9ca6a5585de05c",
-  "offline": "bd74ae17f9cee38e396f4a46ad9d1b79ba1103b82ff548243b9bf3ca148b645f"
+  "mac-arm": "8df47426461c8049e06bad196fae71229a905ada45d1296404c29687e0a38112",
+  "mac-intel": "e80ac722b11350502a070aa6b65d3aa98ce5251e70af0cbba02d00b48e9e31d7",
+  "win": "7e49210c63716cd694dcb1b5e15db65d834986beaf0ed42b9670f863fdb42d23",
+  "win-setup": "166d1952286134cc99bfad9466472bba21dd6a041389caa46820ddc0eb570708",
+  "android": "ae8d200ec445aefa5a7c3bbe1525528b15efd585ea5846c54a1abb5dce460618",
+  "offline": "aee2456d4fc564583801a60ab78db8bdd7a69fbd1571ae4be65a489b37a8dea7"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.17",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.18",
  "revoked": []
 }
