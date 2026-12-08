@@ -1,14 +1,10 @@
 {
- "version": "2.18.19",
+ "version": "2.18.20",
  "notes": [
-  "Godensio AI: say where to import and it goes there: Quiz & Worksheet Maker, Lessons, slides, TOS, the calendar, report comments or a document. It checks first and tells you if something can't go there",
-  "Godensio AI: just type what you need; quizzes, exams, lesson plans and parent messages go to the right tool by themselves",
-  "Godensio AI: exams and quizzes import from any answer, from an answer key at the end, or from questions you paste (it adds the answers)",
-  "Godensio AI: presets open their own screen with examples; the ask box clears when you press Enter; confirmations such as Clear history show on top again",
-  "Live talk: works on Mac (sound and microphone start when you tap), shows a bar when it hears you, and says how to allow the microphone",
-  "Student profile: each student's Grade check PIN, with show, copy, print slip and reset",
-  "Sync: the newest change wins, so settings such as DepEd grading no longer switch themselves off"
+  "Godensio AI: no more flickering while you type",
+  "Godensio AI: after you send, it goes straight to the newest message instead of scrolling through the whole chat",
+  "Godensio AI: only new messages fade in; if you scrolled up to read, it stays where you are"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.19/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.19"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.20/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.20"
 }
