@@ -16,9 +16,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Install SDK packages
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+      - name: Accept SDK licenses
+        run: yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -36,5 +35,5 @@ jobs:
         with:
           tag_name: mixdesk-apk
           name: Godensio Mix Desk - test APK
-          body: Test build of the Godensio Mix Desk Android app. Install on your device (enable "install unknown apps" for your browser/files app first).
+          body: Test build of the Godensio Mix Desk Android app. On your device, enable "install unknown apps" for your browser or Files app, then open this APK to install.
           files: Godensio-Mix-Desk-test.apk
