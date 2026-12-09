@@ -8,20 +8,31 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.PermissionRequest;
 
+import androidx.webkit.WebViewAssetLoader;
+
 public class MainActivity extends Activity {
     private WebView web;
     private ImageView splash;
     private boolean splashGone = false;
-    private static final String HOME = "https://s3v3n-jg.github.io/Godensio-Desk-Releases/mixdesk/";
+    // The full app is bundled inside the APK and served over a real https origin
+    // so the embedded players accept it. No network needed for the app itself.
+    private static final String HOME =
+            "https://appassets.androidplatform.net/assets/mixdesk/index.html";
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+
+        final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
 
         web = new WebView(this);
         WebSettings s = web.getSettings();
@@ -29,7 +40,6 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportMultipleWindows(false);
@@ -41,6 +51,10 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
+                return loader.shouldInterceptRequest(req.getUrl());
+            }
             @Override public void onPageFinished(WebView v, String url) { hideSplash(); }
         });
 
@@ -58,8 +72,6 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         setContentView(root);
-
-        // safety: never leave the splash up longer than 8s
         splash.postDelayed(new Runnable() { public void run() { hideSplash(); } }, 8000);
 
         if (state != null) web.restoreState(state);
