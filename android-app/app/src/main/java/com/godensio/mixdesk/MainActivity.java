@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -21,9 +22,13 @@ public class MainActivity extends Activity {
     private WebView web;
     private ImageView splash;
     private boolean splashGone = false;
-    // The full app is bundled inside the APK and served over a real https origin
-    // so the embedded players accept it. No network needed for the app itself.
-    private static final String HOME =
+    private boolean usedFallback = false;
+
+    // Online-first: always loads the latest published desk (auto-update).
+    private static final String HOME_ONLINE =
+            "https://s3v3n-jg.github.io/Godensio-Desk-Releases/mixdesk/index.html";
+    // Offline fallback: the full desk bundled inside the APK, served over a real https origin.
+    private static final String HOME_OFFLINE =
             "https://appassets.androidplatform.net/assets/mixdesk/index.html";
 
     @Override
@@ -43,6 +48,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportMultipleWindows(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT); // validate with network when online -> always latest
         WebView.setWebContentsDebuggingEnabled(true);
 
         web.setWebChromeClient(new WebChromeClient() {
@@ -53,7 +59,20 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
-                return loader.shouldInterceptRequest(req.getUrl());
+                // Only the bundled (appassets) origin is served locally; online requests pass through.
+                if (req.getUrl().getHost() != null
+                        && req.getUrl().getHost().equals("appassets.androidplatform.net")) {
+                    return loader.shouldInterceptRequest(req.getUrl());
+                }
+                return null;
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
+                // No connection (or Pages unreachable): fall back to the bundled full version.
+                if (req.isForMainFrame() && !usedFallback) {
+                    usedFallback = true;
+                    v.loadUrl(HOME_OFFLINE);
+                }
             }
             @Override public void onPageFinished(WebView v, String url) { hideSplash(); }
         });
@@ -75,7 +94,7 @@ public class MainActivity extends Activity {
         splash.postDelayed(new Runnable() { public void run() { hideSplash(); } }, 8000);
 
         if (state != null) web.restoreState(state);
-        else web.loadUrl(HOME);
+        else web.loadUrl(HOME_ONLINE);
     }
 
     private void hideSplash() {
