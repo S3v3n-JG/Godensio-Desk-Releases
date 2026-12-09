@@ -50,6 +50,9 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        // Tag the user agent so the desk knows it runs inside the app
+        // (full two-deck layout; Google sign-in hidden since WebViews block it).
+        s.setUserAgentString(s.getUserAgentString() + " GodensioMixDeskApp");
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportMultipleWindows(false);
@@ -87,10 +90,10 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         splash = new ImageView(this);
-        splash.setBackgroundColor(0xFF0B0A12);
+        splash.setBackgroundColor(0xFF110F1C);
         splash.setImageResource(R.drawable.splash_logo);
         splash.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int pad = (int) (getResources().getDisplayMetrics().density * 110);
+        int pad = (int) (getResources().getDisplayMetrics().density * 56);
         splash.setPadding(pad, pad, pad, pad);
         root.addView(splash, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
