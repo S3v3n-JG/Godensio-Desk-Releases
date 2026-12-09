@@ -2,4 +2,9 @@
   <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@android:color/white</item>
   </style>
+  <style name="SplashTheme" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@drawable/splash</item>
+    <item name="android:statusBarColor">@color/splashBg</item>
+    <item name="android:navigationBarColor">@color/splashBg</item>
+  </style>
 </resources>

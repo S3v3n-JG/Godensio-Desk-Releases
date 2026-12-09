@@ -3,6 +3,10 @@ package com.godensio.mixdesk;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -11,11 +15,14 @@ import android.webkit.PermissionRequest;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private ImageView splash;
+    private boolean splashGone = false;
     private static final String HOME = "https://s3v3n-jg.github.io/Godensio-Desk-Releases/mixdesk/";
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -27,15 +34,44 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setSupportMultipleWindows(false);
         WebView.setWebContentsDebuggingEnabled(true);
+
         web.setWebChromeClient(new WebChromeClient() {
             @Override public void onPermissionRequest(final PermissionRequest request) {
                 request.grant(request.getResources());
             }
         });
-        web.setWebViewClient(new WebViewClient());
-        setContentView(web);
+        web.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView v, String url) { hideSplash(); }
+        });
+
+        FrameLayout root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        splash = new ImageView(this);
+        splash.setBackgroundColor(0xFF0B0A12);
+        splash.setImageResource(R.drawable.splash_logo);
+        splash.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int pad = (int) (getResources().getDisplayMetrics().density * 110);
+        splash.setPadding(pad, pad, pad, pad);
+        root.addView(splash, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        setContentView(root);
+
+        // safety: never leave the splash up longer than 8s
+        splash.postDelayed(new Runnable() { public void run() { hideSplash(); } }, 8000);
+
         if (state != null) web.restoreState(state);
         else web.loadUrl(HOME);
+    }
+
+    private void hideSplash() {
+        if (splashGone || splash == null) return;
+        splashGone = true;
+        splash.animate().alpha(0f).setDuration(450).withEndAction(new Runnable() {
+            public void run() { if (splash != null) splash.setVisibility(View.GONE); }
+        });
     }
 
     @Override public boolean onKeyDown(int code, KeyEvent e) {
