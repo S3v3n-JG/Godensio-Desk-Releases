@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Godensio: apps for music, video, office work and teaching</title>
+<meta name="description" content="Every Godensio app in one place: Godensio Desk (Office, Studio, Song Mastering and Video Editing), Teacher Desk and Mix Desk. Open them in your browser or download them for Mac, Windows and Android.">
+<meta name="theme-color" content="#d9d5cc">
+<meta property="og:title" content="Godensio apps">
+<meta property="og:description" content="Apps for making music, editing video, running an office and teaching a class.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161b'/%3E%3Cpath d='M46.16 13.88 A23 23 0 1 0 55 32' fill='none' stroke='%23ebe6db' stroke-width='5.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='54.5' y2='32' stroke='%23f0a53a' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%23ebe6db'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* Godensio: the page is the front panel of a hi-fi receiver; every app is a station on its dial. */
+:root {
+  --alu: #e3e0d8;      /* brushed aluminium */
+  --alu-2: #c9c5bb;
+  --ink: #2b2620;      /* engraving */
+  --ink-2: #6b6357;
+  --glass: #1d150d;    /* the dial window, lit from behind */
+  --amber: #f0a53a;    /* the logo's gold, the dial's light */
+  --cream: #f3e9d2;
+  --needle: #e23b21;
+  --walnut: #5b3a22;
+  --f: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font: 400 17px/1.55 var(--f); font-stretch: 100%;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #ebe8e1 0%, var(--alu) 40%, #d6d2c9 100%);
+  min-height: 100vh;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--needle); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+
+/* ---------- top: the brand plate ---------- */
+.top { display: flex; align-items: center; gap: 14px; padding: 22px 0 8px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { width: 44px; height: 44px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+.brand b { font-weight: 800; font-stretch: 125%; font-size: 21px; letter-spacing: .02em; }
+.top nav { margin-left: auto; display: flex; gap: 6px; }
+.top nav a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; }
+.top nav a:hover { background: rgba(43,38,32,.08); }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: end; padding: 34px 0 30px; }
+h1 { margin: 0; font-weight: 850; font-stretch: 125%; font-size: clamp(40px, 6.6vw, 86px); line-height: .94; letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 20px 0 0; max-width: 34em; font-size: 19px; color: var(--ink-2); }
+.meter { justify-self: end; width: min(330px, 100%); aspect-ratio: 1; position: relative; }
+.meter svg { width: 100%; height: 100%; overflow: visible; }
+.meter .arc { stroke-dasharray: 130; stroke-dashoffset: 130; animation: draw 1.4s cubic-bezier(.6,.05,.2,1) .2s forwards; }
+.meter .tick { opacity: 0; animation: pop .35s ease-out forwards; }
+.meter .tick:nth-of-type(1) { animation-delay: 1.15s; } .meter .tick:nth-of-type(2) { animation-delay: 1.25s; } .meter .tick:nth-of-type(3) { animation-delay: 1.35s; }
+.meter .needle { transform-origin: 32px 32px; transform: rotate(var(--n, -200deg)); transition: transform .55s cubic-bezier(.3,1.6,.5,1); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: translate(-3px, 3px); } to { opacity: 1; transform: none; } }
+
+/* ---------- the receiver ---------- */
+.receiver {
+  position: relative; margin: 10px 0 0; padding: 22px 26px 24px; border-radius: 22px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 2px, rgba(0,0,0,.03) 2px 3px),
+    linear-gradient(180deg, #e9e6df, #cfcbc2);
+  box-shadow: 0 1px 0 #fff inset, 0 -1px 0 rgba(0,0,0,.18) inset, 0 30px 60px -24px rgba(60,45,30,.45), 0 0 0 10px var(--walnut), 0 0 0 11px #3d2616, 0 34px 70px -10px rgba(60,40,20,.55);
+}
+.receiver::before, .receiver::after { content: ''; position: absolute; top: 12px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #9c978d 60%, #6e695f); box-shadow: 0 1px 1px rgba(0,0,0,.3); }
+.receiver::before { left: 12px; } .receiver::after { right: 12px; }
+.r-head { display: flex; align-items: center; gap: 12px; margin: 0 6px 14px; font-weight: 700; font-stretch: 112%; font-size: 14px; color: var(--ink-2); }
+.lamp { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-stretch: 100%; }
+.lamp i { width: 10px; height: 10px; border-radius: 50%; background: #6d5a40; box-shadow: inset 0 1px 2px rgba(0,0,0,.5); transition: background .2s, box-shadow .2s; }
+.lamp.on i { background: var(--amber); box-shadow: 0 0 10px 2px rgba(240,165,58,.75), inset 0 -1px 2px rgba(0,0,0,.25); }
+.r-head .sp { flex: 1; }
+
+.dial { position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 140% at 50% 120%, #4a2c10 0%, #2a1a0c 45%, var(--glass) 75%); box-shadow: inset 0 2px 10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,220,160,.08), 0 1px 0 #fff; }
+.dial::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 38%), radial-gradient(60% 90% at 50% 100%, rgba(240,165,58,.16), transparent 70%); }
+.scale { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline: none; }
+.scale::-webkit-scrollbar { display: none; }
+.scale.drag { cursor: grabbing; scroll-snap-type: none; }
+.band { position: relative; display: flex; align-items: flex-end; padding: 0 calc(50% - 110px); height: 190px; width: max-content; }
+.band::before { /* the printed scale */ content: ''; position: absolute; left: 0; right: 0; top: 18px; height: 34px;
+  background: repeating-linear-gradient(90deg, rgba(243,233,210,.75) 0 1.5px, transparent 1.5px 22px), repeating-linear-gradient(90deg, rgba(243,233,210,.35) 0 1px, transparent 1px 5.5px);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0,0,0,.5) 41%); mask-image: linear-gradient(180deg, #000 40%, rgba(0,0,0,.5) 41%); }
+.nums { position: absolute; left: 0; right: 0; top: 58px; height: 18px; pointer-events: none; }
+.nums span { position: absolute; transform: translateX(-50%); font-size: 12px; font-weight: 600; font-stretch: 112%; color: rgba(243,233,210,.55); }
+.st { scroll-snap-align: center; flex: none; width: 220px; height: 92px; margin-bottom: 18px; border: 0; background: none; color: rgba(243,233,210,.62); font: 650 18px/1.15 var(--f); font-stretch: 112%; text-align: center; cursor: pointer; padding: 0 12px; transition: color .25s, text-shadow .25s; }
+.st small { display: block; margin-top: 6px; font-weight: 500; font-size: 13px; font-stretch: 100%; color: rgba(243,233,210,.42); }
+.st:hover { color: var(--cream); }
+.st.on { color: #fff6e3; text-shadow: 0 0 14px rgba(240,165,58,.9), 0 0 2px rgba(255,210,150,.9); }
+.st.on small { color: rgba(255,226,180,.8); }
+.st[hidden] { display: none; }
+.needle-line { position: absolute; top: 8px; bottom: 8px; left: 50%; width: 3px; margin-left: -1.5px; background: linear-gradient(180deg, transparent, var(--needle) 8%, var(--needle) 92%, transparent); box-shadow: 0 0 10px rgba(226,59,33,.85); pointer-events: none; z-index: 2; }
+.static { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity .25s; z-index: 1; }
+.static.on { opacity: .55; }
+
+.controls { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin-top: 18px; }
+.knob { width: 86px; height: 86px; border-radius: 50%; position: relative; cursor: grab; touch-action: none;
+  background: radial-gradient(circle at 50% 45%, #f5f3ee 0 30%, #bdb8ad 62%, #8b867c 100%), repeating-conic-gradient(rgba(0,0,0,.18) 0 2deg, transparent 2deg 6deg);
+  box-shadow: 0 8px 16px -6px rgba(40,30,20,.6), 0 0 0 4px #d5d1c8, 0 0 0 5px #a39e94; }
+.knob::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: repeating-conic-gradient(rgba(0,0,0,.14) 0 1.5deg, rgba(255,255,255,.25) 1.5deg 4deg); -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%); }
+.knob i { position: absolute; left: 50%; top: 9px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--needle); transform-origin: 2px 34px; transform: rotate(var(--k, 0deg)); }
+.knob:active { cursor: grabbing; }
+.ctl-label { display: block; margin-top: 8px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.hint { font-size: 15px; color: var(--ink-2); }
+.hint kbd { font: 600 13px var(--f); padding: 1px 7px; border-radius: 6px; background: #f4f2ed; box-shadow: 0 1px 0 #9d988e; }
+.stepper { display: flex; gap: 8px; }
+.stepper button { width: 46px; height: 46px; border-radius: 12px; border: 0; cursor: pointer; font-size: 20px; color: var(--ink); background: linear-gradient(#f6f4ef, #d2cec5); box-shadow: 0 2px 0 #9d988e, 0 4px 10px -4px rgba(0,0,0,.4); }
+.stepper button:active { transform: translateY(2px); box-shadow: 0 0 0 #9d988e; }
+
+/* ---------- the tuned station ---------- */
+.panel { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 44px; align-items: start; transition: opacity .2s; }
+.panel.tuning { opacity: .25; }
+.panel h2 { margin: 0; font-weight: 800; font-stretch: 118%; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.02; }
+.panel .of { margin: 8px 0 0; font-weight: 600; color: var(--ink-2); }
+.panel .desc { margin: 16px 0 0; max-width: 32em; }
+.inside { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.inside li { font-size: 14px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: rgba(43,38,32,.07); }
+.get h3 { margin: 4px 0 12px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.b { display: flex; flex-direction: column; justify-content: center; min-height: 62px; padding: 10px 16px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.2;
+  background: linear-gradient(#faf9f6, #dedad2); box-shadow: 0 2px 0 #a19c92, 0 8px 18px -10px rgba(40,30,20,.5); transition: transform .12s, box-shadow .12s; }
+.b small { font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+.b:hover { transform: translateY(-2px); box-shadow: 0 4px 0 #a19c92, 0 12px 22px -10px rgba(40,30,20,.55); }
+.b:active { transform: translateY(1px); box-shadow: 0 1px 0 #a19c92; }
+.b.main { background: linear-gradient(#ffd38c, var(--amber)); box-shadow: 0 2px 0 #a8651b, 0 10px 22px -10px rgba(168,101,27,.7); }
+.b.main small { color: #5b3a10; }
+.b.yours { outline: 2px solid var(--needle); outline-offset: 2px; } .b .mine { color: var(--needle); font-weight: 700; }
+.note { margin: 14px 0 0; font-size: 15px; color: var(--ink-2); max-width: 36em; }
+
+/* ---------- all apps ---------- */
+section.list { padding: 70px 0 20px; }
+section.list > h2 { margin: 0 0 8px; font-weight: 850; font-stretch: 125%; font-size: clamp(28px, 4vw, 48px); }
+section.list > p { margin: 0 0 26px; color: var(--ink-2); max-width: 40em; }
+.apps { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+.app { position: relative; padding: 24px 24px 22px; border-radius: 18px; background: linear-gradient(180deg, #efede8, #dcd8cf); box-shadow: 0 1px 0 #fff inset, 0 18px 40px -26px rgba(60,45,30,.6); }
+.app svg.ico { width: 58px; height: 58px; border-radius: 15px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+.app h3 { margin: 16px 0 4px; font-size: 24px; font-weight: 800; font-stretch: 115%; }
+.app .v { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.app p { margin: 10px 0 14px; }
+.app .links { display: flex; flex-wrap: wrap; gap: 8px; }
+.app .links a { font-size: 14px; font-weight: 700; text-decoration: none; padding: 7px 12px; border-radius: 10px; background: rgba(43,38,32,.08); }
+.app .links a:hover { background: rgba(43,38,32,.15); }
+.app .links a.open { background: var(--ink); color: var(--cream); }
+
+footer { padding: 50px 0 60px; color: var(--ink-2); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; border-top: 1px solid rgba(43,38,32,.15); padding-top: 22px; }
+footer a { font-weight: 600; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 10px; padding-top: 14px; }
+  .meter { justify-self: start; width: 150px; order: -1; }
+  .panel { grid-template-columns: 1fr; }
+  .apps { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: auto 1fr; } .controls .hint { display: none; }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 28px); }
+  .receiver { padding: 16px 14px 18px; border-radius: 16px; box-shadow: 0 1px 0 #fff inset, 0 0 0 6px var(--walnut), 0 0 0 7px #3d2616, 0 24px 50px -16px rgba(60,40,20,.55); }
+  .receiver::before, .receiver::after { display: none; }
+  .band { height: 160px; padding: 0 calc(50% - 85px); } .st { width: 170px; font-size: 16px; }
+  .top nav a:not(:last-child) { display: none; }
+  .knob { width: 70px; height: 70px; } .knob i { transform-origin: 2px 26px; height: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter .arc { animation: none; stroke-dashoffset: 0; } .meter .tick { animation: none; opacity: 1; }
+  .meter .needle, .panel, .st, .b { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="Godensio home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14161b"/><path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#ebe6db" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g><line x1="32" y1="32" x2="54.5" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4.2" fill="#ebe6db"/></svg>
+    <b>Godensio</b>
+  </a>
+  <nav aria-label="Page"><a href="#dial">Dial</a><a href="#apps">All apps</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Tune in to every Godensio app.</h1>
+      <p class="lede">Apps for making music, editing video, running an office and teaching a class. Turn the dial to find one, then open it in your browser or download it for your Mac, Windows PC or Android device.</p>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <path class="arc" d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#2b2620" stroke-width="5.5" stroke-linecap="round"/>
+        <g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line class="tick" x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line class="tick" x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line class="tick" x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g>
+        <g class="needle" id="vu"><line x1="32" y1="32" x2="54.5" y2="32" stroke="#e23b21" stroke-width="5.5" stroke-linecap="round"/></g>
+        <circle cx="32" cy="32" r="4.2" fill="#2b2620"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap" id="dial">
+    <div class="receiver">
+      <div class="r-head"><span>Godensio tuner</span><span class="sp"></span><span class="lamp" id="lamp"><i></i><span id="lampTxt">Searching</span></span></div>
+      <div class="dial">
+        <div class="scale" id="scale" tabindex="0" aria-label="App dial: use the left and right arrow keys to tune">
+          <div class="band" id="band"><div class="nums" id="nums"></div></div>
+        </div>
+        <canvas class="static" id="static" aria-hidden="true"></canvas>
+        <div class="needle-line" aria-hidden="true"></div>
+      </div>
+      <div class="controls">
+        <div>
+          <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Tuning" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"><i></i></div>
+          <span class="ctl-label">Tuning</span>
+        </div>
+        <p class="hint">Drag the dial or turn the knob. With a keyboard, use <kbd>←</kbd> and <kbd>→</kbd>.</p>
+        <div class="stepper"><button type="button" id="prev" aria-label="Previous app">‹</button><button type="button" id="next" aria-label="Next app">›</button></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+
+  <section class="wrap list" id="apps">
+    <h2>All apps</h2>
+    <p>Three apps, each on its own. Godensio Desk brings the music, video and office desks together in one app; Teacher Desk and Mix Desk stand alone.</p>
+    <div class="apps" id="appList"></div>
+  </section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <span>Questions, help or an access token: <a href="mailto:plug.in.your.charger@gmail.com">plug.in.your.charger@gmail.com</a></span>
+  <a href="./teacher/privacy-policy.html">Teacher Desk privacy policy</a>
+  <span>© <span id="yr">2026</span> Godensio</span>
+</div></footer>
+
+<script>
+(() => {
+  const R = 'https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/';
+  /* the three apps; downloads are refreshed from each app's update feed, so this page never goes out of date */
+  const APPS = {
+    desk: { name: 'Godensio Desk', feed: './feed.json', version: '1.2.0',
+      text: 'Office, music and video desks in one app that runs on your own device. Every desk is free for 7 days; after that it needs an access token.',
+      icon: 'desk',
+      dl: { 'mac-arm': R + '1.2.0/Godensio-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + '1.2.0/Godensio-Desk-macOS-Intel.zip', win: R + '1.2.0/Godensio-Desk-Windows.zip', android: R + '1.2.0/Godensio-Desk-Android.apk', web: R + '1.2.0/Godensio-Desk-Web.zip' },
+      note: 'Every desk is free for 7 days. For an access token, email plug.in.your.charger@gmail.com with the device code the app shows you.' },
+    teacher: { name: 'Teacher Desk', feed: './teacher/feed.json', version: '2.18.20', open: './teacher/',
+      text: 'Lesson plans, quizzes, gradebook, attendance and report cards, ready for DepEd and CHED requirements. Students join live quizzes from any phone. Free.',
+      icon: 'teacher',
+      dl: { 'mac-arm': R + 'teacher-2.18.20/Teacher-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + 'teacher-2.18.20/Teacher-Desk-macOS-Intel.zip', 'win-setup': R + 'teacher-2.18.20/Teacher-Desk-Windows-Setup.exe', win: R + 'teacher-2.18.20/Teacher-Desk-Windows.zip', android: R + 'teacher-2.18.20/Teacher-Desk-Android.apk', offline: R + 'teacher-2.18.20/Teacher-Desk-Offline-Installer.zip' },
+      guide: './teacher/download/Teacher-Desk-User-Guide.pdf', note: 'Free for every teacher. The browser version installs from your browser menu and works offline.' },
+    mix: { name: 'Mix Desk', open: './mixdesk/', icon: 'mix',
+      text: 'A two-deck DJ console that mixes your YouTube Music and Apple Music playlists automatically, with transitions and effect pads you can fire live. Free, in your browser.',
+      note: 'Paste a YouTube Music playlist link to start. Apple Music needs your own subscription.' }
+  };
+  /* stations on the dial: each desk or app. "min" hides a desk until the published Godensio Desk includes it. */
+  const ST = [
+    { id: 'office', app: 'desk', name: 'Office Desk', line: 'Documents, sheets, slides, PDF', text: 'Open and edit Word, Excel, PowerPoint and OpenDocument files, sign and fill PDFs and edit images, then save back to the same format or print.' },
+    { id: 'email', app: 'desk', min: '1.2.4', name: 'Email Desk', line: 'Every inbox in one place', text: 'Connect your own email accounts and read, write, snooze and schedule mail. Free for everyone.' },
+    { id: 'crm', app: 'desk', min: '1.2.4', name: 'CRM Desk', line: 'Clients, deals, follow-ups', text: 'Keep clients and deals in one pipeline, with follow-up reminders and quotes and invoices filled in for you. Works with any currency.' },
+    { id: 'studio', app: 'desk', name: 'Studio Desk', line: 'Write and record songs', text: 'Record vocals and instruments, build beats, and keep chords and lyrics next to the track.' },
+    { id: 'master', app: 'desk', name: 'Song Mastering Desk', line: 'Finish songs for release', text: 'Master finished songs and stems for streaming, compare against a reference track, and export lossless files ready to release.' },
+    { id: 'video', app: 'desk', name: 'Video Editing Desk', line: 'Edit, colour, title, export', text: 'Cut, colour and title videos, add motion, and export up to 8K with HDR.' },
+    { id: 'biz', app: 'desk', name: 'Business desks', line: 'Notes, invoices, forms, releases', text: 'Notes & Tasks, Invoices & Quotes, Forms, the Release Desk for planning a release, and the Thumbnail Desk for covers and thumbnails.' },
+    { id: 'teacher', app: 'teacher', name: 'Teacher Desk', line: 'For teachers and professors', text: '' },
+    { id: 'mix', app: 'mix', name: 'Mix Desk', line: 'Automatic DJ mixes', text: '' }
+  ];
+  const INSIDE = { desk: ['Office Desk', 'Studio Desk', 'Song Mastering Desk', 'Video Editing Desk', 'Notes & Tasks', 'Invoices & Quotes', 'Forms', 'Release Desk', 'Thumbnail Desk'] };
+  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], offline: ['Offline installer', 'For computers without internet'] };
+  const OS = /Android/i.test(navigator.userAgent) ? 'android' : /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : /Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent) ? 'mac' : '';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------- icons: the Godensio G, its needle changed for each app ---------- */
+  function icon(kind) {
+    const bg = { desk: '#14161b', teacher: '#1d3557', mix: '#3a1d2e' }[kind];
+    const tip = kind === 'teacher' ? '<g transform="translate(32 32)"><rect x="0" y="-3.6" width="19" height="7.2" rx="1.4" fill="#f0a53a"/><rect x="0" y="-3.6" width="3.5" height="7.2" fill="#e23b21"/><path d="M19 -3.6 L24.5 0 L19 3.6Z" fill="#f3e9d2"/></g>'
+      : kind === 'mix' ? '<circle cx="46" cy="32" r="8.5" fill="#f0a53a"/><circle cx="46" cy="32" r="5.5" fill="none" stroke="#3a1d2e" stroke-width="1"/><circle cx="46" cy="32" r="1.6" fill="#3a1d2e"/><line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/>'
+      : '<line x1="32" y1="32" x2="54.5" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/>';
+    return `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="${bg}"/><path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#ebe6db" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g>${tip}<circle cx="32" cy="32" r="4.2" fill="#ebe6db"/></svg>`;
+  }
+
+  /* ---------- download buttons ---------- */
+  function buttons(a) {
+    const out = [];
+    if (a.open) out.push(`<a class="b main" href="${a.open}">Open ${esc(a.name)}<small>In your browser, nothing to install</small></a>`);
+    for (const [k, u] of Object.entries(a.dl || {})) { const l = LABEL[k]; if (!l || !u) continue; const yours = OS && (k.startsWith(OS) && k !== 'win' || (OS === 'win' && k === (a.dl['win-setup'] ? 'win-setup' : 'win'))); out.push(`<a class="b${yours ? ' yours' : ''}" href="${esc(u)}">${l[0]}<small>${l[1]}</small>${yours ? '<small class="mine">Matches this device</small>' : ''}</a>`); }
+    if (a.guide) out.push(`<a class="b" href="${a.guide}">User guide<small>PDF, step by step</small></a>`);
+    return out.join('');
+  }
+  const relPage = a => { const u = Object.values(a.dl || {})[0]; return u ? u.replace('/releases/download/', '/releases/tag/').replace(/\/[^/]+$/, '') : ''; };
+
+  /* ---------- the dial ---------- */
+  const band = document.getElementById('band'), scale = document.getElementById('scale'), panel = document.getElementById('panel'), knob = document.getElementById('knob');
+  const lamp = document.getElementById('lamp'), lampTxt = document.getElementById('lampTxt'), vu = document.getElementById('vu');
+  let stations = [], cur = -1;
+  function buildDial() {
+    band.querySelectorAll('.st').forEach(e => e.remove());
+    stations = ST.filter(s => !s.min || newer(APPS[s.app].version, s.min));
+    for (const s of stations) { const b = document.createElement('button'); b.type = 'button'; b.className = 'st'; b.dataset.id = s.id; b.innerHTML = `${esc(s.name)}<small>${esc(s.line)}</small>`; b.onclick = () => go(stations.indexOf(s)); band.append(b); }
+    const n = document.getElementById('nums'), w = band.scrollWidth; n.innerHTML = '';
+    for (let x = 0, f = 88; x < w; x += 110, f += 2) n.insertAdjacentHTML('beforeend', `<span style="left:${x}px">${f > 108 ? f - 20 : f}</span>`);
+    knob.setAttribute('aria-valuemax', stations.length);
+  }
+  function center(i) { const el = band.querySelectorAll('.st')[i]; return el ? el.offsetLeft + el.offsetWidth / 2 - scale.clientWidth / 2 : 0; }
+  function go(i, instant) { i = Math.max(0, Math.min(stations.length - 1, i)); scale.scrollTo({ left: center(i), behavior: instant || reduce ? 'auto' : 'smooth' }); if (instant || reduce) lock(i); }
+  function nearest() { const mid = scale.scrollLeft + scale.clientWidth / 2; let best = 0, d = 1e9; band.querySelectorAll('.st').forEach((el, i) => { const c = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (c < d) { d = c; best = i; } }); return { i: best, d }; }
+  function lock(i) {
+    if (i === cur) { lamp.classList.add('on'); lampTxt.textContent = 'Tuned'; return; }
+    cur = i; const s = stations[i], a = APPS[s.app];
+    band.querySelectorAll('.st').forEach((el, k) => el.classList.toggle('on', k === i));
+    lamp.classList.add('on'); lampTxt.textContent = 'Tuned';
+    knob.setAttribute('aria-valuenow', i + 1); knob.setAttribute('aria-valuetext', s.name);
+    vu.style.setProperty('--n', (-48 + 46 * (i / Math.max(1, stations.length - 1))) + 'deg');
+    const desc = s.text || a.text, of = s.app === 'desk' ? `Part of Godensio Desk ${esc(a.version)}` : `Version ${esc(a.version || '')}`.replace(/Version $/, 'Free, in your browser');
+    panel.innerHTML = `<div><h2>${esc(s.name)}</h2><p class="of">${of}</p><p class="desc">${esc(desc)}</p>${s.app === 'desk' ? `<ul class="inside" aria-label="Also inside Godensio Desk">${INSIDE.desk.filter(x => x !== s.name).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      <div class="get"><h3>${s.app === 'desk' ? 'Get Godensio Desk' : 'Get ' + esc(a.name)}</h3><div class="btns">${buttons(a)}</div><p class="note">${esc(a.note || '')}${relPage(a) ? ` <a href="${relPage(a)}">All files and release notes</a>` : ''}</p></div>`;
+    panel.classList.remove('tuning');
+  }
+
+  /* static between stations: only drawn while the dial moves */
+  const cv = document.getElementById('static'), cx = cv.getContext('2d'); let noiseOn = false, settle = null;
+  function noise() { if (!noiseOn) return; const w = cv.width = 160, h = cv.height = 60, d = cx.createImageData(w, h); for (let p = 0; p < d.data.length; p += 4) { const v = Math.random() * 255 | 0; d.data[p] = v; d.data[p + 1] = v * .8 | 0; d.data[p + 2] = v * .5 | 0; d.data[p + 3] = 90; } cx.putImageData(d, 0, 0); setTimeout(() => requestAnimationFrame(noise), 50); }
+  function moving() {
+    knob.style.setProperty('--k', (scale.scrollLeft / Math.max(1, scale.scrollWidth - scale.clientWidth) * 300 - 150) + 'deg');
+    const n = nearest();
+    if (n.d > 30) { lamp.classList.remove('on'); lampTxt.textContent = 'Searching'; panel.classList.add('tuning'); vu.style.setProperty('--n', (-60 + Math.random() * 30) + 'deg');
+      if (!reduce && !noiseOn) { noiseOn = true; cv.classList.add('on'); noise(); } }
+    clearTimeout(settle); settle = setTimeout(() => { noiseOn = false; cv.classList.remove('on'); const m = nearest(); if (m.d > 4) go(m.i); else lock(m.i); }, 140);
+  }
+  scale.addEventListener('scroll', moving, { passive: true });
+  scale.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  document.getElementById('prev').onclick = () => go(cur - 1); document.getElementById('next').onclick = () => go(cur + 1);
+  /* drag the glass with a mouse (touch already scrolls) */
+  let dx = null; scale.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dx = { x: e.clientX, l: scale.scrollLeft, moved: false }; scale.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!dx) return; if (Math.abs(e.clientX - dx.x) > 4) dx.moved = true; scale.scrollLeft = dx.l - (e.clientX - dx.x); });
+  addEventListener('pointerup', () => { if (!dx) return; const was = dx.moved; dx = null; scale.classList.remove('drag'); if (was) { const m = nearest(); go(m.i); } });
+  /* the knob: turn it by dragging around its centre, or with arrow keys */
+  let kd = null;
+  knob.addEventListener('pointerdown', e => { knob.setPointerCapture(e.pointerId); const r = knob.getBoundingClientRect(); kd = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, a: Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)), l: scale.scrollLeft }; });
+  knob.addEventListener('pointermove', e => { if (!kd) return; let a = Math.atan2(e.clientY - kd.cy, e.clientX - kd.cx), da = a - kd.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; kd.a = a; kd.l += da * 160; scale.scrollLeft = kd.l; });
+  knob.addEventListener('pointerup', () => { kd = null; go(nearest().i); });
+  knob.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (k) { e.preventDefault(); go(cur + k); } if (e.key === 'Home') go(0); if (e.key === 'End') go(stations.length - 1); });
+  addEventListener('resize', () => { if (cur >= 0) scale.scrollLeft = center(cur); });
+
+  /* ---------- all apps list ---------- */
+  function list() {
+    document.getElementById('appList').innerHTML = ['desk', 'teacher', 'mix'].map(k => { const a = APPS[k];
+      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : ''].filter(Boolean).join('');
+      return `<article class="app">${icon(a.icon)}<h3>${esc(a.name)}</h3><span class="v">${a.version ? 'Version ' + esc(a.version) : 'Always the newest version'}</span><p>${esc(a.text)}</p><div class="links">${links}</div></article>`; }).join('');
+  }
+
+  /* ---------- start: logo draws, the needle sweeps the band and locks on the first station ---------- */
+  buildDial(); list();
+  requestAnimationFrame(() => {
+    if (reduce) { go(0, true); return; }
+    scale.scrollLeft = scale.scrollWidth; setTimeout(() => go(0), 900);
+  });
+
+  /* newest versions and download links from the update feeds */
+  for (const k of ['desk', 'teacher']) fetch(APPS[k].feed, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.version) return; const a = APPS[k]; a.version = j.version; if (j.downloads) a.dl = Object.assign({}, a.dl, j.downloads);
+    const id = stations[cur] && stations[cur].id; buildDial(); list(); if (cur < 0) return;   // still sweeping on load: it lands by itself
+    const i = Math.max(0, stations.findIndex(s => s.id === id)); cur = -1; scale.scrollLeft = center(i); lock(i);
+  }).catch(() => { });
+})();
+</script>
+</body>
+</html>

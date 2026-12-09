@@ -2,6 +2,8 @@
 
 Song mastering, video editing and office work in one desk, running on your own device.
 
+**Website with every Godensio app:** https://s3v3n-jg.github.io/Godensio-Desk-Releases/
+
 ## Download
 
 Get the newest version from **[Releases](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/latest)**:
