@@ -248,9 +248,10 @@ footer a { font-weight: 600; }
       icon: 'teacher',
       dl: { 'mac-arm': R + 'teacher-2.18.20/Teacher-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + 'teacher-2.18.20/Teacher-Desk-macOS-Intel.zip', 'win-setup': R + 'teacher-2.18.20/Teacher-Desk-Windows-Setup.exe', win: R + 'teacher-2.18.20/Teacher-Desk-Windows.zip', android: R + 'teacher-2.18.20/Teacher-Desk-Android.apk', offline: R + 'teacher-2.18.20/Teacher-Desk-Offline-Installer.zip' },
       guide: './teacher/download/Teacher-Desk-User-Guide.pdf', note: 'Free for every teacher. The browser version installs from your browser menu and works offline.' },
-    mix: { name: 'Mix Desk', open: './mixdesk/', icon: 'mix',
-      text: 'A two-deck DJ console that mixes your YouTube Music and Apple Music playlists automatically, with transitions and effect pads you can fire live. Free, in your browser.',
-      note: 'Paste a YouTube Music playlist link to start. Apple Music needs your own subscription.' }
+    mix: { name: 'Mix Desk', open: './mixdesk/', icon: 'mix', of: 'Free, in your browser and on Android',
+      text: 'A DJ console that mixes your YouTube Music and Apple Music playlists automatically, or your own music files with beat-matching, filters, echo and recording. Free.',
+      dl: { 'android-test': R + 'mixdesk-apk/Godensio-Mix-Desk-test.apk' },
+      note: 'Paste a YouTube Music playlist link or load your own songs. Apple Music needs your own subscription. The Android app is a test version: when Android asks, allow your browser or Files app to install apps.' }
   };
   /* stations on the dial: each desk or app. "min" hides a desk until the published Godensio Desk includes it. */
   const ST = [
@@ -265,7 +266,7 @@ footer a { font-weight: 600; }
     { id: 'mix', app: 'mix', name: 'Mix Desk', line: 'Automatic DJ mixes', text: '' }
   ];
   const INSIDE = { desk: ['Office Desk', 'Studio Desk', 'Song Mastering Desk', 'Video Editing Desk', 'Notes & Tasks', 'Invoices & Quotes', 'Forms', 'Release Desk', 'Thumbnail Desk'] };
-  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], offline: ['Offline installer', 'For computers without internet'] };
+  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], 'android-test': ['Android', 'Test version (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], offline: ['Offline installer', 'For computers without internet'] };
   const OS = /Android/i.test(navigator.userAgent) ? 'android' : /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : /Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent) ? 'mac' : '';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
@@ -313,7 +314,7 @@ footer a { font-weight: 600; }
     lamp.classList.add('on'); lampTxt.textContent = 'Tuned';
     knob.setAttribute('aria-valuenow', i + 1); knob.setAttribute('aria-valuetext', s.name);
     vu.style.setProperty('--n', (-48 + 46 * (i / Math.max(1, stations.length - 1))) + 'deg');
-    const desc = s.text || a.text, of = s.app === 'desk' ? `Part of Godensio Desk ${esc(a.version)}` : `Version ${esc(a.version || '')}`.replace(/Version $/, 'Free, in your browser');
+    const desc = s.text || a.text, of = s.app === 'desk' ? `Part of Godensio Desk ${esc(a.version)}` : (a.of || `Version ${esc(a.version || '')}`);
     panel.innerHTML = `<div><h2>${esc(s.name)}</h2><p class="of">${of}</p><p class="desc">${esc(desc)}</p>${s.app === 'desk' ? `<ul class="inside" aria-label="Also inside Godensio Desk">${INSIDE.desk.filter(x => x !== s.name).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
       <div class="get"><h3>${s.app === 'desk' ? 'Get Godensio Desk' : 'Get ' + esc(a.name)}</h3><div class="btns">${buttons(a)}</div><p class="note">${esc(a.note || '')}${relPage(a) ? ` <a href="${relPage(a)}">All files and release notes</a>` : ''}</p></div>`;
     panel.classList.remove('tuning');
@@ -347,7 +348,7 @@ footer a { font-weight: 600; }
   /* ---------- all apps list ---------- */
   function list() {
     document.getElementById('appList').innerHTML = ['desk', 'teacher', 'mix'].map(k => { const a = APPS[k];
-      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : ''].filter(Boolean).join('');
+      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : ''].filter(Boolean).join('');
       return `<article class="app">${icon(a.icon)}<h3>${esc(a.name)}</h3><span class="v">${a.version ? 'Version ' + esc(a.version) : 'Always the newest version'}</span><p>${esc(a.text)}</p><div class="links">${links}</div></article>`; }).join('');
   }
 
