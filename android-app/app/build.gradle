@@ -6,11 +6,19 @@ android {
     applicationId 'com.godensio.mixdesk'
     minSdk 24
     targetSdk 34
-    versionCode 6
-    versionName '2.4'
+    versionCode 7
+    versionName '2.5'
+  }
+  signingConfigs {
+    debug {
+      storeFile file('debug.keystore')
+      storePassword 'android'
+      keyAlias 'androiddebugkey'
+      keyPassword 'android'
+    }
   }
   buildTypes {
-    debug { }
+    debug { signingConfig signingConfigs.debug }
     release { minifyEnabled false }
   }
   compileOptions {

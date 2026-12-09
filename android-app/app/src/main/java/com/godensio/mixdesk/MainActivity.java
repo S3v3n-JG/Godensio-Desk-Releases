@@ -52,7 +52,10 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         // Tag the user agent so the desk knows it runs inside the app
         // (full two-deck layout; Google sign-in hidden since WebViews block it).
-        s.setUserAgentString(s.getUserAgentString() + " GodensioMixDeskApp");
+        // The /<versionCode> suffix lets the desk flag when a newer APK is available.
+        int vc = 0;
+        try { vc = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) {}
+        s.setUserAgentString(s.getUserAgentString() + " GodensioMixDeskApp/" + vc);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportMultipleWindows(false);
