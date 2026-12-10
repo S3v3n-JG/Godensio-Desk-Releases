@@ -1,12 +1,13 @@
 {
- "version": "2.18.24",
+ "version": "2.18.25",
  "notes": [
-  "Starts quicker: tools you haven't used yet load the first time you open them",
-  "Screens open faster, especially on older phones and computers",
-  "New ⚡ Speed card in Settings shows how fast this device runs; problem reports include the numbers",
-  "Speed, spell check and the score number pad are back in Settings",
-  "Windows: updates now install with the Setup program and keep your data"
+  "New ⏰ Tasks & alarms: type a task like “Check papers tomorrow at 3pm” and get an alarm that rings until you stop, snooze or tick it",
+  "Anytime tasks stay on your list until done; repeat tasks daily, on weekdays, school days, weekly or monthly",
+  "Morning schedule reminder: today's classes, events and tasks in one notification",
+  "On Android, alarms ring on the alarm sound even when the app is closed, with Snooze, Stop and Done on the notification",
+  "Tasks show on Home and on the Month calendar",
+  "Device permissions now check alarms (on time, full screen, alarm volume) and battery saving, with a button to fix each"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.24/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.24"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.25/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.25"
 }

@@ -3419,8 +3419,8 @@ function a11yCardHTML(){const a=a11yGet();const sz=a.size||100;return `<div clas
  if(!o.email)o.email={s:'granted',note:'Opens your default email app.'};
  if(!o.files)o.files={s:'granted',note:k==='android'?'Saved to Downloads › Teacher Desk.':''};
  PERM.st=o;return o}
-function permRowsHTML(o){return PERM_L.map(([k,ic,t,d])=>{const x=o[k]||{s:'na'},c=PERM_CHIP[x.s]||PERM_CHIP.na;
-  const btn=x.s==='prompt'?`<button class="btn sm pri" onclick="permAsk('${k}')">Allow</button>`:(x.s==='denied'||x.s==='off')?`<button class="btn sm pri" onclick="permSettings('${k}')">Open settings</button>`:(x.s==='granted'&&['notify','sound','email'].includes(k))?`<button class="btn sm" onclick="permTest('${k}')">Test</button>`:'';
+function permRowsHTML(o){return PERM_L.filter(([k])=>!['alarm','battery'].includes(k)||o[k]).map(([k,ic,t,d])=>{const x=o[k]||{s:'na'},c=PERM_CHIP[x.s]||PERM_CHIP.na;
+  const btn=x.s==='prompt'?`<button class="btn sm pri" onclick="permAsk('${k}')">Allow</button>`:(x.s==='denied'||x.s==='off')?`<button class="btn sm pri" onclick="permSettings('${k}')">Open settings</button>`:(x.s==='granted'&&['notify','sound','email','alarm'].includes(k))?`<button class="btn sm" onclick="permTest('${k}')">Test</button>`:'';
   const extra=x.fix?`<button class="btn sm" onclick="permSettings('${x.fix}')">${esc(x.fixL||'Fix')}</button>`:'';
   return `<div class="pm-row"><span class="pm-ic">${ic}</span><div class="pm-tx"><b>${t}</b><small>${d}</small>${x.note?`<small class="pm-note">${esc(x.note)}</small>`:''}</div><div class="pm-act"><span class="pm-chip ${c[0]}">${c[1]}</span>${btn}${extra}</div></div>`}).join('')}
 function devInfo(){const D=window.GDDesktop,n=navigator,lt=document.documentElement.classList.contains('lite');const c=S.classes||[];
@@ -3460,6 +3460,7 @@ async function permAll(){const o=PERM.st||await permStatus();const k=permKind();
   else for(const key of ['notify','camera','mic','location'])if((o[key]||{}).s==='prompt'){let h=false;if(k==='desktop'&&GDDesktop.ask){try{h=await GDDesktop.ask(key)}catch(e){}}if(!h)await permWebAsk(key)}
   await permStatus();permDraw();const left=Object.values(PERM.st).filter(x=>x.s==='denied'||x.s==='off').length;toast(left?'Some are still blocked — tap Open settings next to them':'All set ✓')}
 function permTest(key){const k=permKind();
+  if(key==='alarm'){almTest();return}
   if(key==='notify'){const t='Teacher Desk',b='Test reminder — notifications are working.';
     if(k==='android'&&GDAndroid.testNotify){GDAndroid.testNotify(t,b);toast('Sent a test notification');return}
     if(k==='desktop'&&GDDesktop.notify){GDDesktop.notify(t,b);chime();toast('Sent a test notification');return}
@@ -6214,7 +6215,7 @@ const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(loca
 async function updFeed(){let f=null;try{const r=await fetch(UPD.feed+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
   if(!f){try{const a=await fetch(UPD.api+'&t='+Date.now(),{cache:'no-store'});if(a.ok){const j=await a.json();f=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(j.content||'').replace(/\s+/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
   if(!f){try{const r=await fetch('https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}}return f}
-const TD_DL_TAG='teacher-2.18.24',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
+const TD_DL_TAG='teacher-2.18.25',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
 async function tdLanding(){const R='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/'+TD_DL_TAG;let f=null;try{f=await updFeed()}catch(e){}const d=Object.assign({},TD_DL_FB,(f&&f.downloads)||{}),v=f&&f.version?f.version:'';
   const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   const B=(k,ic,t,sub)=>`<a class="ld-b${os&&k.startsWith(os)?' on':''}" href="${esc((k==='win'&&d['win-setup'])||d[k]||R)}"><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
