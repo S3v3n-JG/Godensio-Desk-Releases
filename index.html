@@ -243,10 +243,10 @@ footer a { font-weight: 600; }
       icon: 'desk',
       dl: { 'mac-arm': R + '1.2.0/Godensio-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + '1.2.0/Godensio-Desk-macOS-Intel.zip', win: R + '1.2.0/Godensio-Desk-Windows.zip', android: R + '1.2.0/Godensio-Desk-Android.apk', web: R + '1.2.0/Godensio-Desk-Web.zip' },
       note: 'Every desk is free for 7 days. For an access token, email plug.in.your.charger@gmail.com with the device code the app shows you.' },
-    teacher: { name: 'Teacher Desk', feed: './teacher/feed.json', version: '2.18.20', open: './teacher/',
+    teacher: { name: 'Teacher Desk', feed: './teacher/feed.json', version: '2.18.24', open: './teacher/',
       text: 'Lesson plans, quizzes, gradebook, attendance and report cards, ready for DepEd and CHED requirements. Students join live quizzes from any phone. Free.',
       icon: 'teacher',
-      dl: { 'mac-arm': R + 'teacher-2.18.20/Teacher-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + 'teacher-2.18.20/Teacher-Desk-macOS-Intel.zip', 'win-setup': R + 'teacher-2.18.20/Teacher-Desk-Windows-Setup.exe', win: R + 'teacher-2.18.20/Teacher-Desk-Windows.zip', android: R + 'teacher-2.18.20/Teacher-Desk-Android.apk', offline: R + 'teacher-2.18.20/Teacher-Desk-Offline-Installer.zip' },
+      dl: { 'mac-arm': R + 'teacher-2.18.24/Teacher-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + 'teacher-2.18.24/Teacher-Desk-macOS-Intel.zip', 'win-setup': R + 'teacher-2.18.24/Teacher-Desk-Windows-Setup.exe', android: R + 'teacher-2.18.24/Teacher-Desk-Android.apk', offline: R + 'teacher-2.18.24/Teacher-Desk-Offline-Installer.zip' },
       guide: './teacher/download/Teacher-Desk-User-Guide.pdf', note: 'Free for every teacher. The browser version installs from your browser menu and works offline.' },
     mix: { name: 'Mix Desk', open: './mixdesk/', icon: 'mix', of: 'Free, in your browser and on Android',
       text: 'A DJ console that mixes your YouTube Music and Apple Music playlists automatically, or your own music files with beat-matching, filters, echo and recording. Free.',
@@ -361,7 +361,7 @@ footer a { font-weight: 600; }
 
   /* newest versions and download links from the update feeds */
   for (const k of ['desk', 'teacher']) fetch(APPS[k].feed, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
-    if (!j || !j.version) return; const a = APPS[k]; a.version = j.version; if (j.downloads) a.dl = Object.assign({}, a.dl, j.downloads);
+    if (!j || !j.version) return; const a = APPS[k]; a.version = j.version; if (j.downloads) a.dl = Object.assign({}, a.dl, j.downloads); if (k === 'teacher') delete a.dl.win;   // Teacher Desk on Windows: the installer (.exe) only
     const id = stations[cur] && stations[cur].id; buildDial(); list(); if (cur < 0) return;   // still sweeping on load: it lands by itself
     const i = Math.max(0, stations.findIndex(s => s.id === id)); cur = -1; scale.scrollLeft = center(i); lock(i);
   }).catch(() => { });

@@ -1,9 +1,12 @@
 {
- "version": "2.18.23",
+ "version": "2.18.24",
  "notes": [
-  "Much lighter when idle: decorations play a few times and stop, and the app rests after 20 seconds without a touch, so an idle Teacher Desk barely uses the battery",
-  "Faster mode now turns on by itself on low-end phones and tablets, and turns decorations off completely"
+  "Starts quicker: tools you haven't used yet load the first time you open them",
+  "Screens open faster, especially on older phones and computers",
+  "New ⚡ Speed card in Settings shows how fast this device runs; problem reports include the numbers",
+  "Speed, spell check and the score number pad are back in Settings",
+  "Windows: updates now install with the Setup program and keep your data"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.23"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.24/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.24"
 }
