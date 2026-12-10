@@ -1,29 +1,27 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.22",
+ "version": "2.18.23",
  "date": "2026-12-10",
  "notes": [
-  "Erase everything can now also delete the Library files Teacher Desk made, photos, signatures and Godensio AI chats, and turns off sync so erased data doesn't come back",
-  "No automatic backups while you only have the sample class",
-  "Windows: uninstalling asks whether to delete your classes and Library too; installing on a PC with old data asks whether to keep it or start fresh",
-  "Quarter-end pack: the list of forms to include is laid out properly again"
+  "Much lighter when idle: decorations play a few times and stop, and the app rests after 20 seconds without a touch, so an idle Teacher Desk barely uses the battery",
+  "Faster mode now turns on by itself on low-end phones and tablets, and turns decorations off completely"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-Windows.zip",
-  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-Windows-Setup.exe",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-Android.apk",
-  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-Offline-Installer.zip"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-Android.apk",
+  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-Offline-Installer.zip"
  },
  "sha256": {
-  "mac-arm": "8eeded940bdf3165444806352f3195dc94055fa91320d768e695831f3aa809e6",
-  "mac-intel": "f91aaca7e5dc64e14478fb3b43f026c7e6c1eec6146cfeb4eb623a9bfa315c0b",
-  "win": "525530b233d8ef2615031f45dbceba9145bc7ada3fa3c2ae6424736f04e35dcf",
-  "win-setup": "1701ff613208d13ddf08e29817c23c27036e464232fe38e7e80b6545993d59e4",
-  "android": "30b8447a99cda099e74ca1a46678f138f21a52f546ec94e29be5ee71d5b8bbbe",
-  "offline": "7edd30017ef417d27a8a1ac14eb77a0e296c58584f160cf05508b8b545d7c6c3"
+  "mac-arm": "49fb2481a4da067b5c9d33c736388b358a17ce9a923061ea89108ede531514d4",
+  "mac-intel": "5fb068e31ca9ed092791384048d34fcdd5f15b421dbd78f450973f9c751cd20a",
+  "win": "34c4fc05db9f86db2f584bb910b2a6329ceba786ffe363e1f78636143b009d21",
+  "win-setup": "fa67f68c9934a3148f551892502c61f754e7a78e530dce14c834be1b92e5c8a9",
+  "android": "d54aa6ede44a70013b83cbd21bc02f4447065ea6d79e00e76ef3b88344fca6d2",
+  "offline": "5e6efd0e76113b9711b63997a137a866656d4ac63a640f13d46f6fb3bec0bb13"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.22",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.23",
  "revoked": []
 }

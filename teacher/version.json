@@ -1,11 +1,9 @@
 {
- "version": "2.18.22",
+ "version": "2.18.23",
  "notes": [
-  "Erase everything can now also delete the Library files Teacher Desk made, photos, signatures and Godensio AI chats, and turns off sync so erased data doesn't come back",
-  "No automatic backups while you only have the sample class",
-  "Windows: uninstalling asks whether to delete your classes and Library too; installing on a PC with old data asks whether to keep it or start fresh",
-  "Quarter-end pack: the list of forms to include is laid out properly again"
+  "Much lighter when idle: decorations play a few times and stop, and the app rests after 20 seconds without a touch, so an idle Teacher Desk barely uses the battery",
+  "Faster mode now turns on by itself on low-end phones and tablets, and turns decorations off completely"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.22"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.23/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.23"
 }
