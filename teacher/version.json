@@ -1,20 +1,11 @@
 {
- "version": "2.18.21",
+ "version": "2.18.22",
  "notes": [
-  "Learner intervention file with home visits, conferences, photos and signatures; plans drafted by Godensio AI",
-  "Feeding program (SBFP), and SF8 statuses worked out from the WHO 2007 tables; import weights from the nurse's sheet or a photo",
-  "Quarter-end pack: checks for gaps, then saves every form in one ZIP; SF10 with earlier school years",
-  "Parents sign agreements and pick conference times on their own phone; conference scheduler with messages",
-  "Message parents of absent learners; daily attendance report for the school head",
-  "Self check-in, substitute pack, exam week planner, practice cards, reteach groups",
-  "Quick scores by voice or typing; lesson kit (lesson plan, slides and quiz) from one competency",
-  "Friday wrap-up, IPCRF evidence finder and folder, learner portfolio",
-  "Search everything (press / or tap 🔍), what's new, choose your Home cards, health check",
-  "Settings › This app: check for updates, what's new, problem report; Live talk check-up",
-  "Godensio AI works offline for how-to questions, attendance and scores",
-  "Photos and signatures sync; checkpoints with undo before big changes; co-teacher merge choosing each difference",
-  "Tablet layout, faster start-up and big classes, accessibility fixes"
+  "Erase everything can now also delete the Library files Teacher Desk made, photos, signatures and Godensio AI chats, and turns off sync so erased data doesn't come back",
+  "No automatic backups while you only have the sample class",
+  "Windows: uninstalling asks whether to delete your classes and Library too; installing on a PC with old data asks whether to keep it or start fresh",
+  "Quarter-end pack: the list of forms to include is laid out properly again"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.21/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.21"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.22/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.22"
 }
