@@ -37,6 +37,21 @@ jobs:
             rm "$z"; ditto -c -k --keepParent "$app" "$z"
             echo "signed $z"
           done
+      - name: Sign the Android app
+        # The upload may carry Teacher-Desk-Android-unsigned.apk: it is signed here with the key kept in the
+        # TD_ANDROID_KEY / TD_ANDROID_CERT secrets (never in the repo), so builds made anywhere stay updatable.
+        env:
+          KEY: ${{ secrets.TD_ANDROID_KEY }}
+          CERT: ${{ secrets.TD_ANDROID_CERT }}
+        run: |
+          set -e
+          u=out/Teacher-Desk-Android-unsigned.apk
+          [ -f "$u" ] || exit 0
+          if [ -z "$KEY" ] || [ -z "$CERT" ]; then echo "::error::Add the TD_ANDROID_KEY and TD_ANDROID_CERT secrets to sign the Android app"; exit 1; fi
+          d=$(mktemp -d); printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
+          (cd "$d" && npm init -y >/dev/null && npm i --silent apk_sign_ts@1.0.1)
+          (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/sign-apk.mjs" "$GITHUB_WORKSPACE/$u" "$GITHUB_WORKSPACE/out/Teacher-Desk-Android.apk" key.pem cert.pem)
+          rm -rf "$d" "$u"
       - name: Make the offline installer
         if: ${{ hashFiles('.github/scripts/usb-bundle.sh') != '' }}
         run: |
