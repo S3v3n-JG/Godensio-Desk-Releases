@@ -2808,6 +2808,60 @@ setInterval(()=>{if(!document.hidden){upd();place()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){upd();later()}});
 place();upd();setTimeout(()=>{place();upd()},1500);
 })();</script>
+<style>/* 2.18.29: Teacher Desk's own time picker on Android (the system one is cut off on tablets in landscape) */
+#tdTp{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:rgba(8,14,26,.45);padding:12px;animation:tdTpIn .18s ease-out}
+#tdTp .tp-c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;background:var(--card,#fff);color:var(--ink,#111);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:16px}
+html[data-theme=dark] #tdTp .tp-c{background:#1c2024;color:#eef0f2}
+#tdTp .tp-h{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 12px}
+#tdTp .tp-t{font:800 40px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#tdTp .tp-ap{display:flex;flex-direction:column;gap:4px}
+#tdTp .tp-ap button,#tdTp .tp-g button,#tdTp .tp-s button,#tdTp .tp-b button{border:0;border-radius:12px;font:600 15px system-ui,sans-serif;cursor:pointer;background:var(--glass2,rgba(0,0,0,.06));color:inherit;min-height:44px}
+#tdTp .tp-ap button{min-height:34px;padding:0 12px;font-size:13px}
+#tdTp button.on{background:var(--green,#14806A)!important;color:#fff!important}
+#tdTp .tp-l{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.6;margin:10px 2px 6px}
+#tdTp .tp-g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#tdTp .tp-s{display:flex;gap:6px;margin-top:6px;white-space:nowrap}#tdTp .tp-s button{flex:1}
+#tdTp .tp-b{display:flex;gap:8px;margin-top:14px}#tdTp .tp-b button{flex:1;padding:0 10px}
+#tdTp .tp-b .pri{background:var(--green,#14806A);color:#fff}
+@keyframes tdTpIn{from{opacity:0}to{opacity:1}}
+@media (max-height:520px){#tdTp .tp-c{width:min(620px,100%);display:grid;grid-template-columns:170px 1fr;gap:4px 16px}#tdTp .tp-h{flex-direction:column;margin:0;grid-row:span 4}#tdTp .tp-b{grid-column:1/-1}#tdTp .tp-s{grid-column:2}}
+</style>
+<script>(function(){
+/* only on Android (or with ?tp=1 for testing); everywhere else the system picker works fine */
+if(!(window.GDAndroid||/[?&]tp=1/.test(location.search)))return;
+const two=n=>String(n).padStart(2,'0');
+let st=null;
+function open(el){if(el.disabled||document.getElementById('tdTp'))return;
+  let [h,m]=String(el.value||'').split(':').map(Number);if(isNaN(h)){const d=new Date();h=d.getHours();m=Math.round(d.getMinutes()/5)*5%60}if(isNaN(m))m=0;
+  st={el,h,m,back:document.activeElement};draw()}
+function draw(){const b=document.getElementById('tdTp')||Object.assign(document.createElement('div'),{id:'tdTp'});
+  b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label','Choose a time');
+  const pm=st.h>=12,h12=st.h%12||12;
+  b.innerHTML=`<div class="tp-c"><div class="tp-h"><div class="tp-t" aria-live="polite">${h12}:${two(st.m)}</div><div class="tp-ap"><button type="button" data-ap="am" class="${pm?'':'on'}" aria-pressed="${!pm}">AM</button><button type="button" data-ap="pm" class="${pm?'on':''}" aria-pressed="${pm}">PM</button></div></div>
+   <div class="tp-l">Hour</div><div class="tp-g">${[12,1,2,3,4,5,6,7,8,9,10,11].map(x=>`<button type="button" data-h="${x}" class="${x===h12?'on':''}" aria-label="${x} o’clock">${x}</button>`).join('')}</div>
+   <div class="tp-l">Minutes</div><div class="tp-g">${[0,5,10,15,20,25,30,35,40,45,50,55].map(x=>`<button type="button" data-m="${x}" class="${x===st.m?'on':''}" aria-label="${x} minutes">:${two(x)}</button>`).join('')}</div>
+   <div class="tp-s"><button type="button" data-d="-1" aria-label="One minute earlier">− 1 min</button><button type="button" data-now="1">Now</button><button type="button" data-d="1" aria-label="One minute later">+ 1 min</button></div>
+   <div class="tp-b">${st.el.required?'':'<button type="button" data-x="clear">Clear</button>'}<button type="button" data-x="cancel">Cancel</button><button type="button" class="pri" data-x="set">Set</button></div></div>`;
+  if(!b.parentNode){document.body.appendChild(b);b.addEventListener('click',onClick);b.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});setTimeout(()=>b.querySelector('[data-x=set]')?.focus(),30)}}
+function onClick(e){if(e.target.id==='tdTp'){close();return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.ap){const pm=st.h>=12;if(d.ap==='pm'&&!pm)st.h+=12;if(d.ap==='am'&&pm)st.h-=12}
+  else if(d.h){const pm=st.h>=12;st.h=(+d.h%12)+(pm?12:0)}
+  else if(d.m!=null)st.m=+d.m;
+  else if(d.d){let t0=st.h*60+st.m+(+d.d);t0=(t0+1440)%1440;st.h=Math.floor(t0/60);st.m=t0%60}
+  else if(d.now){const n=new Date();st.h=n.getHours();st.m=n.getMinutes()}
+  else if(d.x==='set'){put(two(st.h)+':'+two(st.m));return}
+  else if(d.x==='clear'){put('');return}
+  else if(d.x==='cancel'){close();return}
+  const f=t.getAttribute('data-x')||Object.keys(d).map(k=>`[data-${k}="${d[k]}"]`)[0];draw();if(f)document.querySelector('#tdTp '+f)?.focus()}
+function put(v){const el=st.el;close();if(el.value===v)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+function close(){const b=document.getElementById('tdTp');if(b)b.remove();const el=st&&st.el;st=null;try{el&&el.focus({preventScroll:true})}catch(x){}}
+/* keep the system picker from opening: time boxes become tap-to-open (their value still changes as usual) */
+function prep(root){(root||document).querySelectorAll('input[type=time]:not([data-tp])').forEach(i=>{i.dataset.tp='1';if(!i.readOnly){i.readOnly=true;i.dataset.tpro='1'}i.setAttribute('aria-haspopup','dialog');i.setAttribute('inputmode','none')})}
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('input[type=time]');if(!i||(i.readOnly&&!i.dataset.tpro))return;e.preventDefault();open(i)},true);
+document.addEventListener('keydown',e=>{const i=e.target;if(i&&i.matches&&i.matches('input[type=time]')&&(e.key==='Enter'||e.key===' ')&&!(i.readOnly&&!i.dataset.tpro)){e.preventDefault();open(i)}},true);
+let qt=0;new MutationObserver(()=>{if(qt)return;qt=setTimeout(()=>{qt=0;prep()},60)}).observe(document.documentElement,{childList:true,subtree:true});prep();
+window.tdTimePick=open;
+})();</script>
 
 <style>/* ===== Accessibility ===== */
 html.a11y-hc{--soft:#1a1a1a;--line:#1a1a1a;--ink:#000}
