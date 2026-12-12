@@ -1,12 +1,13 @@
 {
- "version": "2.18.26",
+ "version": "2.18.27",
  "notes": [
-  "Fixed: adding a student from the Students list works again (it opened Quick add instead)",
-  "Class and student names now update in the list as you type",
-  "Fixed: students can join live quizzes and QR check-in from the website again",
-  "Self check-in works with the keyboard: arrow keys, Enter, and a letter to jump to names",
-  "The check-in close button now says to hold it, and shows how when tapped"
+  "Android: send texts to parents straight from the app, one at a time or all at once",
+  "New: Books & loans, Class jobs & officers, Collections, Parent contact sheet and a Stopwatch",
+  "Office Desk: teacher templates (DLL, lesson plan, worksheet, class record and more) and Teacher tools shortcuts",
+  "Live exams: answers by student, a score breakdown and feedback for each student, and practice on their phone",
+  "Explanations for answers, saved answers if a phone loses connection, and results options",
+  "Fixed: Live talk on Mac and Windows opens and speaks again"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.26"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.27"
 }

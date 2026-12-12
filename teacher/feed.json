@@ -1,30 +1,31 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.26",
- "date": "2026-12-11",
+ "version": "2.18.27",
+ "date": "2026-12-12",
  "notes": [
-  "Fixed: adding a student from the Students list works again (it opened Quick add instead)",
-  "Class and student names now update in the list as you type",
-  "Fixed: students can join live quizzes and QR check-in from the website again",
-  "Self check-in works with the keyboard: arrow keys, Enter, and a letter to jump to names",
-  "The check-in close button now says to hold it, and shows how when tapped"
+  "Android: send texts to parents straight from the app, one at a time or all at once",
+  "New: Books & loans, Class jobs & officers, Collections, Parent contact sheet and a Stopwatch",
+  "Office Desk: teacher templates (DLL, lesson plan, worksheet, class record and more) and Teacher tools shortcuts",
+  "Live exams: answers by student, a score breakdown and feedback for each student, and practice on their phone",
+  "Explanations for answers, saved answers if a phone loses connection, and results options",
+  "Fixed: Live talk on Mac and Windows opens and speaks again"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Windows.zip",
-  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Windows-Setup.exe",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Android.apk",
-  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Offline-Installer.zip"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Android.apk",
+  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Offline-Installer.zip"
  },
  "sha256": {
-  "mac-arm": "f85ca92d4ef634f5661f1ba1a29d55749485fbe4a4eae000d9555e95c820508e",
-  "mac-intel": "3f8bfc66c653044a690f331e8edb3b1805779702119a03610ace5e38568a50a9",
-  "win": "db69e7398ac7a4399a644566f4648af8507dbc5e3541a5451863253eb8371ef0",
-  "win-setup": "fadbfabcbc1474b74352958937ba6478bfd1db6ce4ea737f6c250cc3379d4290",
-  "android": "7dd14ee9566ebced8299ee6919a37b8ee4730865ac00a1011d4097737b2e01c4",
-  "offline": "54106626f77e9673696751a2213ae18dc2b07e3add2bf514e9a77e950819ad65"
+  "mac-arm": "89cd76482a8637e4417eed957f644391d1f446ac31a19fb89fe43a73d74a1d90",
+  "mac-intel": "0bb3ac3f67fff561ce06939e91b2737335ceeaf8150d333deaab464097dd2662",
+  "win": "ae0f90e316a3788633499de1da0234a35d62635d94b7fb2b0bfa37fa94c274ef",
+  "win-setup": "f15573291f0b1385b2ccce7c41c97646e78210881adde5817a68f91a6364c25f",
+  "android": "113a71f1ae9815e490e0388b4e72f1f04bb64d879c25ea8b2f6016caa2d5c028",
+  "offline": "6849517895f881f2df264d1891144731a8042d878d47b6b00d7b2100772fa90d"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.26",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.27",
  "revoked": []
 }

@@ -23,10 +23,10 @@ Every desk is free for 7 days. After that you need an access token: email plug.i
 Lessons, quizzes, grades, attendance and report cards for teachers. Free.
 
 - **Use it in the browser:** https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/ (install it from the browser menu; it works offline)
-- **Mac (Apple silicon):** [Teacher-Desk-macOS-Apple-Silicon.zip](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-macOS-Apple-Silicon.zip)
-- **Mac (Intel):** [Teacher-Desk-macOS-Intel.zip](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-macOS-Intel.zip)
-- **Windows:** [Teacher-Desk-Windows-Setup.exe](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Windows-Setup.exe) (installer)
-- **Android:** [Teacher-Desk-Android.apk](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.26/Teacher-Desk-Android.apk)
+- **Mac (Apple silicon):** [Teacher-Desk-macOS-Apple-Silicon.zip](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-macOS-Apple-Silicon.zip)
+- **Mac (Intel):** [Teacher-Desk-macOS-Intel.zip](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-macOS-Intel.zip)
+- **Windows:** [Teacher-Desk-Windows-Setup.exe](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Windows-Setup.exe) (installer)
+- **Android:** [Teacher-Desk-Android.apk](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Android.apk)
 - **All versions:** https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases
 
 Teacher Desk checks `teacher/feed.json` for updates (older versions read `teacher/version.json`). Installers are GitHub Releases tagged `teacher-<version>`: the *Teacher Desk release* workflow publishes them from an `upload/teacher-<version>` branch. Then raise the version in `teacher/feed.json` and `teacher/version.json`.
