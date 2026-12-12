@@ -1,13 +1,12 @@
 {
- "version": "2.18.27",
+ "version": "2.18.28",
  "notes": [
-  "Android: send texts to parents straight from the app, one at a time or all at once",
-  "New: Books & loans, Class jobs & officers, Collections, Parent contact sheet and a Stopwatch",
-  "Office Desk: teacher templates (DLL, lesson plan, worksheet, class record and more) and Teacher tools shortcuts",
-  "Live exams: answers by student, a score breakdown and feedback for each student, and practice on their phone",
-  "Explanations for answers, saved answers if a phone loses connection, and results options",
-  "Fixed: Live talk on Mac and Windows opens and speaks again"
+  "Tasks & alarms now float beside Godensio AI as an animated clock; it turns into a cartoon clock while an alarm is set",
+  "Phones: the top menu folds into a ☰ button, with the class picker, Undo and Redo back on phones",
+  "Office Desk mail merge: “Use my class” makes a letter, certificate or notice for every student, with grades, attendance and parent contacts filled in; pick all students, boys, girls, those below 75 or with honors",
+  "Alt+T opens Tasks & alarms from anywhere",
+  "Android: this update uses a new signature. Back up (Settings › Back up now), uninstall the old app, install this one, then import your backup"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.27/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.27"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.28/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.28"
 }

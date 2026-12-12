@@ -1,6 +1,8 @@
 name: Teacher Desk release
 # Builds a GitHub Release from an upload branch: the installers arrive split into parts (GitHub's 100 MB file limit),
-# are joined, checked against release.json, attached to the release, and the upload branch is deleted afterwards.
+# are joined and checked against release.json. It runs on a Mac so the Mac apps can be signed with Apple's own
+# codesign (the free "ad-hoc" signature: without it Apple-silicon Macs call the app damaged). Then the offline
+# installer is made from the signed files, everything is attached to the release, and the upload branch is deleted.
 on:
   push:
     branches: ['upload/**']
@@ -8,7 +10,7 @@ permissions:
   contents: write
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Join the parts and check them
@@ -18,16 +20,41 @@ jobs:
           for f in $(jq -r '.assets[].name' release.json); do
             cat $(ls "parts/$f".part-* | sort) > "out/$f"
             want=$(jq -r --arg n "$f" '.assets[] | select(.name==$n) | .sha256' release.json)
-            got=$(sha256sum "out/$f" | cut -d' ' -f1)
+            got=$(shasum -a 256 "out/$f" | cut -d' ' -f1)
             [ "$want" = "$got" ] || { echo "Checksum mismatch for $f"; exit 1; }
           done
-          (cd out && sha256sum * > SHA256SUMS.txt)
           ls -la out
+      - name: Sign the Mac apps
+        run: |
+          set -e
+          for z in out/Teacher-Desk-macOS-*.zip; do
+            [ -f "$z" ] || continue
+            w=$(mktemp -d); unzip -q "$z" -d "$w"
+            app="$w/Teacher Desk.app"; [ -d "$app" ] || { echo "No Teacher Desk.app in $z"; exit 1; }
+            xattr -cr "$app"
+            codesign --force --deep --sign - "$app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            rm "$z"; ditto -c -k --keepParent "$app" "$z"
+            echo "signed $z"
+          done
+      - name: Make the offline installer
+        if: ${{ hashFiles('.github/scripts/usb-bundle.sh') != '' }}
+        run: |
+          set -e
+          v=$(jq -r .version release.json)
+          if [ "$(jq -r '.offline // false' release.json)" = "true" ]; then
+            g=""; [ -f teacher/download/Teacher-Desk-User-Guide.pdf ] && g="$PWD/teacher/download/Teacher-Desk-User-Guide.pdf"
+            w=$(mktemp -d); (cd "$w" && bash "$GITHUB_WORKSPACE/.github/scripts/usb-bundle.sh" "$v" "$GITHUB_WORKSPACE/out" "$g")
+            mv "$w/Teacher Desk $v - offline installer.zip" out/Teacher-Desk-Offline-Installer.zip
+          fi
+          (cd out && shasum -a 256 * > SHA256SUMS.txt)
+          ls -la out; cat out/SHA256SUMS.txt
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
+          [ -f out/SHA256SUMS.txt ] || (cd out && shasum -a 256 * > SHA256SUMS.txt)
           tag=$(jq -r .tag release.json); title=$(jq -r .title release.json)
           jq -r .notes release.json > notes.md
           gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
