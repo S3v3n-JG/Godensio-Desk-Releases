@@ -1895,6 +1895,11 @@ html.lite main>.card,html.lite main>section,html.lite .rc-list>.li,html.lite .sa
 .ds-fail small{color:#b3261e;font-weight:600}
 .ds-bar{height:8px;border-radius:9px;background:rgba(127,127,127,.2);overflow:hidden}.ds-bar i{display:block;height:100%;background:var(--green,#1a9f6e);transition:width .3s}
 </style>
+<style id="idleCss">
+/* idle cost: decorative loops play a few times, then rest (they restart when a tile flips or is hovered) */
+html.tiles-live.tiles-live.tiles-live .lt .ft-f>svg,html.tiles-live.tiles-live.tiles-live .lt .ft-f>.lt-sheen{animation-iteration-count:3!important}
+html .clouds path{animation-iteration-count:4!important}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Godensio Teacher Desk is starting">
@@ -1957,7 +1962,7 @@ const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(loca
 async function updFeed(){let f=null;try{const r=await fetch(UPD.feed+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
   if(!f){try{const a=await fetch(UPD.api+'&t='+Date.now(),{cache:'no-store'});if(a.ok){const j=await a.json();f=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(j.content||'').replace(/\s+/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
   if(!f){try{const r=await fetch('https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}}return f}
-const TD_DL_TAG='teacher-2.18.27',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
+const TD_DL_TAG='teacher-2.18.30',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
 async function tdLanding(){const R='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/'+TD_DL_TAG;let f=null;try{f=await updFeed()}catch(e){}const d=Object.assign({},TD_DL_FB,(f&&f.downloads)||{}),v=f&&f.version?f.version:'';
   const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   const B=(k,ic,t,sub)=>`<a class="ld-b${os&&k.startsWith(os)?' on':''}" href="${esc((k==='win'&&d['win-setup'])||d[k]||R)}"><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
@@ -2692,7 +2697,7 @@ const ov=document.getElementById('officeView');if(ov)new MutationObserver(later)
 setInterval(()=>{if(!document.hidden&&!document.documentElement.classList.contains('td-rest'))later()},4000);
 place();sync();
 })();</script>
-<style>/* 2.18.28: Tasks & alarms floating button: a Godensio alarm clock beside the Godensio AI bubble; turns into a cartoon clock while an alarm is set */
+<style>/* 2.18.30: Tasks & alarms floating button: a Godensio alarm clock beside the Godensio AI bubble; turns into a cartoon clock while an alarm is set */
 #tkFab{position:fixed;z-index:45;left:-200px;top:-200px;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#1c3a63,#0c1d36 70%);cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 24px rgba(12,29,54,.45),0 0 0 1.5px rgba(245,182,63,.6);transition:opacity .3s,box-shadow .4s,background .4s;animation:tkBob 3.2s ease-in-out infinite}
 #tkFab svg{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
 #tkFab::before{content:'';position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,rgba(245,182,63,.55) 0%,rgba(58,148,120,.32) 45%,transparent 70%);animation:tkGlow 2.2s ease-in-out infinite;pointer-events:none}
@@ -2724,6 +2729,8 @@ place();sync();
 #tkFab .tk-fl{transform-box:fill-box;transform-origin:50% 0;animation:tkTap .55s ease-in-out infinite alternate}
 #tkFab .tk-fr{transform-box:fill-box;transform-origin:50% 0;animation:tkTap .55s ease-in-out infinite alternate-reverse}
 #tkFab .tk-zz{animation:tkZz 1.1s ease-out infinite}
+/* 2.18.30: the half of the clock that is not shown keeps still (Chrome animates SVG parts even when hidden; saves CPU on low-end devices) */
+#tkFab:not(.alarm) .tk-cart,#tkFab:not(.alarm) .tk-cart *,#tkFab.alarm .tk-g,#tkFab.alarm .tk-g *{animation:none}
 /* ringing now: shake hard */
 #tkFab.ringing{animation:tkShake .18s linear infinite}
 #tkFab.ringing .tk-cart{animation-duration:.4s}
@@ -2739,8 +2746,8 @@ place();sync();
 @keyframes tkTap{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
 @keyframes tkZz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(3px,-5px)}}
 @keyframes tkShake{0%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}100%{transform:rotate(0)}}
-/* stays alive while the app rests (it is tiny); still pauses when the window is hidden, in Lite mode or with Less motion */
-html.td-rest #tkFab,html.td-rest #tkFab *,html.td-rest #tkFab::before,html.td-rest #tkFab::after{animation-play-state:running!important}
+/* rests with the rest of the app (its glow repaints the screen on every frame, about 20% of a low-end processor); keeps moving only while an alarm is ringing */
+html.td-rest #tkFab.ringing,html.td-rest #tkFab.ringing *,html.td-rest #tkFab.ringing::before,html.td-rest #tkFab.ringing::after{animation-play-state:running!important}
 html.lite #tkFab,html.lite #tkFab::before,html.lite #tkFab::after{animation:none}
 @media (prefers-reduced-motion:reduce){#tkFab,#tkFab::after,#tkFab .tk-hand,#tkFab .tk-g,#tkFab .tk-bl,#tkFab .tk-br{animation:none}#tkFab .tk-cart{animation-duration:2.4s}}
 @media print{#tkFab{display:none!important}}
@@ -2808,7 +2815,7 @@ setInterval(()=>{if(!document.hidden){upd();place()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){upd();later()}});
 place();upd();setTimeout(()=>{place();upd()},1500);
 })();</script>
-<style>/* 2.18.29: Teacher Desk's own time picker on Android (the system one is cut off on tablets in landscape) */
+<style>/* 2.18.30: Teacher Desk's own time picker on Android (the system one is cut off on tablets in landscape) */
 #tdTp{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:rgba(8,14,26,.45);padding:12px;animation:tdTpIn .18s ease-out}
 #tdTp .tp-c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;background:var(--card,#fff);color:var(--ink,#111);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:16px}
 html[data-theme=dark] #tdTp .tp-c{background:#1c2024;color:#eef0f2}

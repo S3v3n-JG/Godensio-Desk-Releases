@@ -1,13 +1,10 @@
 {
- "version": "2.18.29",
+ "version": "2.18.30",
  "notes": [
-  "Louder alarms: on phones and tablets the alarm plays at full alarm volume and keeps ringing until you stop it (your volume is put back after); on computers the alarm is about 4 times louder",
-  "Android: a new time picker that fits every screen; the old one was cut off on tablets held sideways",
-  "Tasks & alarms float as an animated clock above Godensio AI; it turns into a cartoon clock while an alarm is set",
-  "Phones: the top menu folds into a ☰ button, with the class picker, Undo and Redo back on phones",
-  "Office Desk mail merge: “Use my class” makes a letter, certificate or notice for every student, with grades, attendance and parent contacts filled in",
-  "Android, coming from 2.18.27 or older: back up (Settings › Back up now), uninstall the old app, install this one, then import your backup"
+  "Faster and lighter on low-end phones, tablets and computers: an idle Teacher Desk now uses almost no processor",
+  "The tasks clock and Office Desk's moving background rest when you're not using the app, saving battery",
+  "User guide: the tasks clock, the phone menu, mail merge with your class and louder alarms"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.29"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.30"
 }

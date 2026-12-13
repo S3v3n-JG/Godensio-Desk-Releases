@@ -1,31 +1,28 @@
 {
  "app": "Teacher Desk",
- "version": "2.18.29",
- "date": "2026-12-12",
+ "version": "2.18.30",
+ "date": "2026-12-13",
  "notes": [
-  "Louder alarms: on phones and tablets the alarm plays at full alarm volume and keeps ringing until you stop it (your volume is put back after); on computers the alarm is about 4 times louder",
-  "Android: a new time picker that fits every screen; the old one was cut off on tablets held sideways",
-  "Tasks & alarms float as an animated clock above Godensio AI; it turns into a cartoon clock while an alarm is set",
-  "Phones: the top menu folds into a ☰ button, with the class picker, Undo and Redo back on phones",
-  "Office Desk mail merge: “Use my class” makes a letter, certificate or notice for every student, with grades, attendance and parent contacts filled in",
-  "Android, coming from 2.18.27 or older: back up (Settings › Back up now), uninstall the old app, install this one, then import your backup"
+  "Faster and lighter on low-end phones, tablets and computers: an idle Teacher Desk now uses almost no processor",
+  "The tasks clock and Office Desk's moving background rest when you're not using the app, saving battery",
+  "User guide: the tasks clock, the phone menu, mail merge with your class and louder alarms"
  ],
  "downloads": {
-  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-macOS-Apple-Silicon.zip",
-  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-macOS-Intel.zip",
-  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-Windows.zip",
-  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-Windows-Setup.exe",
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-Android.apk",
-  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.29/Teacher-Desk-Offline-Installer.zip"
+  "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-macOS-Apple-Silicon.zip",
+  "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-macOS-Intel.zip",
+  "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-Windows.zip",
+  "win-setup": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-Windows-Setup.exe",
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-Android.apk",
+  "offline": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-Offline-Installer.zip"
  },
  "sha256": {
-  "mac-arm": "9cf33f0881e580ea49210aa76a31e37ed47bd271a20984f30dc6175ae0c89017",
-  "mac-intel": "56373a124b96641be146c35d03e18dd82b814267194dff84bcfc28338932fe8b",
-  "win": "031f981c9eb61c1fac33076536ad3da0716d7da996c6ead6567cd0778c2c3365",
-  "win-setup": "962bc1a5dcf9dc9f2b19a04662739cd5adb3cfd38d3965725efbc196c9af7522",
-  "android": "2349f448d3fbf9b2219b2f2c903029e80537c66471f818320ca98bccb1ffd12c",
-  "offline": "559ab53d33bc6c8e9bb9cc556f30664ce4c247a2c5938496e7a3d1cafb531949"
+  "mac-arm": "0278b0411a64640a44415dafbe22368aa412f0f186d4304da72ecb4b0e6a887f",
+  "mac-intel": "3def803cbf0db22e38e1d82faeaa442626c2ae87a3fb734b93cd7a781e3a0bcb",
+  "win": "724a340d080230ce159b9ba844b9783b0daac290520ffef68f973437c817dfc6",
+  "win-setup": "55579855d793877b4c9b9250897d6cedb7bf797351426db647028efbd00d3828",
+  "android": "85ea247a9882e5f409f5a4d7d86cbbc55961748b49fbe1feabf26b02f8fdd8dd",
+  "offline": "4314719062377ca8f59f707131fff06e9f1facff0fa4308b41b30a1cf1a76916"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.29",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.30",
  "revoked": []
 }
