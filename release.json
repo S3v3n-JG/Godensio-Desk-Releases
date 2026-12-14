@@ -1,0 +1,33 @@
+{
+ "tag": "1.3.3",
+ "title": "Godensio Desk 1.3.3",
+ "version": "1.3.3",
+ "offline": false,
+ "notes": "# Godensio Desk 1.3.3\n\nThe main menu footer shows **Version 1.3.3**. This update is about one thing: your Mac staying cool.\n\n## Why the Mac got hot\nEven while you did nothing, several desks redrew the screen 60 times a second. On a Retina screen that keeps the graphics chip busy all the time, and every desk you had opened kept doing it in the background.\n- **Video Editing Desk** redrew and re-laid out its whole page 60 times a second, even when nothing played. Idle, it now does about a tenth of the work (248 \u2192 24 ms of work per second; page layouts 60 \u2192 about 7 a second).\n- **Song Mastering Desk** ran its drawing loop 60 times a second when silent (now 4\u20137 times).\n- **Studio Desk** ran its clock and meter loop 60 times a second when stopped (now 4).\n- **Office Desk and Song Mastering Desk:** the shimmering Save as and Mix & master buttons repainted every frame (590 \u2192 0 restyles in 10 seconds). They're still now.\n- **Main menu:** the clock's cassette reels turned all the time. Now they step once a second.\n\n## What stays fast\nEvery desk still runs at full speed while something plays, records, renders or exports, and as soon as you touch it (mouse, keys, trackpad). Within a second and a half of you stopping, it settles down again. A desk behind another desk, or a hidden app, checks only once a second.\n\n## The dial on phones and tablets\n- The desk names no longer drop below the dial or get cut off: the dial grows to fit them, each name stays on one line, and you swipe sideways for more desks (a soft fade on the right shows there are more).\n- The tuned desk is always scrolled into view under the needle.\n- Phones no longer enlarge the text on their own, which pushed the names out of the dial.\n\n## Also in this version (from 1.3.1 and 1.3.2)\n- macOS can rest the app in the background again (App Nap). It stays awake during a video export.\n- Studio Desk lets go of the sound card 20 seconds after the last sound.\n- Unused desks close after 5 minutes.\n- Slider value bubbles and other dark boxes are readable.\n\n## Song Mastering Desk change log\n- The drawing loop slows down when nothing plays, and the Mix & master button no longer shimmers. The sound is unchanged.\n\n## Tested\n- All automatic tests passed.\n- Idle work measured on every desk before and after. Studio checked: 4 updates a second when stopped, 60 while playing, clock running.\n",
+ "assets": [
+  {
+   "name": "Godensio-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "8af75300fd789a6d9175c21cf9491f431d9f5041f9d6a56174626e53f3113040"
+  },
+  {
+   "name": "Godensio-Desk-macOS-Intel.zip",
+   "sha256": "fe348d14dcd229b5470349a50c54915363fbe091d4cfa7ecd0e067509aabf96a"
+  },
+  {
+   "name": "Godensio-Desk-Windows.zip",
+   "sha256": "aeb5f6f3a9b05da7214c2bc60631754975ce49e338f1ed2c10de0e33839d38fa"
+  },
+  {
+   "name": "Godensio-Desk-Android.apk",
+   "sha256": "b029e43e759f02f4db7e64d52158641f629acc11dd871093f47c87da79da0eab"
+  },
+  {
+   "name": "Godensio-Desk-Web.zip",
+   "sha256": "fa207e5aff2664c56e9853c90b8c946ca0f89a06a05dda6e98abd8a56160b97d"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "sha256": "caf971e65d3680038bf02fa697e714d4194d64b166f9b90ced0e6b6a9e1f8e7b"
+  }
+ ]
+}
