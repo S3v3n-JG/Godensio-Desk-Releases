@@ -1,22 +1,21 @@
 {
   "app": "Godensio Desk",
-  "version": "1.2.8",
-  "date": "2026-12-14",
+  "version": "1.3.0",
+  "date": "2026-12-15",
   "notes": [
-    "Much lighter on battery and processor: the main menu uses less than half what it did, animations rest when you're not looking, and unused desks unload.",
-    "New Email Desk (free) and CRM Desk for clients, deals and follow-ups in any currency.",
-    "Chat in every desk, with voice messages and Send to chat from any desk.",
-    "Faster start-up, a menu-bar mini window on Mac and Windows, your own desk order, and Filipino, Español, Français, Português and Deutsch.",
-    "Remove silence in the Song Mastering Desk and Studio Desk, plus many fixes."
+    "A new look in every desk: aluminium, walnut and amber dial glass, like the Godensio website. Same features, same places.",
+    "The main menu is a dial: the desks are stations. Point at one to tune it, then Open; a click on a station opens it straight away.",
+    "Much faster on Mac, Windows and Android: no blurred glass or moving backgrounds. The main menu uses about 3% of a processor core instead of 35%, and the app is ready in 2.5 s instead of 3.4 s.",
+    "Office, Song Mastering and Video Editing open faster and stay light while you work. The Song Mastering sound is unchanged."
   ],
   "downloads": {
-    "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.2.8/Godensio-Desk-macOS-Apple-Silicon.zip",
-    "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.2.8/Godensio-Desk-macOS-Intel.zip",
-    "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.2.8/Godensio-Desk-Windows.zip",
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.2.8/Godensio-Desk-Android.apk",
-    "web": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.2.8/Godensio-Desk-Web.zip"
+    "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.3.0/Godensio-Desk-macOS-Apple-Silicon.zip",
+    "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.3.0/Godensio-Desk-macOS-Intel.zip",
+    "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.3.0/Godensio-Desk-Windows.zip",
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.3.0/Godensio-Desk-Android.apk",
+    "web": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.3.0/Godensio-Desk-Web.zip"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/1.2.8",
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/1.3.0",
   "revoked": [
     "91C21985CC"
   ],
