@@ -39,7 +39,16 @@ function variants(raw) {
 function describe(raw) {
   const s = clean(raw);
   const m = s.match(/-----BEGIN ([A-Z0-9 ]+)-----/);
-  return `${s.length} chars, ${s.split('\n').length} lines, ${m ? 'PEM type ' + m[1].replace(/ /g, '_') : 'no PEM header'}, literal-backslash-n=${s.includes('\\n')}`;
+  const end = s.match(/-----END ([A-Z0-9 ]+)-----/);
+  let info = `${s.length} chars, ${s.split('\n').length} lines, ${m ? 'PEM type ' + m[1].replace(/ /g, '_') : 'no PEM header'}, end line ${end ? end[1].replace(/ /g, '_') : 'MISSING'}`;
+  // structure only, never content: body length, odd characters, and whether the outer length field matches
+  const body = s.replace(/-----[A-Z0-9 ]+-----/g, '');
+  const odd = (body.match(/[^A-Za-z0-9+/=\s]/g) || []).length;
+  const der = Buffer.from(body.replace(/[^A-Za-z0-9+/=]/g, ''), 'base64');
+  let outer = '?';
+  if (der.length > 4 && der[0] === 0x30) outer = der[1] === 0x82 ? String(((der[2] << 8) | der[3]) + 4) : der[1] < 0x80 ? String(der[1] + 2) : 'long';
+  info += `, body ${body.replace(/\s/g, '').length} b64 chars, ${odd} odd chars, ${der.length} bytes, starts ${der.length ? der[0].toString(16) : '-'}, declared ${outer} bytes`;
+  return info;
 }
 function readKey(raw) {
   for (const v of variants(raw)) {
