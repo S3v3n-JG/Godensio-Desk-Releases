@@ -4,6 +4,12 @@
 // file that was base64-encoded once more. Never prints key material; on failure it describes the format only.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createPrivateKey, X509Certificate } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
+let forge = null; // lenient fallback reader, installed next to the script by the workflow
+const fp = process.cwd() + '/node_modules/node-forge/lib/index.js';
+if (existsSync(fp)) forge = (await import(pathToFileURL(fp).href)).default;
+let lastErr = '';
 const [, , keyIn, certIn, keyOut, certOut] = process.argv;
 
 function clean(s) {
@@ -11,8 +17,17 @@ function clean(s) {
   if (!s.includes('\n') && s.includes('\\n')) s = s.replace(/\\n/g, '\n');
   return s.replace(/\r/g, '');
 }
+/** Rebuild a PEM block from its base64 body only: drops indentation, stray spaces and extra lines. */
+function rewrap(s) {
+  const m = s.match(/-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/);
+  if (!m) return null;
+  const body = m[2].split('\n').filter(l => !/:/.test(l)).join('').replace(/[^A-Za-z0-9+/=]/g, '');
+  return { type: m[1], pem: `-----BEGIN ${m[1]}-----\n${body.match(/.{1,64}/g).join('\n')}\n-----END ${m[1]}-----\n`, der: Buffer.from(body, 'base64') };
+}
 function variants(raw) {
   const s = clean(raw), out = [s];
+  const r = rewrap(s);
+  if (r) { out.push(r.pem); out.push(r.der); }
   if (!s.includes('-----BEGIN')) {
     const b = Buffer.from(s.replace(/\s+/g, ''), 'base64');
     out.push(b);                                      // bare base64 of DER
@@ -29,13 +44,30 @@ function describe(raw) {
 function readKey(raw) {
   for (const v of variants(raw)) {
     const tries = typeof v === 'string' ? [v + '\n'] : [{ key: v, format: 'der', type: 'pkcs8' }, { key: v, format: 'der', type: 'pkcs1' }, { key: v, format: 'der', type: 'sec1' }];
-    for (const t of tries) { try { return createPrivateKey(t); } catch { } }
+    for (const t of tries) { try { return createPrivateKey(t); } catch (e) { lastErr = e.message; } }
   }
-  throw new Error('key not readable (' + describe(raw) + ')');
+  if (forge) {
+    for (const v of variants(raw)) {
+      if (typeof v !== 'string') continue;
+      try {
+        const k = forge.pki.privateKeyFromPem(v);
+        const der = Buffer.from(forge.asn1.toDer(forge.pki.wrapRsaPrivateKey(forge.pki.privateKeyToAsn1(k))).getBytes(), 'binary');
+        return createPrivateKey({ key: der, format: 'der', type: 'pkcs8' });
+      } catch (e) { lastErr = 'forge: ' + e.message; }
+    }
+  }
+  throw new Error('key not readable (' + describe(raw) + '; ' + lastErr.slice(0, 160) + ')');
 }
 function readCert(raw) {
-  for (const v of variants(raw)) { try { return new X509Certificate(typeof v === 'string' ? v + '\n' : v); } catch { } }
-  throw new Error('certificate not readable (' + describe(raw) + ')');
+  for (const v of variants(raw)) { try { return new X509Certificate(typeof v === 'string' ? v + '\n' : v); } catch (e) { lastErr = e.message; } }
+  if (forge) {
+    for (const v of variants(raw)) {
+      if (typeof v !== 'string') continue;
+      try { return new X509Certificate(Buffer.from(forge.asn1.toDer(forge.pki.certificateToAsn1(forge.pki.certificateFromPem(v))).getBytes(), 'binary')); }
+      catch (e) { lastErr = 'forge: ' + e.message; }
+    }
+  }
+  throw new Error('certificate not readable (' + describe(raw) + '; ' + lastErr.slice(0, 160) + ')');
 }
 try {
   const key = readKey(readFileSync(keyIn, 'utf8'));
