@@ -60,19 +60,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Sign Godensio Launcher
-        # The upload may carry Godensio-Launcher-Android-unsigned.apk. It uses the same key as Teacher Desk
-        # (TD_ANDROID_KEY / TD_ANDROID_CERT). The launcher supports Android 6, which only understands the older
+        # The upload may carry Godensio-Launcher-Android-unsigned.apk. It is signed with the launcher's own key
+        # (GL_ANDROID_KEY / GL_ANDROID_CERT secrets, never in the repo). The launcher supports Android 6, which only understands the older
         # v1 signature, so it is signed with Google's apksigner (v1 + v2 + v3) instead of the v2-only script.
         # apksigner is fetched from Google's own server and checked against its published SHA-1.
         env:
-          KEY: ${{ secrets.TD_ANDROID_KEY }}
-          CERT: ${{ secrets.TD_ANDROID_CERT }}
+          KEY: ${{ secrets.GL_ANDROID_KEY }}
+          CERT: ${{ secrets.GL_ANDROID_CERT }}
         run: |
           set -e
           trap 'echo "::error::Godensio Launcher signing failed at: $BASH_COMMAND"' ERR
           u=out/Godensio-Launcher-Android-unsigned.apk
           [ -f "$u" ] || exit 0
-          if [ -z "$KEY" ] || [ -z "$CERT" ]; then echo "::error::Add the TD_ANDROID_KEY and TD_ANDROID_CERT secrets to sign Godensio Launcher"; exit 1; fi
+          if [ -z "$KEY" ] || [ -z "$CERT" ]; then echo "::error::Add the GL_ANDROID_KEY and GL_ANDROID_CERT secrets to sign Godensio Launcher"; exit 1; fi
           d=$(mktemp -d)
           curl -fsSL -o "$d/bt.zip" https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip
           echo "e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861  $d/bt.zip" | shasum -a 1 -c -
