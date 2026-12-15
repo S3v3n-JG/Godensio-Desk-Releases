@@ -31,6 +31,15 @@ Lessons, quizzes, grades, attendance and report cards for teachers. Free.
 
 Teacher Desk checks `teacher/feed.json` for updates (older versions read `teacher/version.json`). Installers are GitHub Releases tagged `teacher-<version>`: the *Teacher Desk release* workflow publishes them from an `upload/teacher-<version>` branch. Then raise the version in `teacher/feed.json` and `teacher/version.json`.
 
+## Godensio Launcher
+
+A new home screen for Android 6 and newer (phones, tablets and Android TV): Metro-style live tiles in liquid glass, widgets from any app, tiles you can drag anywhere and lock in place, and your own wallpaper, tile style and colours. Free.
+
+- **Android:** [Godensio-Launcher-Android.apk](https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.2.0/Godensio-Launcher-Android.apk)
+- After installing, press Home and choose **Godensio**. On Android 13 and newer, live tiles need one extra step: App info › ⋮ › Allow restricted settings.
+
+The launcher checks `launcher/feed.json` for updates, downloads new versions by itself and checks their SHA-256 before Android asks to install. Releases are tagged `launcher-<version>`: the *Teacher Desk release* workflow publishes them from an `upload/launcher-<version>` branch carrying `Godensio-Launcher-Android-unsigned.apk` and signs it (v1 + v2 + v3, for Android 6 and newer) with the `GL_ANDROID_KEY` / `GL_ANDROID_CERT` secrets. Then raise the version, link and `sha256` in `launcher/feed.json`.
+
 ## Updates
 
 The app checks for a new version each time it opens. When one is out, an **Update available** button appears at the top. You can also check any time: open the **Library** (books icon) → **Updates** → **Check for updates**, press ⌘K (Ctrl+K) → **Check for updates**, or use Help → Check for updates in the Mac and Windows app.

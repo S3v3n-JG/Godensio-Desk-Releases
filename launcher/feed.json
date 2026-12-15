@@ -1,0 +1,20 @@
+{
+ "app": "Godensio Launcher",
+ "version": "0.2.0",
+ "date": "2026-12-15",
+ "notes": [
+  "Metro-style live tiles in liquid glass that flip to show messages, what's playing and more",
+  "Set up start from the apps you use most",
+  "Drag tiles and widgets anywhere, lock them in place, resize, tint and rename them",
+  "Widgets from any app, live and sharp at any size",
+  "Personalize: wallpapers or your own photo, tile style, corners, spacing, size and title",
+  "Updates download by themselves and are checked before installing"
+ ],
+ "downloads": {
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.2.0/Godensio-Launcher-Android.apk"
+ },
+ "sha256": {
+  "android": "4cdca181993857d3a529e111e8e6cdd50ca2ef4b4fae62ec61c7728b3c17315b"
+ },
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.2.0"
+}
