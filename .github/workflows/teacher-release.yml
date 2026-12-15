@@ -16,6 +16,7 @@ jobs:
       - name: Join the parts and check them
         run: |
           set -e
+          trap 'echo "::error::Joining the upload failed at: $BASH_COMMAND"' ERR
           mkdir out
           for f in $(jq -r '.assets[].name' release.json); do
             cat $(ls "parts/$f".part-* | sort) > "out/$f"
@@ -52,31 +53,36 @@ jobs:
           (cd "$d" && npm init -y >/dev/null && npm i --silent apk_sign_ts@1.0.1)
           (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/sign-apk.mjs" "$GITHUB_WORKSPACE/$u" "$GITHUB_WORKSPACE/out/Teacher-Desk-Android.apk" key.pem cert.pem)
           rm -rf "$d" "$u"
+      - name: Java for the launcher signer
+        if: ${{ hashFiles('parts/Godensio-Launcher-Android-unsigned.apk.part-*') != '' }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Sign Godensio Launcher
         # The upload may carry Godensio-Launcher-Android-unsigned.apk. It uses the same key as Teacher Desk
         # (TD_ANDROID_KEY / TD_ANDROID_CERT). The launcher supports Android 6, which only understands the older
         # v1 signature, so it is signed with Google's apksigner (v1 + v2 + v3) instead of the v2-only script.
+        # apksigner is fetched from Google's own server and checked against its published SHA-1.
         env:
           KEY: ${{ secrets.TD_ANDROID_KEY }}
           CERT: ${{ secrets.TD_ANDROID_CERT }}
         run: |
           set -e
+          trap 'echo "::error::Godensio Launcher signing failed at: $BASH_COMMAND"' ERR
           u=out/Godensio-Launcher-Android-unsigned.apk
           [ -f "$u" ] || exit 0
           if [ -z "$KEY" ] || [ -z "$CERT" ]; then echo "::error::Add the TD_ANDROID_KEY and TD_ANDROID_CERT secrets to sign Godensio Launcher"; exit 1; fi
-          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
-          signer=$(ls "$sdk"/build-tools/*/apksigner 2>/dev/null | sort | tail -1)
-          if [ -z "$signer" ]; then
-            yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" >/dev/null
-            signer="$sdk/build-tools/35.0.0/apksigner"
-          fi
-          echo "using $signer"
-          d=$(mktemp -d); printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
+          d=$(mktemp -d)
+          curl -fsSL -o "$d/bt.zip" https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip
+          echo "e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861  $d/bt.zip" | shasum -a 1 -c -
+          unzip -q -j "$d/bt.zip" android-15/lib/apksigner.jar -d "$d"
+          printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
           openssl pkcs8 -topk8 -nocrypt -in "$d/key.pem" -outform DER -out "$d/key.der"
-          "$signer" sign --key "$d/key.der" --cert "$d/cert.pem" --min-sdk-version 23 \
+          java -jar "$d/apksigner.jar" sign --key "$d/key.der" --cert "$d/cert.pem" --min-sdk-version 23 \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out out/Godensio-Launcher-Android.apk "$u"
-          "$signer" verify --min-sdk-version 23 --verbose out/Godensio-Launcher-Android.apk | head -4
+          java -jar "$d/apksigner.jar" verify --min-sdk-version 23 out/Godensio-Launcher-Android.apk
           rm -rf "$d" "$u"
       - name: Make the offline installer
         if: ${{ hashFiles('.github/scripts/usb-bundle.sh') != '' }}
@@ -95,6 +101,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
+          trap 'echo "::error::Creating the release failed at: $BASH_COMMAND"' ERR
           [ -f out/SHA256SUMS.txt ] || (cd out && shasum -a 256 * > SHA256SUMS.txt)
           tag=$(jq -r .tag release.json); title=$(jq -r .title release.json)
           jq -r .notes release.json > notes.md
