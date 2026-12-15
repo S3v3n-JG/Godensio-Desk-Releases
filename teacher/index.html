@@ -1900,6 +1900,10 @@ html.lite main>.card,html.lite main>section,html.lite .rc-list>.li,html.lite .sa
 html.tiles-live.tiles-live.tiles-live .lt .ft-f>svg,html.tiles-live.tiles-live.tiles-live .lt .ft-f>.lt-sheen{animation-iteration-count:3!important}
 html .clouds path{animation-iteration-count:4!important}
 </style>
+<style id="aiDropCss">
+#aiPanel.ai-drop::after{content:"Drop files to attach";position:absolute;inset:10px;z-index:50;display:grid;place-items:center;border:2.5px dashed var(--accent,#1a9f6e);border-radius:18px;background:color-mix(in srgb,var(--card,#fff) 82%,transparent);color:var(--ink,#111);font-weight:700;font-size:18px;pointer-events:none}
+#aiFab.ai-drop{outline:3px dashed var(--accent,#1a9f6e);outline-offset:4px}
+</style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="Godensio Teacher Desk is starting">
@@ -1962,7 +1966,7 @@ const onWeb=()=>location.protocol==='https:'&&!/androidplatform\.net$/.test(loca
 async function updFeed(){let f=null;try{const r=await fetch(UPD.feed+'?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
   if(!f){try{const a=await fetch(UPD.api+'&t='+Date.now(),{cache:'no-store'});if(a.ok){const j=await a.json();f=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(String(j.content||'').replace(/\s+/g,'')),c=>c.charCodeAt(0))))}}catch(e){}}
   if(!f){try{const r=await fetch('https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/teacher/version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}}return f}
-const TD_DL_TAG='teacher-2.18.30',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
+const TD_DL_TAG='teacher-2.18.31',TD_DL_FB=(()=>{const b='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/'+TD_DL_TAG+'/';return{'mac-arm':b+'Teacher-Desk-macOS-Apple-Silicon.zip','mac-intel':b+'Teacher-Desk-macOS-Intel.zip',win:b+'Teacher-Desk-Windows.zip','win-setup':b+'Teacher-Desk-Windows-Setup.exe',android:b+'Teacher-Desk-Android.apk'}})();
 async function tdLanding(){const R='https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/'+TD_DL_TAG;let f=null;try{f=await updFeed()}catch(e){}const d=Object.assign({},TD_DL_FB,(f&&f.downloads)||{}),v=f&&f.version?f.version:'';
   const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':'';
   const B=(k,ic,t,sub)=>`<a class="ld-b${os&&k.startsWith(os)?' on':''}" href="${esc((k==='win'&&d['win-setup'])||d[k]||R)}"><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
@@ -2668,6 +2672,7 @@ const S0={side:'r',y:null};let pos=S0;try{pos=Object.assign({},S0,JSON.parse(loc
 const f=document.createElement('button');f.id='aiFab';f.type='button';f.setAttribute('aria-label','Godensio AI');
 const ic=document.querySelector('link[rel="icon"]');f.innerHTML=`<img alt="" src="${ic?ic.href:''}"><span class="tip">Godensio AI · Ctrl+J</span>`;
 document.body.appendChild(f);
+setTimeout(()=>{try{aiDropInit(f,true)}catch(e){}},0);
 const SZ=58,M=16;
 const vis=el=>{const e=document.getElementById(el);if(!e)return false;const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight};
 function limits(){const top=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--toph'))||60)+10;
@@ -2749,6 +2754,12 @@ place();sync();
 /* rests with the rest of the app (its glow repaints the screen on every frame, about 20% of a low-end processor); keeps moving only while an alarm is ringing */
 html.td-rest #tkFab.ringing,html.td-rest #tkFab.ringing *,html.td-rest #tkFab.ringing::before,html.td-rest #tkFab.ringing::after{animation-play-state:running!important}
 html.lite #tkFab,html.lite #tkFab::before,html.lite #tkFab::after{animation:none}
+/* 2.18.31: like the AI bubble, the clock plays a few rounds and then keeps still (it used to loop forever: about 50 screen updates a second on phones); it moves again whenever an alarm rings. In Faster mode its parts keep still too */
+#tkFab:not(.ringing),#tkFab:not(.ringing)::before,#tkFab:not(.ringing)::after,#tkFab:not(.ringing) .bdg,#tkFab:not(.ringing) .tk-g,#tkFab:not(.ringing) .tk-hand,#tkFab:not(.ringing) .tk-bl,#tkFab:not(.ringing) .tk-br,#tkFab:not(.ringing) .tk-eye{animation-iteration-count:3}
+#tkFab.alarm:not(.ringing) .tk-cart,#tkFab.alarm:not(.ringing) .tk-zz{animation-iteration-count:8}
+#tkFab.alarm:not(.ringing) .tk-ham,#tkFab.alarm:not(.ringing) .tk-cbl,#tkFab.alarm:not(.ringing) .tk-cbr{animation-iteration-count:32}
+#tkFab.alarm:not(.ringing) .tk-fl,#tkFab.alarm:not(.ringing) .tk-fr{animation-iteration-count:16}
+html.lite #tkFab:not(.ringing) *{animation:none}
 @media (prefers-reduced-motion:reduce){#tkFab,#tkFab::after,#tkFab .tk-hand,#tkFab .tk-g,#tkFab .tk-bl,#tkFab .tk-br{animation:none}#tkFab .tk-cart{animation-duration:2.4s}}
 @media print{#tkFab{display:none!important}}
 </style>

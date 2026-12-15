@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Godensio: apps for music, video, office work and teaching</title>
-<meta name="description" content="Every Godensio app in one place: Godensio Desk (Office, Studio, Song Mastering and Video Editing), Teacher Desk and Mix Desk. Open them in your browser or download them for Mac, Windows and Android.">
+<meta name="description" content="Every Godensio app in one place: Godensio Desk (Office, Studio, Song Mastering and Video Editing), Teacher Desk, Godensio AI, Mix Desk and Godensio Launcher. Open them in your browser or download them for Mac, Windows and Android.">
 <meta name="theme-color" content="#d9d5cc">
 <meta property="og:title" content="Godensio apps">
 <meta property="og:description" content="Apps for making music, editing video, running an office and teaching a class.">
@@ -222,7 +222,7 @@ footer a { font-weight: 600; }
 
   <section class="wrap list" id="apps">
     <h2>All apps</h2>
-    <p>Four apps, each on its own. Godensio Desk brings the music, video and office desks together in one app; Teacher Desk, Mix Desk and Godensio Launcher stand alone.</p>
+    <p>Five apps, each on its own. Godensio Desk brings the music, video and office desks together in one app; Teacher Desk, Godensio AI, Mix Desk and Godensio Launcher stand alone.</p>
     <div class="apps" id="appList"></div>
   </section>
 </main>
@@ -243,11 +243,14 @@ footer a { font-weight: 600; }
       icon: 'desk',
       dl: { 'mac-arm': R + '1.2.0/Godensio-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + '1.2.0/Godensio-Desk-macOS-Intel.zip', win: R + '1.2.0/Godensio-Desk-Windows.zip', android: R + '1.2.0/Godensio-Desk-Android.apk', web: R + '1.2.0/Godensio-Desk-Web.zip' },
       note: 'Every desk is free for 7 days. For an access token, email plug.in.your.charger@gmail.com with the device code the app shows you.' },
-    teacher: { name: 'Teacher Desk', feed: './teacher/feed.json', version: '2.18.30', open: './teacher/',
+    teacher: { name: 'Teacher Desk', feed: './teacher/feed.json', version: '2.18.31', open: './teacher/',
       text: 'Lesson plans, quizzes, gradebook, attendance and report cards, ready for DepEd and CHED requirements. Students join live quizzes from any phone. Free.',
       icon: 'teacher',
-      dl: { 'mac-arm': R + 'teacher-2.18.30/Teacher-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + 'teacher-2.18.30/Teacher-Desk-macOS-Intel.zip', 'win-setup': R + 'teacher-2.18.30/Teacher-Desk-Windows-Setup.exe', android: R + 'teacher-2.18.30/Teacher-Desk-Android.apk', offline: R + 'teacher-2.18.30/Teacher-Desk-Offline-Installer.zip' },
+      dl: { 'mac-arm': R + 'teacher-2.18.31/Teacher-Desk-macOS-Apple-Silicon.zip', 'mac-intel': R + 'teacher-2.18.31/Teacher-Desk-macOS-Intel.zip', 'win-setup': R + 'teacher-2.18.31/Teacher-Desk-Windows-Setup.exe', android: R + 'teacher-2.18.31/Teacher-Desk-Android.apk', offline: R + 'teacher-2.18.31/Teacher-Desk-Offline-Installer.zip' },
       guide: './teacher/download/Teacher-Desk-User-Guide.pdf', note: 'Free for every teacher. The browser version installs from your browser menu and works offline.' },
+    ai: { name: 'Godensio AI', open: './ai/', icon: 'ai', of: 'Free, in your browser',
+      text: 'A teaching assistant that writes lesson plans, DLLs, quizzes with answer keys, rubrics and letters to parents, translates into Filipino and other languages, and answers questions about your own PDFs, Word files, slides and photos. Free with your own free key.',
+      note: 'Connect it once with your own free key from Groq or Google; the page shows you how in about a minute. Your key and chats stay in your browser.' },
     mix: { name: 'Mix Desk', open: './mixdesk/', icon: 'mix', of: 'Free, in your browser and on Android',
       text: 'A DJ console that mixes your YouTube Music and Apple Music playlists automatically, or your own music files with beat-matching, filters, echo and recording. Free.',
       dl: { 'android-test': R + 'mixdesk-apk/Godensio-Mix-Desk-test.apk' },
@@ -267,6 +270,7 @@ footer a { font-weight: 600; }
     { id: 'video', app: 'desk', name: 'Video Editing Desk', line: 'Edit, colour, title, export', text: 'Cut, colour and title videos, add motion, and export up to 8K with HDR.' },
     { id: 'biz', app: 'desk', name: 'Business desks', line: 'Notes, invoices, forms, releases', text: 'Notes & Tasks, Invoices & Quotes, Forms, the Release Desk for planning a release, and the Thumbnail Desk for covers and thumbnails.' },
     { id: 'teacher', app: 'teacher', name: 'Teacher Desk', line: 'For teachers and professors', text: '' },
+    { id: 'ai', app: 'ai', name: 'Godensio AI', line: 'Your teaching assistant', text: '' },
     { id: 'mix', app: 'mix', name: 'Mix Desk', line: 'Automatic DJ mixes', text: '' },
     { id: 'launcher', app: 'launcher', name: 'Godensio Launcher', line: 'A new home screen for Android', text: '' }
   ];
@@ -280,9 +284,10 @@ footer a { font-weight: 600; }
 
   /* ---------- icons: the Godensio G, its needle changed for each app ---------- */
   function icon(kind) {
-    const bg = { desk: '#14161b', teacher: '#1d3557', mix: '#3a1d2e', launcher: '#1c1a46' }[kind];
+    const bg = { desk: '#14161b', teacher: '#1d3557', mix: '#3a1d2e', launcher: '#1c1a46', ai: '#2a1a0c' }[kind];
     const tip = kind === 'teacher' ? '<g transform="translate(32 32)"><rect x="0" y="-3.6" width="19" height="7.2" rx="1.4" fill="#f0a53a"/><rect x="0" y="-3.6" width="3.5" height="7.2" fill="#e23b21"/><path d="M19 -3.6 L24.5 0 L19 3.6Z" fill="#f3e9d2"/></g>'
       : kind === 'mix' ? '<circle cx="46" cy="32" r="8.5" fill="#f0a53a"/><circle cx="46" cy="32" r="5.5" fill="none" stroke="#3a1d2e" stroke-width="1"/><circle cx="46" cy="32" r="1.6" fill="#3a1d2e"/><line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/>'
+      : kind === 'ai' ? '<line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><path d="M47 25.2l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z" fill="#f0a53a"/>'
       : kind === 'launcher' ? '<line x1="32" y1="32" x2="36.5" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(37.6 25.6)"><rect width="5.8" height="5.8" rx="1.3" fill="#f0a53a"/><rect x="7" width="5.8" height="5.8" rx="1.3" fill="#ebe6db" fill-opacity=".3" stroke="#ebe6db" stroke-opacity=".8" stroke-width=".6"/><rect y="7" width="5.8" height="5.8" rx="1.3" fill="#ebe6db" fill-opacity=".3" stroke="#ebe6db" stroke-opacity=".8" stroke-width=".6"/><rect x="7" y="7" width="5.8" height="5.8" rx="1.3" fill="#f0a53a"/></g>'
       : '<line x1="32" y1="32" x2="54.5" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/>';
     return `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="${bg}"/><path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#ebe6db" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g>${tip}<circle cx="32" cy="32" r="4.2" fill="#ebe6db"/></svg>`;

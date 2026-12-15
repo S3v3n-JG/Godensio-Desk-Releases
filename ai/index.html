@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Godensio AI · your teaching assistant</title>
+<meta name="description" content="Godensio AI: a free teaching assistant in your browser. Lesson plans, DLL, quizzes, rubrics, parent letters, translations and answers about your own files.">
+<meta name="theme-color" content="#d9d5cc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1a0c'/%3E%3Cpath d='M46.16 13.88 A23 23 0 1 0 55 32' fill='none' stroke='%23ebe6db' stroke-width='5.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='32' x2='38' y2='32' stroke='%23f0a53a' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M47 25.2l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z' fill='%23f0a53a'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%23ebe6db'/%3E%3C/svg%3E">
+<style>
+/* Godensio AI: the same hi-fi receiver as the Godensio landing page. Brushed aluminium, walnut, an amber-lit dial. */
+:root{
+  --alu:#e3e0d8;--alu-2:#c9c5bb;--ink:#2b2620;--ink-2:#6b6357;--glass:#1d150d;--amber:#f0a53a;--cream:#f3e9d2;--needle:#e23b21;--walnut:#5b3a22;
+  --paper:#fbf8f1;--line:rgba(43,38,32,.14);--line2:rgba(43,38,32,.26);
+  --f:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--f);font-stretch:100%;overflow:hidden;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,#ebe8e1 0%,var(--alu) 40%,#d6d2c9 100%)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--walnut)}
+:focus-visible{outline:3px solid var(--needle);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- frame ---------- */
+#app{display:grid;grid-template-columns:auto 1fr;height:100dvh}
+.side{width:272px;display:flex;flex-direction:column;min-height:0;transition:margin .2s;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 2px,rgba(0,0,0,.03) 2px 3px),linear-gradient(180deg,#e2dfd7,#cbc7be);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.12),inset -10px 0 0 var(--walnut),inset -11px 0 0 #3d2616;padding-right:11px}
+.side.hide{margin-left:-272px}
+.side-h{display:flex;align-items:center;gap:8px;padding:16px 14px 8px}
+.side-h b{flex:1;font-weight:800;font-stretch:118%;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.newbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 12px 12px;padding:11px 14px;border-radius:12px;border:0;font-weight:700;font-stretch:112%;
+  background:linear-gradient(#f6f4ef,#d2cec5);box-shadow:0 2px 0 #9d988e,0 4px 10px -4px rgba(0,0,0,.4)}
+.newbtn:active{transform:translateY(2px);box-shadow:0 0 0 #9d988e}
+.chats{flex:1;overflow:auto;padding:0 8px 12px}
+.chats .grp{font-size:11.5px;font-weight:700;font-stretch:112%;color:var(--ink-2);margin:14px 8px 4px;text-transform:uppercase;letter-spacing:.08em}
+.ch{display:flex;align-items:center;gap:4px;border-radius:10px}
+.ch>button:first-child{flex:1;min-width:0;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.ch>button:first-child:hover{background:rgba(43,38,32,.08)}
+.ch.on>button:first-child{background:var(--glass);color:#fff6e3;text-shadow:0 0 10px rgba(240,165,58,.7)}
+.ch .x{border:0;background:none;color:var(--ink-2);padding:6px 8px;border-radius:8px;visibility:hidden}
+.ch:hover .x,.ch.on .x,.ch .x:focus-visible{visibility:visible}
+.side-f{padding:10px 12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side-f button,.side-f a{display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:none}
+.side-f button:hover,.side-f a:hover{background:rgba(43,38,32,.08);color:var(--ink)}
+
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px 10px;border-bottom:1px solid transparent}
+.top.sc{border-bottom-color:var(--line);box-shadow:0 6px 12px -10px rgba(60,45,30,.4)}
+.hb{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:0;color:var(--ink);
+  background:linear-gradient(#f6f4ef,#d2cec5);box-shadow:0 2px 0 #9d988e,0 4px 10px -4px rgba(0,0,0,.4)}
+.hb:active{transform:translateY(2px);box-shadow:0 0 0 #9d988e}
+.hb svg{width:20px;height:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand svg{width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.brand b{font-weight:800;font-stretch:125%;font-size:20px;letter-spacing:.02em}
+.brand small{display:block;color:var(--ink-2);font-size:12.5px;font-weight:600;line-height:1.2}
+.sp{flex:1}
+
+#list{flex:1;overflow:auto;padding:8px 18px 24px}
+.col{width:min(800px,100%);margin:0 auto}
+
+/* ---------- welcome ---------- */
+.hello{padding:5vh 0 16px}
+.hello h1{margin:0;font-weight:850;font-stretch:125%;font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.02em}
+.hello p{margin:12px 0 0;font-size:clamp(18px,2.4vw,21px);color:var(--ink-2)}
+.hello p.note{font-size:14px;margin-top:20px}
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:28px}
+.pre{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;border-radius:14px;padding:13px 14px;
+  background:linear-gradient(#f6f4ef,#d6d2c9);box-shadow:0 2px 0 #9d988e,0 6px 14px -6px rgba(0,0,0,.35)}
+.pre:hover{background:linear-gradient(#fbfaf6,#dcd8cf)}
+.pre:active{transform:translateY(2px);box-shadow:0 0 0 #9d988e}
+.pre span{font-size:22px;line-height:1.1}
+.pre b{display:block;font-size:15.5px;font-weight:700;font-stretch:110%}
+.pre small{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:2px}
+
+/* ---------- messages ---------- */
+.msg{margin:22px 0;display:flex;gap:12px}
+.msg.me{justify-content:flex-end}
+.msg.me .bub{background:var(--paper);border-radius:18px 18px 6px 18px;padding:10px 15px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 0 #fff inset,0 2px 0 rgba(0,0,0,.12),0 8px 18px -10px rgba(60,45,30,.5)}
+.msg.me .att{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:6px}
+.av{flex:0 0 32px;height:32px;margin-top:2px}
+.av svg{width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.ans{flex:1;min-width:0;word-wrap:break-word}
+.ans>*:first-child{margin-top:0}
+.ans h1,.ans h2,.ans h3,.ans h4{line-height:1.15;margin:1.1em 0 .45em;font-weight:800;font-stretch:115%}
+.ans h1{font-size:1.5em}.ans h2{font-size:1.28em}.ans h3{font-size:1.1em}
+.ans p{margin:.55em 0}
+.ans ul,.ans ol{padding-left:1.4em;margin:.5em 0}
+.ans li{margin:.2em 0}
+.ans li::marker{color:var(--walnut);font-weight:700}
+.ans code{background:rgba(43,38,32,.08);padding:.1em .35em;border-radius:6px;font-size:.92em}
+.ans pre{background:var(--glass);color:var(--cream);border-radius:12px;padding:12px 14px;overflow:auto;box-shadow:inset 0 2px 10px rgba(0,0,0,.8)}
+.ans pre code{background:none;padding:0;color:inherit}
+.ans table{border-collapse:collapse;margin:.8em 0;display:block;overflow:auto;max-width:100%;width:max-content}
+.ans td{background:var(--paper)}
+.ans th,.ans td{border:1px solid var(--line2);padding:6px 9px;text-align:left;vertical-align:top}
+.ans th{background:#ece7da;font-weight:700}
+.ans blockquote{margin:.6em 0;padding:.2em 1em;border-left:3px solid var(--amber);color:var(--ink-2)}
+.ans hr{border:0;border-top:1px solid var(--line2);margin:1.2em 0}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{border:0;font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;display:flex;gap:5px;align-items:center;color:var(--ink);
+  background:linear-gradient(#f6f4ef,#d2cec5);box-shadow:0 1.5px 0 #9d988e}
+.acts button:active{transform:translateY(1.5px);box-shadow:none}
+.err{color:#b3261e;font-weight:600}
+.dots{display:inline-flex;gap:5px;padding:8px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(240,165,58,.8);animation:b 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--needle);box-shadow:0 0 8px rgba(226,59,33,.8);vertical-align:-3px;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* ---------- composer: the dial window ---------- */
+.dock{padding:0 18px max(14px,env(safe-area-inset-bottom))}
+.box{position:relative;width:min(800px,100%);margin:0 auto;border-radius:18px;padding:12px 12px 10px 16px;color:var(--cream);
+  background:radial-gradient(120% 160% at 50% 130%,#4a2c10 0%,#2a1a0c 45%,var(--glass) 75%);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,220,160,.08),0 0 0 8px var(--walnut),0 0 0 9px #3d2616,0 18px 40px -12px rgba(60,40,20,.6)}
+.box::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%),radial-gradient(60% 90% at 50% 100%,rgba(240,165,58,.14),transparent 70%)}
+.box:focus-within{box-shadow:inset 0 2px 10px rgba(0,0,0,.8),inset 0 0 0 1px rgba(240,165,58,.35),0 0 0 8px var(--walnut),0 0 0 9px #3d2616,0 18px 40px -12px rgba(60,40,20,.6)}
+.box>*{position:relative}
+.box>.sr{position:absolute}
+textarea:focus-visible{outline:none}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;border-radius:999px;padding:4px 6px 4px 10px;font-size:13px;background:rgba(243,233,210,.1);border:1px solid rgba(243,233,210,.22);color:var(--cream)}
+.chip img{width:22px;height:22px;object-fit:cover;border-radius:6px}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.chip small{color:rgba(243,233,210,.6)}
+.chip button{border:0;background:none;color:rgba(243,233,210,.7);padding:2px 6px;border-radius:999px}
+.chip button:hover{background:rgba(243,233,210,.15);color:#fff}
+.chip.plain{padding:4px 10px;background:none}
+.msg.me .chip.plain{background:var(--paper);color:var(--ink);border-color:var(--line2)}
+textarea{width:100%;border:0;background:none;resize:none;outline:none;max-height:40vh;min-height:28px;padding:4px 0;line-height:1.5;font-size:16.5px;color:#fff6e3;caret-color:var(--needle)}
+textarea::placeholder{color:rgba(243,233,210,.5)}
+.row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(243,233,210,.22);background:rgba(243,233,210,.06);border-radius:999px;color:rgba(243,233,210,.8)}
+.ib:hover{background:rgba(243,233,210,.14);color:#fff}
+.ib svg{width:19px;height:19px}
+.ib.rec{color:#fff;border-color:var(--needle);background:rgba(226,59,33,.35);box-shadow:0 0 12px rgba(226,59,33,.7)}
+.send{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;color:#2a1a0c;
+  background:radial-gradient(circle at 40% 35%,#ffd79a,var(--amber) 55%,#c47b14);box-shadow:0 0 14px 2px rgba(240,165,58,.6),inset 0 -2px 3px rgba(0,0,0,.25)}
+.send:disabled{opacity:1;background:#6d5a40;box-shadow:inset 0 1px 3px rgba(0,0,0,.5);color:rgba(243,233,210,.35);cursor:default}
+.send svg{width:20px;height:20px}
+.fine{text-align:center;color:var(--ink-2);font-size:12px;margin:14px 0 0}
+
+#app.drop::after{content:"Drop files to attach";position:fixed;inset:14px;z-index:90;display:grid;place-items:center;border:3px dashed var(--needle);border-radius:24px;background:rgba(227,224,216,.88);font:800 24px var(--f);font-stretch:120%;color:var(--ink);pointer-events:none}
+
+/* ---------- key setup / dialogs ---------- */
+.setup{max-width:580px;margin:4vh auto 30px}
+.setup h1{margin:14px 0 4px;font-weight:850;font-stretch:125%;font-size:clamp(34px,5vw,48px);line-height:1}
+.setup .lead{color:var(--ink-2);margin:10px 0 18px;font-size:17px}
+.opt{display:block;text-decoration:none;color:var(--ink);border-radius:14px;padding:13px 16px;margin:10px 0;background:linear-gradient(#f6f4ef,#d6d2c9);box-shadow:0 2px 0 #9d988e,0 6px 14px -6px rgba(0,0,0,.35)}
+.opt:hover{background:linear-gradient(#fbfaf6,#dcd8cf)}
+.opt b{display:block;font-weight:750;font-stretch:110%}
+.opt span{display:block;color:var(--ink-2);font-size:14px;margin-top:2px}
+.opt.rec{box-shadow:0 2px 0 #9d988e,0 6px 14px -6px rgba(0,0,0,.35),inset 4px 0 0 var(--amber)}
+.steps{margin:6px 0 0;padding-left:1.2em;color:var(--ink-2);font-size:14px}
+.keyrow{display:flex;gap:10px;margin:16px 0 6px}
+.keyrow input{flex:1;min-width:0;border:0;border-radius:12px;padding:12px 14px;outline:none;color:#fff6e3;background:var(--glass);box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}
+.keyrow input::placeholder{color:rgba(243,233,210,.45)}
+.keyrow input:focus{box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 2px var(--amber)}
+.pbtn{border:0;font-weight:800;font-stretch:112%;border-radius:12px;padding:11px 20px;color:#2a1a0c;background:linear-gradient(#ffc977,var(--amber));box-shadow:0 2px 0 #a66a12,0 0 14px rgba(240,165,58,.45)}
+.pbtn:active{transform:translateY(2px);box-shadow:0 0 0 #a66a12}
+.pbtn:disabled{opacity:.6}
+.gbtn{border:0;font-weight:700;border-radius:12px;padding:10px 16px;background:linear-gradient(#f6f4ef,#d2cec5);box-shadow:0 2px 0 #9d988e}
+.gbtn:active{transform:translateY(2px);box-shadow:none}
+.note{font-size:13.5px;color:var(--ink-2)}
+.msgline{min-height:1.4em;margin:4px 0;font-size:14px;color:#b3261e;font-weight:600}
+dialog{border:0;color:var(--ink);border-radius:20px;padding:24px;width:min(480px,calc(100vw - 32px));
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 2px,rgba(0,0,0,.03) 2px 3px),linear-gradient(180deg,#e9e6df,#cfcbc2);
+  box-shadow:0 0 0 8px var(--walnut),0 0 0 9px #3d2616,0 30px 70px -10px rgba(60,40,20,.6)}
+dialog::backdrop{background:rgba(29,21,13,.55)}
+dialog h2{margin:0 0 8px;font-weight:800;font-stretch:118%}
+dialog .r{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:var(--glass);color:#fff6e3;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:99;max-width:calc(100vw - 40px);text-align:center;box-shadow:0 0 0 1px rgba(240,165,58,.3),0 10px 30px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:820px){
+  #app{grid-template-columns:1fr}
+  .side{position:fixed;z-index:50;inset:0 auto 0 0;box-shadow:inset -1px 0 0 rgba(0,0,0,.12),inset -10px 0 0 var(--walnut),inset -11px 0 0 #3d2616,0 0 60px rgba(0,0,0,.45)}
+  .scrim{position:fixed;inset:0;z-index:49;background:rgba(29,21,13,.45)}
+  .brand small{display:none}
+  .hello{padding-top:2vh}
+  .pres{grid-template-columns:1fr 1fr;gap:10px}
+  .pre small{display:none}
+  .dock{padding:0 14px max(12px,env(safe-area-inset-bottom))}
+  .box{box-shadow:inset 0 2px 10px rgba(0,0,0,.8),0 0 0 6px var(--walnut),0 0 0 7px #3d2616,0 14px 30px -10px rgba(60,40,20,.6)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.side,.top,.dock,.acts{display:none!important}body{overflow:visible;background:#fff}#app{display:block;height:auto}#list{overflow:visible}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <aside class="side hide" id="side" aria-label="Chats">
+    <div class="side-h"><b>Chats</b><button class="hb" aria-label="Hide chats" onclick="side(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+    <button class="newbtn" onclick="newChat()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+    <div class="chats" id="chats"></div>
+    <div class="side-f">
+      <button onclick="keyDlg()">🔑 My AI key</button>
+      <a href="../">← Godensio apps</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top" id="top">
+      <button class="hb" aria-label="Chats" onclick="side()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <a class="brand" href="./" aria-label="Godensio AI home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2a1a0c"/><path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#ebe6db" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g><line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><path d="M47 25.2l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z" fill="#f0a53a"/><circle cx="32" cy="32" r="4.2" fill="#ebe6db"/></svg><span><b>Godensio AI</b><small>Your teaching assistant</small></span></a>
+      <div class="sp"></div>
+      <button class="hb" aria-label="New chat" title="New chat" onclick="newChat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </header>
+    <div id="list" aria-live="polite"><div class="col" id="col"></div></div>
+    <form class="dock" id="dock" aria-label="Message Godensio AI" onsubmit="event.preventDefault();sendOrStop()">
+      <div class="box">
+        <div class="files" id="files" hidden></div>
+        <label class="sr" for="in">Message Godensio AI</label>
+        <textarea id="in" rows="1" placeholder="Ask Godensio AI" enterkeyhint="send"></textarea>
+        <div class="row">
+          <button type="button" class="ib" id="attBtn" aria-label="Attach files" title="Attach files (or drag them here)" onclick="pick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></svg></button>
+          <button type="button" class="ib" id="micBtn" aria-label="Speak" title="Speak" onclick="mic()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+          <div class="sp"></div>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+      <p class="fine">Godensio AI can make mistakes. Check important facts, and don't type learners' private details.</p>
+    </form>
+  </main>
+</div>
+<input type="file" id="fileIn" multiple hidden accept=".pdf,.docx,.pptx,.txt,.md,.csv,.html,.htm,.json,.png,.jpg,.jpeg,.webp,.gif,image/*,text/*">
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ========= Godensio AI on the web =========
+   Everything stays in this browser: the visitor's own key, chats and files.
+   Questions go straight from the browser to the service whose key is used. */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const LS = { get(k, d) { try { const v = localStorage.getItem('gai-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('gai-' + k, JSON.stringify(v)); } catch (e) { toast('This browser is full. Delete some old chats.'); } }, del(k) { try { localStorage.removeItem('gai-' + k); } catch (e) { } } };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2a1a0c"/><path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#ebe6db" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g><line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><path d="M47 25.2l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z" fill="#f0a53a"/><circle cx="32" cy="32" r="4.2" fill="#ebe6db"/></svg>';
+const GQ = 'https://api.groq.com/openai/v1/', GG = 'https://generativelanguage.googleapis.com/v1beta/';
+const GQ_PAGE = 'https://console.groq.com/keys', GG_PAGE = 'https://aistudio.google.com/apikey';
+const MAX_FILES = 10, TEXT_BUDGET = 15000, MAX_IMG = 4;
+
+/* ---------- state ---------- */
+const St = { chats: LS.get('chats', []), cid: '', busy: false, ctl: null, files: [], rec: null };
+const chat = () => St.chats.find(c => c.id === St.cid);
+const keyKind = k => /^gsk_/.test(k) ? 'gq' : /^AIza/.test(k) ? 'gg' : '';
+const myKey = () => LS.get('key', '');
+
+/* ---------- small helpers ---------- */
+let tt; function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 3200); }
+function hello() { const h = new Date().getHours(); return h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.'; }
+function size(n) { return n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB'; }
+function loadScript(src) { return new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load the file reader. Check your internet.')); document.head.appendChild(s); }); }
+
+/* ---------- side panel ---------- */
+function side(on) { const s = $('side'); on = on == null ? s.classList.contains('hide') : on; s.classList.toggle('hide', !on); document.querySelector('.scrim')?.remove(); if (on && innerWidth <= 820) { const d = document.createElement('div'); d.className = 'scrim'; d.onclick = () => side(false); document.body.appendChild(d); } if (innerWidth > 820) LS.set('side', on); }
+function drawChats() {
+  const L = St.chats.slice().sort((a, b) => b.t - a.t), now = Date.now(), day = 864e5; let g = '', h = '';
+  for (const c of L) { const k = now - c.t < day ? 'Today' : now - c.t < 7 * day ? 'This week' : 'Older'; if (k !== g) { g = k; h += `<div class="grp">${k}</div>`; } h += `<div class="ch${c.id === St.cid ? ' on' : ''}"><button onclick="openChat('${c.id}')" title="${esc(c.title)}">${esc(c.title)}</button><button class="x" aria-label="Delete “${esc(c.title)}”" onclick="delChat('${c.id}')">✕</button></div>`; }
+  $('chats').innerHTML = h || '<p class="note" style="padding:8px">Your chats are kept in this browser.</p>';
+}
+function openChat(id) { if (St.busy) stop(); St.cid = id; St.files = []; drawFiles(); draw(); drawChats(); if (innerWidth <= 820) side(false); }
+function newChat() { if (St.busy) stop(); St.cid = ''; St.files = []; drawFiles(); draw(); drawChats(); if (innerWidth <= 820) side(false); $('in').focus(); }
+function delChat(id) { St.chats = St.chats.filter(c => c.id !== id); LS.set('chats', St.chats); if (St.cid === id) St.cid = ''; draw(); drawChats(); }
+function saveChats() { St.chats.sort((a, b) => b.t - a.t); if (St.chats.length > 60) St.chats.length = 60; LS.set('chats', St.chats.map(c => ({ ...c, m: c.m.map(m => ({ r: m.r, x: m.x, f: m.f, e: m.e })) }))); }
+
+/* ---------- starters ---------- */
+const PRESETS = [
+  ['📝', 'Lesson plan', 'A detailed lesson plan with the 4 A’s', 'Make a detailed lesson plan (DLP) using the 4 A’s (Activity, Analysis, Abstraction, Application) for: '],
+  ['📅', 'Daily Lesson Log', 'Monday to Friday, DepEd format', 'Make a Daily Lesson Log (DLL) for one week, Monday to Friday, in the DepEd format, for: '],
+  ['❓', 'Quiz with answer key', '10 questions, mixed types', 'Make a 10-item quiz with an answer key (multiple choice, true or false and short answer) on: '],
+  ['📊', 'Table of specifications', 'And a matching exam', 'Make a table of specifications and a matching 30-item exam with an answer key for: '],
+  ['📏', 'Rubric', 'Clear levels for any task', 'Make a 4-level rubric with clear descriptors for this task: '],
+  ['✉️', 'Letter to parents', 'Polite, short, with a reply slip', 'Write a short, polite letter to parents with a reply slip about: '],
+  ['🎯', 'Activities for every level', 'Easier, on-level and challenge', 'Make three versions of an activity (easier, on level, challenge) for: '],
+  ['🌐', 'Translate', 'Filipino, Cebuano and more', 'Translate this into Filipino, keeping it natural for learners: ']
+];
+function startPreset(i) { const p = PRESETS[i], t = $('in'); t.value = p[3]; grow(); t.focus(); t.setSelectionRange(t.value.length, t.value.length); upd(); }
+
+/* ---------- markdown (safe: text is escaped first) ---------- */
+function md(src) {
+  const lines = String(src || '').replace(/\r/g, '').split('\n'); let out = '', i = 0;
+  const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  while (i < lines.length) {
+    let l = lines[i];
+    if (/^```/.test(l)) { let b = []; i++; while (i < lines.length && !/^```/.test(lines[i])) b.push(lines[i++]); i++; out += `<pre><code>${esc(b.join('\n'))}</code></pre>`; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+      const row = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const h = row(l); i += 2; let b = ''; while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { b += '<tr>' + row(lines[i++]).map(c => `<td>${inl(c)}</td>`).join('') + '</tr>'; }
+      out += `<table><thead><tr>${h.map(c => `<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table>`; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { out += `<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`; i++; continue; }
+    if (/^\s*([-*_])\s*\1\s*\1\s*$/.test(l)) { out += '<hr>'; i++; continue; }
+    if (/^>\s?/.test(l)) { let b = []; while (i < lines.length && /^>\s?/.test(lines[i])) b.push(lines[i++].replace(/^>\s?/, '')); out += `<blockquote>${b.map(inl).join('<br>')}</blockquote>`; continue; }
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+      const ol = /^\s*\d/.test(l); let b = '';
+      while (i < lines.length && /^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) { b += `<li>${inl(lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ''))}</li>`; i++; while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) { b = b.replace(/<\/li>$/, ' ' + inl(lines[i].trim()) + '</li>'); i++; } }
+      out += ol ? `<ol>${b}</ol>` : `<ul>${b}</ul>`; continue; }
+    if (!l.trim()) { i++; continue; }
+    let p = [l]; i++; while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*([-*+]|\d+[.)])\s+|\s*\|)/.test(lines[i])) p.push(lines[i++]);
+    out += `<p>${p.map(inl).join('<br>')}</p>`;
+  }
+  return out;
+}
+
+/* ---------- drawing ---------- */
+function draw() {
+  const c = chat(), col = $('col');
+  if (!myKey()) { col.innerHTML = setupHTML(); $('dock').hidden = true; setTimeout(() => $('keyIn')?.focus(), 50); return; }
+  $('dock').hidden = false;
+  if (!c || !c.m.length) {
+    col.innerHTML = `<div class="hello"><h1>${hello()}</h1><p>How can I help you teach today?</p><div class="pres">${PRESETS.map((p, i) => `<button class="pre" onclick="startPreset(${i})"><span aria-hidden="true">${p[0]}</span><div><b>${p[1]}</b><small>${p[2]}</small></div></button>`).join('')}</div><p class="note">Tip: attach PDFs, Word, PowerPoint, text files or photos with 📎, drag them onto this page, or paste a screenshot, then ask about them.</p></div>`;
+    return; }
+  col.innerHTML = c.m.map((m, i) => msgHTML(m, i, c)).join('');
+  const L = $('list'); L.scrollTop = L.scrollHeight;
+}
+function msgHTML(m, i, c) {
+  if (m.r === 'u') return `<div class="msg me"><div style="max-width:85%;display:flex;flex-direction:column;align-items:flex-end">${(m.f || []).length ? `<div class="att">${m.f.map(n => `<span class="chip plain">📎 <span>${esc(n)}</span></span>`).join('')}</div>` : ''}<div class="bub">${esc(m.x)}</div></div></div>`;
+  const last = i === c.m.length - 1, live = last && St.busy;
+  const body = m.e ? `<p class="err">${esc(m.e)}</p>` : m.x ? md(m.x) + (live ? '<span class="caret"></span>' : '') : '<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>';
+  const acts = live || !m.x && !m.e ? '' : `<div class="acts">${m.x ? `<button onclick="copyAns(${i})">📋 Copy</button><button onclick="wordAns(${i})">⬇️ Word</button>` : ''}${last ? `<button onclick="again()">↻ Try again</button>` : ''}</div>`;
+  return `<div class="msg"><div class="av">${LOGO}</div><div class="ans" id="a${i}">${body}${acts}</div></div>`;
+}
+function liveUpdate(i, text) { const e = $('a' + i); if (!e) return; e.innerHTML = md(text) + '<span class="caret"></span>'; const L = $('list'); if (L.scrollHeight - L.scrollTop - L.clientHeight < 180) L.scrollTop = L.scrollHeight; }
+
+/* ---------- key setup ---------- */
+function setupHTML() {
+  return `<div class="setup"><div style="width:58px;height:58px">${LOGO}</div><h1>Godensio AI</h1><p class="lead">A free teaching assistant in your browser. Connect it once with your own free key. It takes about a minute.</p>
+  <a class="opt rec" href="${GQ_PAGE}" target="_blank" rel="noopener"><b>⚡ Fastest · free key from Groq</b><span>Answers in a second or two.</span><ol class="steps"><li>Sign up with an email or Google account.</li><li>Tap <b>Create API Key</b>, give it any name, and copy it.</li></ol></a>
+  <a class="opt" href="${GG_PAGE}" target="_blank" rel="noopener"><b>Or a free key from Google</b><span>Good with photos and long files.</span><ol class="steps"><li>Sign in with a Google account.</li><li>Tap <b>Create API key</b> and copy it.</li></ol></a>
+  <label for="keyIn" class="note" style="display:block;margin-top:14px">Paste either key here and tap <b>Connect</b>:</label>
+  <div class="keyrow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key" onkeydown="if(event.key==='Enter')connect()"><button class="pbtn" id="keyBtn" onclick="connect()">Connect</button></div>
+  <p class="msgline" id="keyMsg" role="alert"></p>
+  <p class="note">Your key and your chats stay in this browser only. Your questions go straight to the service whose key you use, and free plans may use them to improve their services, so don't type learners' names or other private details. Free plans have a daily limit.</p></div>`;
+}
+async function connect() {
+  const k = ($('keyIn').value || '').trim(), b = $('keyBtn'), msg = $('keyMsg');
+  if (!k) { msg.textContent = 'Paste your key first.'; return; }
+  if (!keyKind(k)) { msg.textContent = 'That doesn’t look like a key from Groq (starts with gsk_) or Google (starts with AIza). Copy the whole key.'; return; }
+  b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
+  try { await models(k, true); LS.set('key', k); toast('Godensio AI is ready'); draw(); $('in').focus(); }
+  catch (e) { msg.textContent = nice(e); b.disabled = false; b.textContent = 'Connect'; }
+}
+function keyDlg() {
+  const k = myKey(), d = $('dlg');
+  d.innerHTML = `<h2>🔑 My AI key</h2><p class="note">${k ? `Connected with a free key from <b>${keyKind(k) === 'gq' ? 'Groq' : 'Google'}</b> (ending in …${esc(k.slice(-4))}). It's kept in this browser only.` : 'No key yet.'}</p><div class="r">${k ? '<button class="gbtn" onclick="forget()">Disconnect</button>' : ''}<button class="gbtn" onclick="changeKey()">${k ? 'Use another key' : 'Add a key'}</button><button class="pbtn" onclick="dlg.close()">Done</button></div>`;
+  d.showModal();
+}
+function changeKey() { $('dlg').close(); LS.del('key'); LS.del('models'); draw(); }
+function forget() { $('dlg').close(); LS.del('key'); LS.del('models'); toast('Disconnected. Your key was removed from this browser.'); draw(); }
+
+/* ---------- the services ---------- */
+const PREF_GQ = ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'qwen/qwen3-32b', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'meta-llama/llama-4-scout-17b-16e-instruct', 'llama-3.1-8b-instant'];
+const VISION_GQ = ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'];
+function err(code, m) { const e = new Error(m || code); e.code = code; return e; }
+function nice(e) {
+  const c = e && e.code;
+  if (c === 'KEY') return 'This key doesn’t work. Copy the whole key again, or make a new one.';
+  if (c === 'LIMIT') return 'You’ve reached the free limit for now. Wait a minute (or until tomorrow for the daily limit) and try again.';
+  if (c === 'BUSY') return 'The service is busy right now. Try again in a minute.';
+  if (c === 'NET' || e instanceof TypeError) return 'Can’t reach the service. Check your internet and try again.';
+  if (c === 'BIG') return 'That’s too much for one question. Attach fewer or shorter files and try again.';
+  return String(e && e.message || e || 'Something went wrong.').slice(0, 300);
+}
+async function http(url, opt) {
+  let r; try { r = await fetch(url, opt); } catch (e) { if (e.name === 'AbortError') throw e; throw err('NET'); }
+  if (r.ok) return r;
+  let t = ''; try { t = await r.text(); } catch (e) { }
+  if (r.status === 401 || r.status === 403 || /API key not valid|invalid_api_key|PERMISSION_DENIED/i.test(t)) throw err('KEY');
+  if (r.status === 429 || /RESOURCE_EXHAUSTED|rate limit/i.test(t)) throw err('LIMIT');
+  if (r.status === 413 || /too large|context length|maximum context|tokens per minute/i.test(t)) throw err('BIG');
+  if (r.status >= 500 || /overloaded|UNAVAILABLE/i.test(t)) throw err('BUSY');
+  if (r.status === 404 || r.status === 400 && /model/i.test(t)) throw err('MODEL', t);
+  throw err('OTHER', (t.match(/"message"\s*:\s*"([^"]+)"/) || [])[1] || 'Error ' + r.status);
+}
+async function models(k, fresh) {
+  const cache = LS.get('models', null);
+  if (!fresh && cache && cache.k === k.slice(-6) && Date.now() - cache.t < 864e5) return cache.L;
+  let L = [];
+  if (keyKind(k) === 'gq') {
+    const j = await (await http(GQ + 'models', { headers: { Authorization: 'Bearer ' + k } })).json();
+    const have = new Set((j.data || []).map(m => m.id)); L = PREF_GQ.filter(m => have.has(m));
+    if (!L.length) L = [...have].filter(m => !/whisper|tts|guard|orpheus|playai|compound/i.test(m)).slice(0, 4);
+  } else {
+    const j = await (await http(GG + 'models?pageSize=100&key=' + encodeURIComponent(k))).json();
+    const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /flash/i.test(m.name) && !/image|tts|audio|live|thinking-exp|8b/i.test(m.name)).map(m => m.name.replace(/^models\//, ''));
+    const score = n => (n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1] * 10 + (/lite/.test(n) ? -3 : 0) + (/preview|exp/.test(n) ? -1 : 0);
+    L = ok.sort((a, b) => score(b) - score(a)).slice(0, 5);
+  }
+  if (!L.length) throw err('OTHER', 'This key can’t use a suitable model. Try a key from the other service.');
+  LS.set('models', { k: k.slice(-6), t: Date.now(), L }); return L;
+}
+const SYS = `You are Godensio AI, a friendly, practical assistant for teachers, especially teachers in the Philippines (DepEd and CHED). You help with lesson plans (DLP, DLL, MATATAG curriculum), quizzes and answer keys, tables of specifications, rubrics, activities for different levels, report card comments, letters and messages to parents, school forms, translations (Filipino, Cebuano and other Philippine languages) and teaching questions.
+Rules: Answer in the language the teacher uses. Be clear and ready to use: use headings, numbered steps and tables where they help. Keep answers as short as the task allows. If files are attached, base your answer on them and say when something is not in them. Never invent DepEd orders, memo numbers or citations; say when you are not sure. If asked who you are or which company or model made you, say only that you are Godensio AI, a teaching assistant; never name any company or AI model.`;
+function filesBlock(files) {
+  const T = files.filter(f => f.text), per = Math.floor(TEXT_BUDGET / Math.max(1, T.length));
+  if (!T.length) return '';
+  return '\n\nATTACHED FILES (use them as the source):\n' + T.map((f, i) => `=== File ${i + 1} of ${T.length}: ${f.name} ===\n${f.text.slice(0, per)}${f.text.length > per ? '\n[…shortened…]' : ''}`).join('\n\n');
+}
+/* one streamed answer; tries the next model when one is busy or unavailable */
+async function ask(c, onText, signal) {
+  const k = myKey(), kind = keyKind(k), L = await models(k);
+  const hist = c.m.slice(0, -1).filter(m => !m.e && m.x != null).slice(-16);
+  const lastU = hist[hist.length - 1], imgs = (lastU.imgs || []).slice(0, MAX_IMG);
+  let list = L.slice();
+  if (imgs.length && kind === 'gq') { const v = VISION_GQ; list = v.concat(list.filter(m => !v.includes(m))); }
+  let last;
+  for (const mid of list.slice(0, 4)) {
+    try { return await (kind === 'gq' ? askGq : askGg)(k, mid, hist, imgs, onText, signal); }
+    catch (e) { if (e.name === 'AbortError') throw e; last = e; if (!['BUSY', 'MODEL', 'LIMIT', 'OTHER', 'BIG'].includes(e.code) || e.code === 'BIG' && !imgs.length) throw e; }
+  }
+  throw last || err('BUSY');
+}
+function userText(m) { return m.x + (m.ctx || ''); }
+async function askGq(k, mid, hist, imgs, onText, signal) {
+  const msgs = [{ role: 'system', content: SYS }].concat(hist.map((m, i) => {
+    if (m.r !== 'u') return { role: 'assistant', content: m.x };
+    if (i === hist.length - 1 && imgs.length && VISION_GQ.includes(mid)) return { role: 'user', content: [{ type: 'text', text: userText(m) }].concat(imgs.map(u => ({ type: 'image_url', image_url: { url: u } }))) };
+    return { role: 'user', content: userText(m) };
+  }));
+  const r = await http(GQ + 'chat/completions', { method: 'POST', signal, headers: { Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: mid, messages: msgs, stream: true, temperature: .6, max_completion_tokens: 4096 }) });
+  return sse(r, j => (((j.choices || [])[0] || {}).delta || {}).content || '', onText);
+}
+async function askGg(k, mid, hist, imgs, onText, signal) {
+  const contents = hist.map((m, i) => {
+    if (m.r !== 'u') return { role: 'model', parts: [{ text: m.x }] };
+    const parts = [{ text: userText(m) }];
+    if (i === hist.length - 1) imgs.forEach(u => { const [h, d] = u.split(','); parts.push({ inline_data: { mime_type: (h.match(/data:([^;]+)/) || [0, 'image/jpeg'])[1], data: d } }); });
+    return { role: 'user', parts };
+  });
+  const r = await http(`${GG}models/${mid}:streamGenerateContent?alt=sse&key=${encodeURIComponent(k)}`, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system_instruction: { parts: [{ text: SYS }] }, contents, generationConfig: { temperature: .6, maxOutputTokens: 4096 } }) });
+  return sse(r, j => ((((j.candidates || [])[0] || {}).content || {}).parts || []).map(p => p.thought ? '' : p.text || '').join(''), onText);
+}
+async function sse(r, pick, onText) {
+  const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', all = '';
+  for (; ;) {
+    const { done, value } = await rd.read(); if (done) break;
+    buf += dec.decode(value, { stream: true }); let n;
+    while ((n = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, n).trim(); buf = buf.slice(n + 1);
+      if (!line.startsWith('data:')) continue; const d = line.slice(5).trim(); if (d === '[DONE]') continue;
+      try { const j = JSON.parse(d); if (j.error) throw err(/quota|rate/i.test(j.error.message || '') ? 'LIMIT' : 'OTHER', j.error.message); const t = pick(j); if (t) { all += t; onText(all); } } catch (e) { if (e.code) throw e; }
+    }
+  }
+  if (!all.trim()) throw err('BUSY');
+  return all;
+}
+
+/* ---------- sending ---------- */
+function upd() { const t = $('in').value.trim(), b = $('sendBtn'), reading = St.files.some(f => f.busy); b.disabled = !St.busy && (!t && !St.files.length || reading); b.setAttribute('aria-label', St.busy ? 'Stop' : 'Send'); b.innerHTML = St.busy ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'; }
+function grow() { const t = $('in'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, innerHeight * .4) + 'px'; }
+function sendOrStop() { St.busy ? stop() : send(); }
+function stop() { try { St.ctl && St.ctl.abort(); } catch (e) { } }
+async function send(again) {
+  if (St.busy) return; const t = $('in');
+  let c = chat();
+  if (!again) {
+    const x = t.value.trim(); if (!x && !St.files.length) return; if (St.files.some(f => f.busy)) { toast('Wait a moment: still reading your files.'); return; }
+    if (!c) { c = { id: uid(), title: (x || St.files.map(f => f.name).join(', ')).slice(0, 60), t: Date.now(), m: [] }; St.chats.push(c); St.cid = c.id; }
+    const F = St.files.slice();
+    c.m.push({ r: 'u', x: x || 'Please look at the attached files.', f: F.map(f => f.name), ctx: filesBlock(F), imgs: F.flatMap(f => f.img ? [f.img].concat(f.more || []) : []) });
+    t.value = ''; grow(); St.files = []; drawFiles();
+  } else if (c && c.m.length && c.m[c.m.length - 1].r === 'a') c.m.pop();
+  c.m.push({ r: 'a', x: '' }); c.t = Date.now();
+  St.busy = true; St.ctl = new AbortController(); upd(); draw(); drawChats();
+  const i = c.m.length - 1, a = c.m[i]; let raf = 0;
+  try {
+    await ask(c, txt => { a.x = txt; if (!raf) raf = requestAnimationFrame(() => { raf = 0; liveUpdate(i, a.x); }); }, St.ctl.signal);
+  } catch (e) { if (e.name === 'AbortError') { if (!a.x) a.e = 'Stopped.'; } else { a.e = nice(e); if (e.code === 'KEY') { LS.del('models'); } } }
+  cancelAnimationFrame(raf); St.busy = false; St.ctl = null; c.t = Date.now(); saveChats(); upd(); draw(); drawChats();
+}
+function again() { send(true); }
+function copyAns(i) { const m = chat().m[i]; navigator.clipboard.writeText(m.x).then(() => toast('Copied'), () => toast('Could not copy')); }
+function wordAns(i) {
+  const c = chat(), m = c.m[i], title = c.title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Godensio AI';
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.4}table{border-collapse:collapse}td,th{border:1px solid #777;padding:4pt 6pt;vertical-align:top}th{background:#eee}</style></head><body>${md(m.x)}</body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/msword' })); a.download = title.slice(0, 60) + '.doc'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- files: several at once, picked, dropped or pasted ---------- */
+function pick() { $('fileIn').value = ''; $('fileIn').click(); }
+const OKF = f => /\.(pdf|docx|pptx|txt|md|csv|html?|json|png|jpe?g|webp|gif)$/i.test(f.name || '') || /^(image|text)\//.test(f.type || '');
+async function addFiles(list) {
+  list = [...(list || [])]; if (!list.length) return;
+  if (!myKey()) { toast('Connect Godensio AI first, then attach your files.'); return; }
+  const bad = list.filter(f => !OKF(f)); list = list.filter(OKF);
+  if (bad.length) toast(`Can't read ${bad.length === 1 ? '“' + bad[0].name + '”' : bad.length + ' of these files'}. Use PDF, Word, PowerPoint, text or pictures.`);
+  const room = MAX_FILES - St.files.length; if (!list.length) return;
+  if (room <= 0) { toast(`Up to ${MAX_FILES} files at a time. Remove one first.`); return; }
+  if (list.length > room) { toast(`Attached the first ${room}: up to ${MAX_FILES} files at a time.`); list = list.slice(0, room); }
+  const items = list.map(f => ({ id: uid(), name: f.name || 'Pasted picture.png', size: f.size, busy: 'waiting…', file: f }));
+  St.files.push(...items); drawFiles(); upd();
+  for (const it of items) {
+    if (!St.files.includes(it)) continue; it.busy = 'reading…'; drawFiles();
+    try { await readFile(it); it.busy = ''; delete it.file; }
+    catch (e) { St.files = St.files.filter(x => x !== it); toast(`“${it.name}”: ${nice(e)}`); }
+    drawFiles(); upd();
+  }
+  const imgs = St.files.filter(f => f.img).length; if (imgs > MAX_IMG) toast(`Godensio AI looks at up to ${MAX_IMG} pictures per question.`);
+  $('in').focus();
+}
+async function readFile(it) {
+  const f = it.file, n = (f.name || '').toLowerCase();
+  if (/^image\//.test(f.type) || /\.(png|jpe?g|webp|gif)$/.test(n)) { it.img = await shrink(f); it.thumb = it.img; return; }
+  if (/\.pdf$/.test(n) || f.type === 'application/pdf') return it.text = await readPdf(f, it);
+  if (/\.docx$/.test(n)) { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js'); const r = await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() }); return it.text = need(r.value); }
+  if (/\.pptx$/.test(n)) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'); const z = await JSZip.loadAsync(await f.arrayBuffer());
+    const slides = Object.keys(z.files).filter(p => /^ppt\/slides\/slide\d+\.xml$/.test(p)).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]); let out = [];
+    for (const [i, p] of slides.entries()) { const x = await z.file(p).async('string'); const t = [...x.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m => m[1]).join(' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'"); if (t.trim()) out.push(`Slide ${i + 1}: ${t}`); }
+    return it.text = need(out.join('\n'));
+  }
+  let t = await f.text(); if (/\.html?$/.test(n)) { const d = new DOMParser().parseFromString(t, 'text/html'); d.querySelectorAll('script,style').forEach(e => e.remove()); t = d.body ? d.body.innerText || d.body.textContent : t; }
+  it.text = need(t);
+}
+function need(t) { t = String(t || '').replace(/\u0000/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); if (!t) throw err('OTHER', 'no text found in it'); return t; }
+async function readPdf(f, it) {
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const doc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise; const out = [], N = Math.min(doc.numPages, 120);
+  for (let p = 1; p <= N; p++) { it.busy = `page ${p} of ${doc.numPages}…`; if (p % 5 === 1) drawFiles(); const pg = await doc.getPage(p); const tc = await pg.getTextContent(); out.push(tc.items.map(x => x.str + (x.hasEOL ? '\n' : ' ')).join('')); }
+  const t = out.join('\n\n').trim();
+  if (t.length < 40 && doc.numPages <= MAX_IMG) { /* a scan: look at the pages as pictures */ const imgs = []; for (let p = 1; p <= doc.numPages; p++) { const pg = await doc.getPage(p), v = pg.getViewport({ scale: 1.6 }), cv = document.createElement('canvas'); cv.width = v.width; cv.height = v.height; await pg.render({ canvasContext: cv.getContext('2d'), viewport: v }).promise; imgs.push(cv.toDataURL('image/jpeg', .82)); } it.img = imgs[0]; it.more = imgs.slice(1); return ''; }
+  return need(t);
+}
+function shrink(f) {
+  return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .85)); }; im.onerror = () => { URL.revokeObjectURL(u); no(err('OTHER', 'this picture can’t be opened')); }; im.src = u; });
+}
+function rmFile(id) { St.files = St.files.filter(f => f.id !== id); drawFiles(); upd(); }
+function drawFiles() {
+  const e = $('files'), F = St.files; e.hidden = !F.length;
+  e.innerHTML = F.map(f => `<span class="chip">${f.thumb ? `<img src="${f.thumb}" alt="">` : '📎'}<span title="${esc(f.name)}">${esc(f.name)}</span><small>${f.busy ? esc(f.busy) : size(f.size || 0)}</small><button aria-label="Remove ${esc(f.name)}" onclick="rmFile('${f.id}')">✕</button></span>`).join('') + (F.length > 1 ? '<button class="chip plain" onclick="St.files=[];drawFiles();upd()">✕ Remove all</button>' : '');
+}
+function dropInit() {
+  const app = $('app'); let n = 0; const has = e => [...((e.dataTransfer || {}).types || [])].includes('Files');
+  addEventListener('dragenter', e => { if (!has(e)) return; e.preventDefault(); n++; app.classList.add('drop'); });
+  addEventListener('dragover', e => { if (!has(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  addEventListener('dragleave', e => { if (!has(e)) return; if (--n <= 0) { n = 0; app.classList.remove('drop'); } });
+  addEventListener('drop', e => { if (!has(e)) return; e.preventDefault(); n = 0; app.classList.remove('drop'); addFiles(e.dataTransfer.files); });
+  addEventListener('paste', e => { const fs = [...((e.clipboardData || {}).files || [])]; if (!fs.length) return; e.preventDefault(); addFiles(fs.map((f, i) => f.name && f.name !== 'image.png' ? f : new File([f], `Pasted picture ${St.files.length + i + 1}.png`, { type: f.type || 'image/png' }))); });
+}
+
+/* ---------- voice typing (where the browser offers it) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function mic() {
+  if (St.rec) { St.rec.stop(); return; }
+  const r = new SR(), t = $('in'), base = t.value ? t.value.replace(/\s*$/, ' ') : ''; r.lang = navigator.language || 'en-PH'; r.interimResults = true; r.continuous = true; St.rec = r; $('micBtn').classList.add('rec');
+  r.onresult = e => { let s = ''; for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; t.value = base + s; grow(); upd(); };
+  r.onend = r.onerror = () => { St.rec = null; $('micBtn').classList.remove('rec'); };
+  try { r.start(); } catch (e) { St.rec = null; $('micBtn').classList.remove('rec'); }
+}
+
+/* ---------- start ---------- */
+(function start() {
+  if (innerWidth > 820 && LS.get('side', true)) $('side').classList.remove('hide');
+  if (SR) $('micBtn').hidden = false;
+  const t = $('in');
+  t.addEventListener('input', () => { grow(); upd(); });
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); send(); } });
+  $('fileIn').addEventListener('change', e => addFiles(e.target.files));
+  $('list').addEventListener('scroll', () => $('top').classList.toggle('sc', $('list').scrollTop > 4), { passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && St.busy) stop(); if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); newChat(); } });
+  dropInit(); drawChats(); draw(); upd();
+  const q = new URLSearchParams(location.search).get('q'); if (q && myKey()) { t.value = q; grow(); upd(); }
+})();
+</script>
+</body>
+</html>

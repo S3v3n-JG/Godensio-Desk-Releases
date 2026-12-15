@@ -1,10 +1,9 @@
 {
- "version": "2.18.30",
+ "version": "2.18.31",
  "notes": [
-  "Faster and lighter on low-end phones, tablets and computers: an idle Teacher Desk now uses almost no processor",
-  "The tasks clock and Office Desk's moving background rest when you're not using the app, saving battery",
-  "User guide: the tasks clock, the phone menu, mail merge with your class and louder alarms"
+  "Godensio AI: attach up to 10 files at once (PDF, Word, PowerPoint, text, photos, quizzes and lessons), drag files onto the panel or the AI bubble, or paste a screenshot",
+  "The tasks clock plays a few rounds and then keeps still, saving battery"
  ],
- "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.30/Teacher-Desk-Android.apk",
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.30"
+ "apk": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/teacher-2.18.31/Teacher-Desk-Android.apk",
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/teacher-2.18.31"
 }
