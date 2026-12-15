@@ -55,7 +55,7 @@ jobs:
           rm -rf "$d" "$u"
       - name: Java for the launcher signer
         if: ${{ hashFiles('parts/Godensio-Launcher-Android-unsigned.apk.part-*') != '' }}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -78,8 +78,8 @@ jobs:
           echo "e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861  $d/bt.zip" | shasum -a 1 -c -
           unzip -q -j "$d/bt.zip" android-15/lib/apksigner.jar -d "$d"
           printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
-          openssl pkcs8 -topk8 -nocrypt -in "$d/key.pem" -outform DER -out "$d/key.der"
-          java -jar "$d/apksigner.jar" sign --key "$d/key.der" --cert "$d/cert.pem" --min-sdk-version 23 \
+          node .github/scripts/pem-to-der.mjs "$d/key.pem" "$d/cert.pem" "$d/key.der" "$d/cert.der"
+          java -jar "$d/apksigner.jar" sign --key "$d/key.der" --cert "$d/cert.der" --min-sdk-version 23 \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
             --out out/Godensio-Launcher-Android.apk "$u"
           java -jar "$d/apksigner.jar" verify --min-sdk-version 23 out/Godensio-Launcher-Android.apk
