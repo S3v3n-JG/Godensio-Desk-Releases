@@ -52,6 +52,32 @@ jobs:
           (cd "$d" && npm init -y >/dev/null && npm i --silent apk_sign_ts@1.0.1)
           (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/sign-apk.mjs" "$GITHUB_WORKSPACE/$u" "$GITHUB_WORKSPACE/out/Teacher-Desk-Android.apk" key.pem cert.pem)
           rm -rf "$d" "$u"
+      - name: Sign Godensio Launcher
+        # The upload may carry Godensio-Launcher-Android-unsigned.apk. It uses the same key as Teacher Desk
+        # (TD_ANDROID_KEY / TD_ANDROID_CERT). The launcher supports Android 6, which only understands the older
+        # v1 signature, so it is signed with Google's apksigner (v1 + v2 + v3) instead of the v2-only script.
+        env:
+          KEY: ${{ secrets.TD_ANDROID_KEY }}
+          CERT: ${{ secrets.TD_ANDROID_CERT }}
+        run: |
+          set -e
+          u=out/Godensio-Launcher-Android-unsigned.apk
+          [ -f "$u" ] || exit 0
+          if [ -z "$KEY" ] || [ -z "$CERT" ]; then echo "::error::Add the TD_ANDROID_KEY and TD_ANDROID_CERT secrets to sign Godensio Launcher"; exit 1; fi
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+          signer=$(ls "$sdk"/build-tools/*/apksigner 2>/dev/null | sort | tail -1)
+          if [ -z "$signer" ]; then
+            yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" >/dev/null
+            signer="$sdk/build-tools/35.0.0/apksigner"
+          fi
+          echo "using $signer"
+          d=$(mktemp -d); printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
+          openssl pkcs8 -topk8 -nocrypt -in "$d/key.pem" -outform DER -out "$d/key.der"
+          "$signer" sign --key "$d/key.der" --cert "$d/cert.pem" --min-sdk-version 23 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out out/Godensio-Launcher-Android.apk "$u"
+          "$signer" verify --min-sdk-version 23 --verbose out/Godensio-Launcher-Android.apk | head -4
+          rm -rf "$d" "$u"
       - name: Make the offline installer
         if: ${{ hashFiles('.github/scripts/usb-bundle.sh') != '' }}
         run: |
