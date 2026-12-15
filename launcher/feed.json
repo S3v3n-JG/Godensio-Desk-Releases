@@ -1,20 +1,17 @@
 {
  "app": "Godensio Launcher",
- "version": "0.3.0",
- "date": "2026-12-15",
+ "version": "0.3.1",
+ "date": "2026-12-16",
  "notes": [
-  "Premium glass: frosted sheets, glass switches, deeper tiles with shadows and a tilt shine",
-  "Folders: hold a tile over another to group them",
-  "Tablet side panel and Android TV rows",
-  "Widget picker with previews, search for settings and contacts, gestures you choose",
-  "Icon styles, moving wallpaper, battery & storage and photo slideshow tiles",
-  "Lock start screen, glance screen (beta) and automatic lite mode"
+  "Your tile layout is back: the tablet side panel is off unless you switch it on",
+  "Start scrolls normally again",
+  "Turning the tablet rebuilds start for the new screen shape"
  ],
  "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.3.0/Godensio-Launcher-Android.apk"
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.3.1/Godensio-Launcher-Android.apk"
  },
  "sha256": {
-  "android": "b213fdf894343180c12c16fb7ceea5f77435cdcca2aa64108bbad63768e97655"
+  "android": "30c8932bc4a3e78edfc70802cea1cbbe2b840af92e7f506609cbcb5e85f309ed"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.3.0"
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.3.1"
 }
