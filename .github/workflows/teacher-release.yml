@@ -81,7 +81,7 @@ jobs:
           (cd "$d" && npm init -y >/dev/null && npm i --silent node-forge@1.3.1)
           (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" key.pem cert.pem key.der cert.der)
           java -jar "$d/apksigner.jar" sign --key "$d/key.der" --cert "$d/cert.der" --min-sdk-version 23 \
-            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
             --out out/Godensio-Launcher-Android.apk "$u"
           java -jar "$d/apksigner.jar" verify --min-sdk-version 23 out/Godensio-Launcher-Android.apk
           rm -rf "$d" "$u"
