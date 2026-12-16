@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.8.9",
+  "version": "0.9.0",
   "date": "2026-12-16",
   "notes": [
-    "Start menu on the All apps button: search, pinned apps, all apps A to Z and recommended",
-    "Daily backups of your whole layout and settings, kept for two weeks",
-    "Google TV: the remote now works in every pop-up and menu"
+    "Your background picture shows in full, vivid colour",
+    "New Picture look setting: Vivid, Natural or Soft",
+    "Start menu on the All apps button, plus daily layout backups (from 0.8.9)"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.9/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.0/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "8c0a0acf2a64aee7e2fcb6ad8e9abd8a79c4f35d7a5cd591ba624064db225f30"
+    "android": "bd37059e8c3f05a2772b1b7b18504016957af4e1c0f183b4a3390f89144aa4f5"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.9"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.0"
 }
