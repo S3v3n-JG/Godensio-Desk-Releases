@@ -1,17 +1,17 @@
 {
  "app": "Godensio Launcher",
- "version": "0.8.7",
+ "version": "0.8.8",
  "date": "2026-12-16",
  "notes": [
-  "Dock sits at the real bottom of the screen; move it to any edge or drag it anywhere",
-  "Tap a notification in the panel to open it",
-  "The full godensio wordmark on the splash"
+  "Up next shows all-day and ongoing events and looks a month ahead",
+  "Picture-in-picture: see which apps support it and switch it on",
+  "Google TV: full remote navigation; Back and Home return to the first tile"
  ],
  "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.7/Godensio-Launcher-Android.apk"
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.8/Godensio-Launcher-Android.apk"
  },
  "sha256": {
-  "android": "3103cf1d3e95ee06c208cb5210b760c747c1daa765ed0780de5208fd5c2b24dc"
+  "android": "8842a8e84f452a70fbdb89664225e5e27e651a3536da02c54e87942b59994881"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.7"
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.8"
 }
