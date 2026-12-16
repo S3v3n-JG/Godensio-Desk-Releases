@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "date": "2026-12-16",
   "notes": [
-    "Side dock stays clear of the screen corners and scrolls when it has many apps",
-    "Drag the dock toward any edge and it moves there",
-    "Vivid background pictures (from 0.9.0)"
+    "Lock screen: clear all notifications with one tap",
+    "Swipe a lock-screen notification sideways to clear it",
+    "Side dock fixes (from 0.9.1)"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.1/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.2/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "db8e649009df7146718e7c437e83f2de052878e0b2371bb794cdef2bcca91c98"
+    "android": "4ac14d802a04db448734fe8343f8678b1a6a36e11eae584601fcb7f8157503a4"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.1"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.2"
 }
