@@ -1,18 +1,18 @@
 {
  "app": "Godensio Launcher",
- "version": "0.6.0",
+ "version": "0.7.2",
  "date": "2026-12-16",
  "notes": [
-  "Notifications panel: clock, Up next, your notifications and what's playing",
-  "Dock: your favourite apps at the bottom of Start",
-  "Lock button always at the top of Start",
-  "Your tiles keep their places beside the panel"
+  "Theme store: 11 themes from your Godensio apps",
+  "Themes restyle tiles, the panel, the dock and pop-ups; your layout stays put",
+  "A faint Godensio logo watermark in the background",
+  "Settings › About with the Godensio credit"
  ],
  "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.6.0/Godensio-Launcher-Android.apk"
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.7.2/Godensio-Launcher-Android.apk"
  },
  "sha256": {
-  "android": "6bb39052910c072d03eaf689008bdc2aa58faefa7d929934da905f73ac99bcd5"
+  "android": "a28fe4ed66f19f7097086817f4d58a3d6f0c9c33976fd582d434a8f40b241827"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.6.0"
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.7.2"
 }
