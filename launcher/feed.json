@@ -1,18 +1,17 @@
 {
  "app": "Godensio Launcher",
- "version": "0.8.4",
+ "version": "0.8.7",
  "date": "2026-12-16",
  "notes": [
-  "Background picture: your own picture behind Start, with the Godensio logo on top",
-  "Notifications panel shows everything in your status bar",
-  "Branding: opening splash, Godensio mark on Start and the lock glance",
-  "Dock: drag to add and arrange, style, size, position, recent apps and folders"
+  "Dock sits at the real bottom of the screen; move it to any edge or drag it anywhere",
+  "Tap a notification in the panel to open it",
+  "The full godensio wordmark on the splash"
  ],
  "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.4/Godensio-Launcher-Android.apk"
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.7/Godensio-Launcher-Android.apk"
  },
  "sha256": {
-  "android": "b8af7379f9377baf79c33a2b1c4768132bc7c36b4e905a7d2beaf5af38a1e692"
+  "android": "3103cf1d3e95ee06c208cb5210b760c747c1daa765ed0780de5208fd5c2b24dc"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.4"
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.7"
 }
