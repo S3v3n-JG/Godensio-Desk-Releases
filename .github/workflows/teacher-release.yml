@@ -38,20 +38,49 @@ jobs:
             rm "$z"; ditto -c -k --keepParent "$app" "$z"
             echo "signed $z"
           done
+      - name: Java for the Teacher Desk signer
+        if: ${{ hashFiles('parts/Teacher-Desk-Android-unsigned.apk.part-*') != '' }}
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Sign the Android app
         # The upload may carry Teacher-Desk-Android-unsigned.apk: it is signed here with the key kept in the
         # TD_ANDROID_KEY / TD_ANDROID_CERT secrets (never in the repo), so builds made anywhere stay updatable.
+        # Signed like the apps teachers already have (v1 + v2 + v3, Google's apksigner, checked against its SHA-1).
+        # The secrets may be PEM, PEM with "\n" written out, or base64 (see pem-to-der.mjs).
+        # SAFETY: the signed app must carry the same certificate as every earlier Teacher Desk release, or Android
+        # refuses to update it and teachers would have to uninstall (and lose data). Any other certificate stops the release.
         env:
           KEY: ${{ secrets.TD_ANDROID_KEY }}
           CERT: ${{ secrets.TD_ANDROID_CERT }}
+          TD_CERT_SHA256: 9acae325357b2b94f44e483adff12fa9700dbc5a3f926b69754f0d8569fa1716
         run: |
           set -e
+          trap 'echo "::error::Teacher Desk Android signing failed at: $BASH_COMMAND"' ERR
           u=out/Teacher-Desk-Android-unsigned.apk
           [ -f "$u" ] || exit 0
           if [ -z "$KEY" ] || [ -z "$CERT" ]; then echo "::error::Add the TD_ANDROID_KEY and TD_ANDROID_CERT secrets to sign the Android app"; exit 1; fi
-          d=$(mktemp -d); printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
-          (cd "$d" && npm init -y >/dev/null && npm i --silent apk_sign_ts@1.0.1)
-          (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/sign-apk.mjs" "$GITHUB_WORKSPACE/$u" "$GITHUB_WORKSPACE/out/Teacher-Desk-Android.apk" key.pem cert.pem)
+          d=$(mktemp -d)
+          curl -fsSL -o "$d/bt.zip" https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip
+          echo "e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861  $d/bt.zip" | shasum -a 1 -c -
+          unzip -q -j "$d/bt.zip" android-15/lib/apksigner.jar -d "$d"
+          printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
+          (cd "$d" && npm init -y >/dev/null && npm i --silent node-forge@1.3.1)
+          if ! (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" key.pem cert.pem key.der cert.der); then
+            echo "Trying the two secrets the other way round (safe: the certificate is checked below)"
+            (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" cert.pem key.pem key.der cert.der) && echo "::warning::TD_ANDROID_KEY and TD_ANDROID_CERT look swapped; signed with them the other way round"
+          fi
+          got=$(openssl x509 -inform DER -in "$d/cert.der" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$got" != "$TD_CERT_SHA256" ]; then
+            echo "::error::TD_ANDROID_CERT is not the Teacher Desk certificate (SHA-256 $got, expected $TD_CERT_SHA256). Stopped so teachers' apps keep updating."
+            rm -rf "$d"; exit 1
+          fi
+          java -jar "$d/apksigner.jar" sign --key "$d/key.der" --cert "$d/cert.der" --min-sdk-version 24 \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
+            --out out/Teacher-Desk-Android.apk "$u"
+          java -jar "$d/apksigner.jar" verify --min-sdk-version 24 --print-certs out/Teacher-Desk-Android.apk | tee "$d/v.txt"
+          grep -qi "SHA-256 digest: $TD_CERT_SHA256" "$d/v.txt" || { echo "::error::Signed app does not carry the Teacher Desk certificate"; rm -f out/Teacher-Desk-Android.apk; rm -rf "$d"; exit 1; }
           rm -rf "$d" "$u"
       - name: Java for the launcher signer
         if: ${{ hashFiles('parts/Godensio-Launcher-Android-unsigned.apk.part-*') != '' }}
