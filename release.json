@@ -1,0 +1,33 @@
+{
+ "tag": "1.4.0",
+ "title": "Godensio Desk 1.4.0",
+ "version": "1.4.0",
+ "offline": false,
+ "notes": "# Godensio Desk 1.4.0\n\nThe main menu footer shows **Version 1.4.0**. This version goes through every desk, not just the main menu: how hard each one works while you use it, and whether every piece of text can be read.\n\n## Performance, desk by desk\nMeasured on a 2\u00d7 (Retina) screen, as work per second while the desk is in use (lower is better):\n\n| Desk, doing what | 1.3.2 | 1.4.0 |\n|---|---|---|\n| Song Mastering, **Edit step, playing 4 stems** | 641 ms | about 300 ms |\n| Song Mastering, Edit step: click on the timeline \u2192 screen answers | up to 158 ms | about 45 ms |\n| Studio, playing | 184 ms | 104 ms |\n| Video Editing, sitting idle | 248 ms | 24 ms |\n| Office, sitting idle | constant repainting | none |\n\nWhat changed:\n- **Song Mastering \u2192 Edit:** while a song plays, the tracks are drawn once and only a red playhead line moves over them. Before, every waveform of every track was redrawn 60 times a second, one pixel column at a time. That's what heated the Mac and made clicks slow. The numbers and meters update 15 times a second instead of 60.\n- **Song Mastering, all steps:** the old music-reactive glow re-styled the whole page 32 times a second while music played. It's gone (the receiver look has no glow), and the meters still follow the music.\n- **Video Editing:** while playing, the timeline redraws 4 times a second and the playhead line moves every frame. Idle, it no longer redraws 60 times a second.\n- **Studio:** the playhead moves without re-laying out the page, and the clock text updates 15 times a second. Idle, Studio checks 4 times a second instead of 60, and it lets go of the sound card 20 seconds after the last sound.\n- **Every desk:** nothing shimmers, spins or turns on its own. Every drawing loop runs at full speed only while something plays, records, renders or exports, or while you're working in it.\n\n## Readable everywhere\nI checked every screen and tab of every desk for text with too little contrast against what's behind it: 27 places, all fixed except the red record dot and the sample company name in Invoices (your own invoice colour). Among them:\n- **The value bubbles on every slider** (for example 0.0 dB on Lead vocal, \u22123 dB on Space): dark walnut with cream text.\n- The shortcut cards (keyboard keys were dark on dark).\n- The labels and trial note in the walnut side menus.\n- Studio's editor panel and tabs: its stage is now dark walnut glass with cream text throughout.\n- Email avatars and times, status pills in Notes and Release, question numbers in Forms, Office's folder names.\n- Amber used as text is a shade darker, so it reads on aluminium.\n\n## The old neon colours are gone from the editors\nThe colours drawn by the desks themselves (track and clip colours, the signal chain's step dots, loop regions, playheads, Studio's sections and labels) used the old neon palette. They now use the receiver's earthy tones: amber, teal, rust, olive, plum, steel blue. The playheads are the red needle.\n\n## Song Mastering Desk change log\n- Look: slider bubbles readable, sliders and chain dots in receiver colours, red playhead in Edit.\n- Performance: the Edit step draws the tracks once while playing, and the whole-page glow is gone.\n- **The sound is unchanged:** no change to any processing, the chain, loudness targets or exports.\n\n## Tested\n- All automatic tests passed.\n- Every desk scanned on every screen for unreadable text and leftover neon colours.\n- Song Mastering Edit, Video Editing and Studio measured while playing, before and after.\n",
+ "assets": [
+  {
+   "name": "Godensio-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "50f8905d273e9a181982da8aa13d6bb0be5ad239e74de0391a42dd078bcb2930"
+  },
+  {
+   "name": "Godensio-Desk-macOS-Intel.zip",
+   "sha256": "95c702a567c13f1e578e670ca2a998b36c1ee8b5da6a1201b699d0f1913714b5"
+  },
+  {
+   "name": "Godensio-Desk-Windows.zip",
+   "sha256": "26d46366e86e7c693ee6b1affe06f377ba1a65e55fb6959218aded684bca3a92"
+  },
+  {
+   "name": "Godensio-Desk-Android.apk",
+   "sha256": "2b4a7b4fafe6594ca867be524e27158e917959143b2e0fdb33eb417e0af10304"
+  },
+  {
+   "name": "Godensio-Desk-Web.zip",
+   "sha256": "8fa012a67e29fa150eb0c6453fb2b0f0325a0460ca7a1eb56133167ccb9df22f"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "sha256": "bf383186077d8049e6cde0cfae70959589442b5c4aa3d03d59298ec21a09a299"
+  }
+ ]
+}
