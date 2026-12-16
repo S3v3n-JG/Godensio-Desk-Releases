@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "date": "2026-12-17",
   "notes": [
-    "Your Godensio logo becomes an audio visualizer while music plays",
-    "It fades back to the normal watermark when the music stops",
-    "Battery, lock screen, focus modes and search improvements (from 0.9.3)"
+    "New music visualizer in five styles: Aurora, Equalizer, Pulse, Halo and Wave",
+    "It follows the song that's actually playing",
+    "Choose the style, colours, strength and glow in Settings"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.4/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.5/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "d7838be4d80a060ada65302113b112afe9851537034b17c9392f70d262d092ff"
+    "android": "b9a1555d335e9871118c50efcf15d65c00385201f311ecf90a3678ea55d33817"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.4"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.5"
 }
