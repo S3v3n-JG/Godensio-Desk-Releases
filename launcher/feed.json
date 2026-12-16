@@ -1,20 +1,17 @@
 {
  "app": "Godensio Launcher",
- "version": "0.4.0",
+ "version": "0.5.1",
  "date": "2026-12-16",
  "notes": [
-  "Edit mode: long-press empty space, then tap Done when finished",
-  "Start pages: add pages and swipe between them",
-  "Restore previous layout from Settings › Home",
-  "Weather tile with the next three days on the back",
-  "Godensio icon set for your apps",
-  "Crash reports and faster start-up"
+  "New look: brushed aluminium with an amber dial, like the Godensio landing page",
+  "Your old liquid-glass look is in Settings › Personalize › Look",
+  "Permissions: one screen with everything Godensio uses and an Allow all button"
  ],
  "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.4.0/Godensio-Launcher-Android.apk"
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.5.1/Godensio-Launcher-Android.apk"
  },
  "sha256": {
-  "android": "80f9bb1f657d762fc883e20f0b01ee8f3ca5812f491a56e91605b35b075900c2"
+  "android": "75ae1c1cc044eef614244fda65ff0b6dcdbb9e485b4f91f459a867646f1eaf62"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.4.0"
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.5.1"
 }
