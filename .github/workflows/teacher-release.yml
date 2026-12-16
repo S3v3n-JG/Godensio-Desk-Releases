@@ -67,9 +67,15 @@ jobs:
           unzip -q -j "$d/bt.zip" android-15/lib/apksigner.jar -d "$d"
           printf '%s\n' "$KEY" > "$d/key.pem"; printf '%s\n' "$CERT" > "$d/cert.pem"
           (cd "$d" && npm init -y >/dev/null && npm i --silent node-forge@1.3.1)
-          if ! (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" key.pem cert.pem key.der cert.der); then
-            echo "Trying the two secrets the other way round (safe: the certificate is checked below)"
-            (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" cert.pem key.pem key.der cert.der) && echo "::warning::TD_ANDROID_KEY and TD_ANDROID_CERT look swapped; signed with them the other way round"
+          # The certificate is public (it is inside every released app), so the repo's copy is used when the
+          # TD_ANDROID_CERT secret doesn't hold a readable certificate. The private key comes from TD_ANDROID_KEY,
+          # or from TD_ANDROID_CERT if the key was pasted there. A key that doesn't belong to the certificate fails
+          # apksigner verify below, so nothing wrongly signed can ship.
+          pub="$GITHUB_WORKSPACE/.github/td-android-cert.pem"
+          if (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" key.pem cert.pem key.der cert.der); then :
+          elif (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" key.pem "$pub" key.der cert.der); then echo "::warning::TD_ANDROID_CERT is not a certificate; used the published Teacher Desk certificate"
+          elif (cd "$d" && node "$GITHUB_WORKSPACE/.github/scripts/pem-to-der.mjs" cert.pem "$pub" key.der cert.der); then echo "::warning::The signing key was found in TD_ANDROID_CERT (TD_ANDROID_KEY is not a complete key); used it with the published Teacher Desk certificate"
+          else echo "::error::No complete signing key in TD_ANDROID_KEY or TD_ANDROID_CERT"; rm -rf "$d"; exit 1
           fi
           got=$(openssl x509 -inform DER -in "$d/cert.der" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f')
           if [ "$got" != "$TD_CERT_SHA256" ]; then
@@ -78,8 +84,9 @@ jobs:
           fi
           java -jar "$d/apksigner.jar" sign --key "$d/key.der" --cert "$d/cert.der" --min-sdk-version 24 \
             --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false \
-            --out out/Teacher-Desk-Android.apk "$u"
-          java -jar "$d/apksigner.jar" verify --min-sdk-version 24 --print-certs out/Teacher-Desk-Android.apk | tee "$d/v.txt"
+            --out out/Teacher-Desk-Android.apk "$u" || { echo "::error::The signing key does not belong to the Teacher Desk certificate"; rm -f out/Teacher-Desk-Android.apk; rm -rf "$d"; exit 1; }
+          java -jar "$d/apksigner.jar" verify --min-sdk-version 24 --print-certs out/Teacher-Desk-Android.apk > "$d/v.txt" || { echo "::error::The signed app did not verify"; rm -f out/Teacher-Desk-Android.apk; rm -rf "$d"; exit 1; }
+          grep "SHA-256" "$d/v.txt"
           grep -qi "SHA-256 digest: $TD_CERT_SHA256" "$d/v.txt" || { echo "::error::Signed app does not carry the Teacher Desk certificate"; rm -f out/Teacher-Desk-Android.apk; rm -rf "$d"; exit 1; }
           rm -rf "$d" "$u"
       - name: Java for the launcher signer
