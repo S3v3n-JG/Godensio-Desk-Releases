@@ -1,17 +1,20 @@
 {
  "app": "Godensio Launcher",
- "version": "0.3.1",
+ "version": "0.4.0",
  "date": "2026-12-16",
  "notes": [
-  "Your tile layout is back: the tablet side panel is off unless you switch it on",
-  "Start scrolls normally again",
-  "Turning the tablet rebuilds start for the new screen shape"
+  "Edit mode: long-press empty space, then tap Done when finished",
+  "Start pages: add pages and swipe between them",
+  "Restore previous layout from Settings › Home",
+  "Weather tile with the next three days on the back",
+  "Godensio icon set for your apps",
+  "Crash reports and faster start-up"
  ],
  "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.3.1/Godensio-Launcher-Android.apk"
+  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.4.0/Godensio-Launcher-Android.apk"
  },
  "sha256": {
-  "android": "30c8932bc4a3e78edfc70802cea1cbbe2b840af92e7f506609cbcb5e85f309ed"
+  "android": "80f9bb1f657d762fc883e20f0b01ee8f3ca5812f491a56e91605b35b075900c2"
  },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.3.1"
+ "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.4.0"
 }
