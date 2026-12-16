@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "date": "2026-12-17",
   "notes": [
-    "Better battery life: effects pause when Start is hidden or the battery is low",
-    "Lock screen music controls and grouped notifications",
-    "Focus modes, smarter search, app quick actions, a home-screen widget, and fixed blank icons"
+    "Your Godensio logo becomes an audio visualizer while music plays",
+    "It fades back to the normal watermark when the music stops",
+    "Battery, lock screen, focus modes and search improvements (from 0.9.3)"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.3/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.4/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "01c1a1fd98e6c1ba45286aa5cd98443b300b76b232eb89571c6115076afe3f33"
+    "android": "d7838be4d80a060ada65302113b112afe9851537034b17c9392f70d262d092ff"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.3"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.4"
 }
