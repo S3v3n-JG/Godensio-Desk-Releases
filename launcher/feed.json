@@ -1,17 +1,17 @@
 {
- "app": "Godensio Launcher",
- "version": "0.8.8",
- "date": "2026-12-16",
- "notes": [
-  "Up next shows all-day and ongoing events and looks a month ahead",
-  "Picture-in-picture: see which apps support it and switch it on",
-  "Google TV: full remote navigation; Back and Home return to the first tile"
- ],
- "downloads": {
-  "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.8/Godensio-Launcher-Android.apk"
- },
- "sha256": {
-  "android": "8842a8e84f452a70fbdb89664225e5e27e651a3536da02c54e87942b59994881"
- },
- "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.8"
+  "app": "Godensio Launcher",
+  "version": "0.8.9",
+  "date": "2026-12-16",
+  "notes": [
+    "Start menu on the All apps button: search, pinned apps, all apps A to Z and recommended",
+    "Daily backups of your whole layout and settings, kept for two weeks",
+    "Google TV: the remote now works in every pop-up and menu"
+  ],
+  "downloads": {
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.8.9/Godensio-Launcher-Android.apk"
+  },
+  "sha256": {
+    "android": "8c0a0acf2a64aee7e2fcb6ad8e9abd8a79c4f35d7a5cd591ba624064db225f30"
+  },
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.8.9"
 }
