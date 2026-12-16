@@ -1,17 +1,16 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "date": "2026-12-17",
   "notes": [
-    "New music visualizer in five styles: Aurora, Equalizer, Pulse, Halo and Wave",
-    "It follows the song that's actually playing",
-    "Choose the style, colours, strength and glow in Settings"
+    "The music visualizer now also plays on the glance screen",
+    "Five visualizer styles that follow your music (from 0.9.5)"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.5/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.6/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "b9a1555d335e9871118c50efcf15d65c00385201f311ecf90a3678ea55d33817"
+    "android": "36ad0c55698c06d1d79e2b6afe0a17536a8ce17d6466636ea23af181b94202bf"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.5"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.6"
 }
