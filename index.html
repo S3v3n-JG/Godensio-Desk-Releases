@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Godensio: apps for music, video, office work and teaching</title>
-<meta name="description" content="Every Godensio app in one place: Godensio Desk (Office, Studio, Song Mastering and Video Editing), Teacher Desk, Godensio AI, Mix Desk and Godensio Launcher. Open them in your browser or download them for Mac, Windows and Android.">
+<meta name="description" content="Every Godensio app in one place: Godensio Desk (Office, Studio, Song Mastering and Video Editing), Teacher Desk, Godensio AI, Mix Desk, Godensio Launcher and Godensio OS. Open them in your browser or download them for Mac, Windows and Android.">
 <meta name="theme-color" content="#d9d5cc">
 <meta property="og:title" content="Godensio apps">
 <meta property="og:description" content="Apps for making music, editing video, running an office and teaching a class.">
@@ -146,6 +146,7 @@ section.list > p { margin: 0 0 26px; color: var(--ink-2); max-width: 40em; }
 .app .links a { font-size: 14px; font-weight: 700; text-decoration: none; padding: 7px 12px; border-radius: 10px; background: rgba(43,38,32,.08); }
 .app .links a:hover { background: rgba(43,38,32,.15); }
 .app .links a.open { background: var(--ink); color: var(--cream); }
+.app .links .soon { font-size: 14px; font-weight: 700; padding: 7px 12px; border-radius: 10px; background: rgba(240,165,58,.22); }
 
 footer { padding: 50px 0 60px; color: var(--ink-2); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; border-top: 1px solid rgba(43,38,32,.15); padding-top: 22px; }
@@ -222,7 +223,7 @@ footer a { font-weight: 600; }
 
   <section class="wrap list" id="apps">
     <h2>All apps</h2>
-    <p>Five apps, each on its own. Godensio Desk brings the music, video and office desks together in one app; Teacher Desk, Godensio AI, Mix Desk and Godensio Launcher stand alone.</p>
+    <p>Six products, each on its own. Godensio Desk brings the music, video and office desks together in one app; Teacher Desk, Godensio AI, Mix Desk and Godensio Launcher stand alone; Godensio OS puts them all on one computer.</p>
     <div class="apps" id="appList"></div>
   </section>
 </main>
@@ -258,7 +259,11 @@ footer a { font-weight: 600; }
     launcher: { name: 'Godensio Launcher', feed: './launcher/feed.json', version: '0.9.6', icon: 'launcher', of: 'Free, for Android phones, tablets and TVs',
       text: 'A new home screen for Android 6 and newer: Metro-style live tiles in liquid glass, widgets from any app, tiles you can drag anywhere and lock in place, and your own wallpaper, tile style and colours. Updates itself. Free.',
       dl: { android: R + 'launcher-0.9.6/Godensio-Launcher-Android.apk' },
-      note: 'Open the APK and allow your browser or Files app to install apps, then press Home and choose Godensio. On Android 13 and newer, live tiles need one extra step: App info › ⋮ › Allow restricted settings.' }
+      note: 'Open the APK and allow your browser or Files app to install apps, then press Home and choose Godensio. On Android 13 and newer, live tiles need one extra step: App info › ⋮ › Allow restricted settings.' },
+    os: { name: 'Godensio OS', feed: './os/feed.json', icon: 'os', of: 'Free, for PCs and laptops', soon: 'First release coming soon',
+      text: 'A complete operating system for PCs and laptops, built on Debian, in the Godensio receiver look: Metro live tiles, Live Activities, every Godensio desk preinstalled, Android and Windows apps, and updates that install themselves so you never reinstall. Adapts to tablets, phones and TVs. Free.',
+      dl: {},
+      note: 'Write the .iso file to a USB stick, start your computer from it, and try Godensio before you install. Your profile stays on your computer; no online account is needed.' }
   };
   /* stations on the dial: each desk or app. "min" hides a desk until the published Godensio Desk includes it. */
   const ST = [
@@ -272,10 +277,11 @@ footer a { font-weight: 600; }
     { id: 'teacher', app: 'teacher', name: 'Teacher Desk', line: 'For teachers and professors', text: '' },
     { id: 'ai', app: 'ai', name: 'Godensio AI', line: 'Your teaching assistant', text: '' },
     { id: 'mix', app: 'mix', name: 'Mix Desk', line: 'Automatic DJ mixes', text: '' },
-    { id: 'launcher', app: 'launcher', name: 'Godensio Launcher', line: 'A new home screen for Android', text: '' }
+    { id: 'launcher', app: 'launcher', name: 'Godensio Launcher', line: 'A new home screen for Android', text: '' },
+    { id: 'os', app: 'os', name: 'Godensio OS', line: 'An operating system for PCs and laptops', text: '' }
   ];
   const INSIDE = { desk: ['Office Desk', 'Studio Desk', 'Song Mastering Desk', 'Video Editing Desk', 'Notes & Tasks', 'Invoices & Quotes', 'Forms', 'Release Desk', 'Thumbnail Desk'] };
-  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], 'android-test': ['Android', 'Test version (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], offline: ['Offline installer', 'For computers without internet'] };
+  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], 'android-test': ['Android', 'Test version (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], iso: ['PC or laptop', 'Installer image (.iso)'], 'iso-arm': ['ARM computer', 'Installer image (.iso)'], offline: ['Offline installer', 'For computers without internet'] };
   const OS = /Android/i.test(navigator.userAgent) ? 'android' : /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : /Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent) ? 'mac' : '';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
@@ -284,11 +290,12 @@ footer a { font-weight: 600; }
 
   /* ---------- icons: the Godensio G, its needle changed for each app ---------- */
   function icon(kind) {
-    const bg = { desk: '#14161b', teacher: '#1d3557', mix: '#3a1d2e', launcher: '#1c1a46', ai: '#2a1a0c' }[kind];
+    const bg = { desk: '#14161b', teacher: '#1d3557', mix: '#3a1d2e', launcher: '#1c1a46', ai: '#2a1a0c', os: '#2e1f55' }[kind];
     const tip = kind === 'teacher' ? '<g transform="translate(32 32)"><rect x="0" y="-3.6" width="19" height="7.2" rx="1.4" fill="#f0a53a"/><rect x="0" y="-3.6" width="3.5" height="7.2" fill="#e23b21"/><path d="M19 -3.6 L24.5 0 L19 3.6Z" fill="#f3e9d2"/></g>'
       : kind === 'mix' ? '<circle cx="46" cy="32" r="8.5" fill="#f0a53a"/><circle cx="46" cy="32" r="5.5" fill="none" stroke="#3a1d2e" stroke-width="1"/><circle cx="46" cy="32" r="1.6" fill="#3a1d2e"/><line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/>'
       : kind === 'ai' ? '<line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><path d="M47 25.2l1.9 4.9 4.9 1.9-4.9 1.9-1.9 4.9-1.9-4.9-4.9-1.9 4.9-1.9z" fill="#f0a53a"/>'
       : kind === 'launcher' ? '<line x1="32" y1="32" x2="36.5" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(37.6 25.6)"><rect width="5.8" height="5.8" rx="1.3" fill="#f0a53a"/><rect x="7" width="5.8" height="5.8" rx="1.3" fill="#ebe6db" fill-opacity=".3" stroke="#ebe6db" stroke-opacity=".8" stroke-width=".6"/><rect y="7" width="5.8" height="5.8" rx="1.3" fill="#ebe6db" fill-opacity=".3" stroke="#ebe6db" stroke-opacity=".8" stroke-width=".6"/><rect x="7" y="7" width="5.8" height="5.8" rx="1.3" fill="#f0a53a"/></g>'
+      : kind === 'os' ? '<line x1="32" y1="32" x2="38" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><rect x="39.5" y="24.5" width="17" height="12" rx="2" fill="#f0a53a"/><rect x="41.5" y="26.5" width="6" height="3.6" rx=".8" fill="#2e1f55"/><rect x="48.5" y="26.5" width="6" height="3.6" rx=".8" fill="#2e1f55"/><rect x="41.5" y="31" width="13" height="3.6" rx=".8" fill="#2e1f55"/><path d="M44 39.5h8" stroke="#f0a53a" stroke-width="2" stroke-linecap="round"/>'
       : '<line x1="32" y1="32" x2="54.5" y2="32" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/>';
     return `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="${bg}"/><path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="#ebe6db" stroke-width="5.5" stroke-linecap="round"/><g stroke="#f0a53a" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/><line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g>${tip}<circle cx="32" cy="32" r="4.2" fill="#ebe6db"/></svg>`;
   }
@@ -299,6 +306,7 @@ footer a { font-weight: 600; }
     if (a.open) out.push(`<a class="b main" href="${a.open}">Open ${esc(a.name)}<small>In your browser, nothing to install</small></a>`);
     for (const [k, u] of Object.entries(a.dl || {})) { const l = LABEL[k]; if (!l || !u) continue; const yours = OS && (k.startsWith(OS) && k !== 'win' || (OS === 'win' && k === (a.dl['win-setup'] ? 'win-setup' : 'win'))); out.push(`<a class="b${yours ? ' yours' : ''}" href="${esc(u)}">${l[0]}<small>${l[1]}</small>${yours ? '<small class="mine">Matches this device</small>' : ''}</a>`); }
     if (a.guide) out.push(`<a class="b" href="${a.guide}">User guide<small>PDF, step by step</small></a>`);
+    if (a.soon && !Object.keys(a.dl || {}).length) out.push(`<span class="b">${esc(a.soon)}<small>Free when it ships</small></span>`);
     return out.join('');
   }
   const relPage = a => { const u = Object.values(a.dl || {})[0]; return u ? u.replace('/releases/download/', '/releases/tag/').replace(/\/[^/]+$/, '') : ''; };
@@ -358,9 +366,9 @@ footer a { font-weight: 600; }
 
   /* ---------- all apps list ---------- */
   function list() {
-    document.getElementById('appList').innerHTML = ['desk', 'teacher', 'mix', 'launcher'].map(k => { const a = APPS[k];
-      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : ''].filter(Boolean).join('');
-      return `<article class="app">${icon(a.icon)}<h3>${esc(a.name)}</h3><span class="v">${a.version ? 'Version ' + esc(a.version) : 'Always the newest version'}</span><p>${esc(a.text)}</p><div class="links">${links}</div></article>`; }).join('');
+    document.getElementById('appList').innerHTML = ['desk', 'teacher', 'mix', 'launcher', 'os'].map(k => { const a = APPS[k];
+      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : '', a.soon && !Object.keys(a.dl || {}).length ? `<span class="soon">${esc(a.soon)}</span>` : ''].filter(Boolean).join('');
+      return `<article class="app">${icon(a.icon)}<h3>${esc(a.name)}</h3><span class="v">${a.version ? 'Version ' + esc(a.version) : a.soon ? 'Not released yet' : 'Always the newest version'}</span><p>${esc(a.text)}</p><div class="links">${links}</div></article>`; }).join('');
   }
 
   /* ---------- start: logo draws, the needle sweeps the band and locks on the first station ---------- */
@@ -371,7 +379,7 @@ footer a { font-weight: 600; }
   });
 
   /* newest versions and download links from the update feeds */
-  for (const k of ['desk', 'teacher', 'launcher']) fetch(APPS[k].feed, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+  for (const k of ['desk', 'teacher', 'launcher', 'os']) fetch(APPS[k].feed, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.version) return; const a = APPS[k]; a.version = j.version; if (j.downloads) a.dl = Object.assign({}, a.dl, j.downloads); if (k === 'teacher') delete a.dl.win;   // Teacher Desk on Windows: the installer (.exe) only
     const id = stations[cur] && stations[cur].id; buildDial(); list(); if (cur < 0) return;   // still sweeping on load: it lands by itself
     const i = Math.max(0, stations.findIndex(s => s.id === id)); cur = -1; scale.scrollLeft = center(i); lock(i);
