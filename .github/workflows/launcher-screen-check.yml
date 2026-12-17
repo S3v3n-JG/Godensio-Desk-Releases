@@ -7,6 +7,9 @@ on:
   push:
     branches: ['check/**']
 
+permissions:
+  contents: write
+
 jobs:
   screens:
     runs-on: ubuntu-latest
@@ -39,3 +42,12 @@ jobs:
         with:
           name: screens-${{ matrix.name }}
           path: shots/
+      - name: Save pictures to the results branch
+        if: always()
+        run: |
+          B="results/${GITHUB_REF_NAME#check/}-${{ matrix.name }}"
+          cd shots && git init -q && git checkout -q -b "$B"
+          git -c user.name=Godensio -c user.email=noreply@godensio.local add -A
+          git -c user.name=Godensio -c user.email=noreply@godensio.local commit -qm "Screen check ${{ matrix.name }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
+          cat */report.txt >> "$GITHUB_STEP_SUMMARY" || true

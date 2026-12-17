@@ -1,32 +1,37 @@
 #!/bin/bash
 # Installs the test build, opens each screen, saves a picture of it, and notes any crash.
 set -u
-DEV=$1; OUT=shots; mkdir -p $OUT
+DEV=$1; OUT=shots/$DEV; mkdir -p $OUT
 P=com.godensio.launcher
-adb install -r -g check/Godensio-test-build.apk || { echo "install failed" > $OUT/FAILED.txt; exit 1; }
-adb shell pm grant $P android.permission.READ_CALENDAR 2>/dev/null
-adb shell cmd package set-home-activity $P/.MainActivity 2>/dev/null
+M=$P/.MainActivity
+REPORT=$OUT/report.txt
+adb install -r -g check/Godensio-test-build.apk || { echo "install failed" > $REPORT; exit 1; }
+adb shell cmd package set-home-activity $M 2>/dev/null
 adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
 adb logcat -c
-shot() { sleep 3; adb exec-out screencap -p > "$OUT/$1.png"; }
+shot() { sleep 3; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1 ($(stat -c%s "$OUT/$1.png") bytes)" >> $REPORT; }
 key() { adb shell input keyevent "$1"; sleep 1; }
-open() { adb shell am start -W -n "$P/$1" > /dev/null; shot "$2"; key BACK; }
+open() { adb shell am start -W -n $M --es godensio.open "$1" ${2:-} > /dev/null; shot "$3"; key BACK; }
+home() { adb shell am start -W -n $M > /dev/null; sleep 2; }
 
-adb shell am start -W -n $P/.MainActivity > /dev/null; sleep 6; shot 01-start-first-run
-key BACK; key HOME; shot 02-start
+home; sleep 4; shot 01-first-run
+# the welcome steps: back out of them so Start shows
+for i in 1 2 3 4 5 6; do key BACK; done
+home; shot 02-start
 if [ "$DEV" = tv ]; then
-  key DPAD_RIGHT; shot 03-tv-focus-right; key DPAD_DOWN; shot 04-tv-focus-down; key DPAD_CENTER; shot 05-tv-select; key HOME
+  key DPAD_RIGHT; shot 03-tv-focus-right; key DPAD_DOWN; shot 04-tv-focus-down; key DPAD_CENTER; shot 05-tv-select; home
 fi
-open .SettingsActivity 10-settings
-open .ThemeStoreActivity 11-theme-store
-open .PermissionsActivity 12-permissions
-open ".DrawerActivity --ez search false" 13-app-list
-# every theme on Start (touch screens only; the TV run covers the remote)
-if [ "$DEV" != tv ]; then
-  for t in "Godensio" "Liquid glass" "Neon City" "Metro" "Aero" "Calm" "Classroom" "Pro Dark" "XP" "Playful" "Godensio AI"; do
-    adb shell am start -W -n $P/.ThemeStoreActivity > /dev/null; sleep 2
-    python3 check/tap.py "$t" && { key HOME; shot "20-theme-${t// /-}"; }
-  done
-fi
+open settings "" 10-settings
+open themes "" 11-theme-store
+open permissions "" 12-permissions
+open apps "" 13-app-list
+open menu "" 14-start-menu
+for t in godensio glass neon metro aero calm classroom pro xp playful ai; do
+  adb shell am start -W -n $M --es godensio.open themes --es theme $t > /dev/null; sleep 2; key BACK
+  home; shot "20-theme-$t"
+done
 adb logcat -d -b crash > $OUT/crashes.txt
-[ -s $OUT/crashes.txt ] && echo "CRASHES FOUND" || echo "no crashes"
+if [ -s $OUT/crashes.txt ]; then echo "CRASHES FOUND" | tee -a $REPORT; head -40 $OUT/crashes.txt >> $REPORT; else echo "no crashes" | tee -a $REPORT; fi
+# small JPEGs so the pictures can be read back from the results branch
+for f in $OUT/*.png; do convert "$f" -resize 540x -quality 60 "${f%.png}.jpg" && rm "$f"; done
