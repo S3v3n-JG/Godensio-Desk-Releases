@@ -34,4 +34,5 @@ done
 adb logcat -d -b crash > $OUT/crashes.txt
 if [ -s $OUT/crashes.txt ]; then echo "CRASHES FOUND" | tee -a $REPORT; head -40 $OUT/crashes.txt >> $REPORT; else echo "no crashes" | tee -a $REPORT; fi
 # small JPEGs so the pictures can be read back from the results branch
-for f in $OUT/*.png; do convert "$f" -resize 540x -quality 60 "${f%.png}.jpg" && rm "$f"; done
+if command -v convert > /dev/null; then for f in $OUT/*.png; do convert "$f" -resize 540x -quality 60 "${f%.png}.jpg" && rm "$f"; done; fi
+exit 0
