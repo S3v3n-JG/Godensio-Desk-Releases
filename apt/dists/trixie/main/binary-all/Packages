@@ -13,3 +13,18 @@ SHA256: 905557a07039134fb0de7ef680bf337f3aae0423e09734d14eddb1ab16b392d6
 SHA512: eea5048db9f5d44e1433947017d1ef1de1d22cda56f2c35eb47cfc8660b7cd072f821468d427c98bd40da8531e8dddaffb509159f2e4517d857b7a3f08af923f
 Description: Godensio OS look, Start, Live Activities, icons and system settings
 
+Package: godensio-desktop
+Architecture: all
+Version: 1.0.1
+Priority: optional
+Section: x11
+Maintainer: Godensio <godensio@users.noreply.github.com>
+Depends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa
+Filename: pool/main/godensio-desktop_1.0.1_all.deb
+Size: 19624
+MD5sum: 0fce852bd653e45f0836193f22eab64f
+SHA1: 2ef57eed37a98cd6f9a41bc6bf675708a1dbcd69
+SHA256: 99655f008bf49426146f37513355147de8ae48768b1788a7b99facc3487451cc
+SHA512: ff506d33e8e151649eb3b2cc3b22bf3b0adab05a809a1fea159505853db0f0997ac9d292ece2dadddb02a6dc1a50868192578e3d00c181d361ce6f4907155666
+Description: Godensio OS look, Start, Live Activities, icons and system settings
+
