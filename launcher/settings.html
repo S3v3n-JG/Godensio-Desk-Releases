@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godensio settings</title>
+<style>
+:root {
+  --alu: #e3e0d8; --alu-2: #c9c5bb; --ink: #2b2620; --ink-2: #6b6357;
+  --glass: #1d150d; --amber: #f0a53a; --cream: #f3e9d2; --needle: #e23b21;
+  --f: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 400 16px/1.5 var(--f);
+  background: linear-gradient(180deg, #ebe8e1 0%, var(--alu) 40%, #d6d2c9 100%); min-height: 100vh; }
+:focus-visible { outline: 3px solid var(--needle); outline-offset: 3px; border-radius: 6px; }
+header { display: flex; align-items: center; gap: 14px; padding: 22px clamp(18px, 4vw, 48px); }
+header svg { width: 40px; height: 40px; }
+header h1 { font-size: 22px; margin: 0; letter-spacing: .02em; }
+header a { margin-left: auto; color: var(--ink-2); text-decoration: none; font-size: 15px; }
+main { max-width: 980px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px) 80px; }
+.lede { color: var(--ink-2); max-width: 40em; margin: 0 0 22px; }
+.plate { background: linear-gradient(180deg, #f1efe9, #dcd8cf); border: 1px solid #bdb8ad; border-radius: 18px;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(43,38,32,.45); padding: 20px 22px; margin: 0 0 18px; }
+.plate h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(43,38,32,.08); }
+.row:first-of-type { border-top: 0; }
+.row label { flex: 1 1 200px; font-weight: 600; }
+.row small { display: block; font-weight: 400; color: var(--ink-2); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: 600 14px var(--f); padding: 8px 14px; border-radius: 999px; border: 1px solid #b9b4a9; cursor: pointer;
+  background: linear-gradient(180deg, #faf9f6, #e2ded5); color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--glass); color: var(--cream); border-color: var(--glass); }
+.switch { width: 52px; height: 30px; border-radius: 999px; border: 1px solid #b9b4a9; background: #d9d5cc; position: relative; cursor: pointer; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .2s; }
+.switch[aria-checked="true"] { background: var(--amber); border-color: #c98a2c; }
+.switch[aria-checked="true"]::after { left: 25px; }
+.big { font: 700 16px var(--f); padding: 12px 20px; border-radius: 12px; border: 0; cursor: pointer; background: var(--glass); color: var(--cream); }
+.ghost { font: 600 15px var(--f); padding: 11px 18px; border-radius: 12px; border: 1px solid #b9b4a9; cursor: pointer; background: #f6f4ef; color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#status { color: var(--ink-2); font-size: 15px; }
+.tiles { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.tiles li { display: flex; align-items: center; gap: 10px; background: #f8f6f1; border: 1px solid #d0cbc0; border-radius: 12px; padding: 8px 10px; }
+.tiles li span { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tiles li em { font-style: normal; color: var(--ink-2); font-size: 13px; }
+.tiles button { font: 600 13px var(--f); border: 1px solid #c4bfb4; background: #fff; border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+.steps { margin: 6px 0 0; padding-left: 20px; color: var(--ink-2); }
+footer { text-align: center; color: var(--ink-2); font-size: 13px; padding: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1d150d"/><path d="M45 14 A23 23 0 1 0 55 32" fill="none" stroke="#f0a53a" stroke-width="5.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4.2" fill="#f3e9d2"/><rect x="37.6" y="25.6" width="5.8" height="5.8" rx="1.3" fill="#f0a53a"/><rect x="44.6" y="32.6" width="5.8" height="5.8" rx="1.3" fill="#f0a53a"/><rect x="44.6" y="25.6" width="5.8" height="5.8" rx="1.3" fill="#f3e9d2" opacity=".7"/><rect x="37.6" y="32.6" width="5.8" height="5.8" rx="1.3" fill="#f3e9d2" opacity=".7"/></svg>
+  <h1>Godensio settings</h1>
+  <a href="../index.html">Back to Godensio</a>
+</header>
+<main>
+  <p class="lede">Set up Godensio from your computer. Open a backup from your phone, tablet or TV to change its tiles too, or just pick settings. Then save the file and open it on your device.</p>
+
+  <section class="plate" aria-labelledby="h-file">
+    <h2 id="h-file">Start</h2>
+    <div class="actions" style="margin-top:10px">
+      <button class="big" id="open">Open a backup file</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <span id="status">No file open: you'll be saving settings only, and your tiles stay as they are.</span>
+    </div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-look">
+    <h2 id="h-look">Look</h2>
+    <div class="row"><label>Theme</label><div class="seg" data-key="theme" data-type="s"
+      data-opts="godensio:Godensio,glass:Liquid glass,neon:Neon City,metro:Metro,aero:Aero,calm:Calm,classroom:Classroom,pro:Pro Dark,xp:XP,playful:Playful,ai:Godensio AI"></div></div>
+    <div class="row"><label>Battery <small>When moving effects pause</small></label><div class="seg" data-key="powerMode" data-type="i" data-opts="0:Follow phone,1:Always save,2:Full effects"></div></div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-viz">
+    <h2 id="h-viz">Music visualizer</h2>
+    <div class="row"><label>Logo moves with your music</label><button class="switch" role="switch" data-key="musicMark" data-def="true"></button></div>
+    <div class="row"><label>Style</label><div class="seg" data-key="vizStyle" data-type="i" data-opts="0:Aurora,1:Equalizer,2:Pulse,3:Halo,4:Wave"></div></div>
+    <div class="row"><label>Colours</label><div class="seg" data-key="vizColour" data-type="i" data-opts="0:Aurora,4:Song cover,1:Theme,2:My picture,3:White"></div></div>
+    <div class="row"><label>Strength</label><div class="seg" data-key="vizStrength" data-type="i" data-opts="0:Subtle,1:Normal,2:Bold" data-defv="1"></div></div>
+    <div class="row"><label>Glow</label><button class="switch" role="switch" data-key="vizGlow" data-def="true"></button></div>
+    <div class="row"><label>Follow the real sound</label><button class="switch" role="switch" data-key="musicReal" data-def="true"></button></div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-dock">
+    <h2 id="h-dock">Dock</h2>
+    <div class="row"><label>Show the dock</label><button class="switch" role="switch" data-key="dock_on" data-def="true"></button></div>
+    <div class="row"><label>Style</label><div class="seg" data-key="dock_style" data-type="i" data-opts="0:Frosted,1:Solid,2:Hidden"></div></div>
+    <div class="row"><label>Where</label><div class="seg" data-key="dock_pos" data-type="i" data-opts="0:Bottom,1:Left,2:Right,3:Top"></div></div>
+    <div class="row"><label>Names under icons</label><button class="switch" role="switch" data-key="dock_labels" data-def="false"></button></div>
+    <div class="row"><label>Recent apps in the dock</label><button class="switch" role="switch" data-key="dock_recent" data-def="false"></button></div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-start">
+    <h2 id="h-start">Start and gestures</h2>
+    <div class="row"><label>All apps button opens the start menu</label><button class="switch" role="switch" data-key="startMenu" data-def="true"></button></div>
+    <div class="row"><label>App list grouped by type</label><button class="switch" role="switch" data-key="drawerGroups" data-def="false"></button></div>
+    <div class="row"><label>Focus switches by the clock <small>Night 22:00–7:00, Work weekdays 9:00–17:00</small></label><button class="switch" role="switch" data-key="focusAuto" data-def="false"></button></div>
+    <div class="row"><label>Quiet notifications at Night</label><button class="switch" role="switch" data-key="nightQuiet" data-def="true"></button></div>
+    <div id="gestures"></div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-tiles" id="tilesPlate" hidden>
+    <h2 id="h-tiles">Tiles</h2>
+    <p class="lede" style="margin:6px 0 0">Change the order, rename or remove tiles. New tiles are added on the device.</p>
+    <ul class="tiles" id="tiles"></ul>
+  </section>
+
+  <section class="plate" aria-labelledby="h-save">
+    <h2 id="h-save">Save and use it</h2>
+    <div class="actions" style="margin-top:10px">
+      <button class="big" id="save">Save file</button>
+      <button class="ghost" id="reset">Clear changes</button>
+    </div>
+    <ol class="steps">
+      <li>Save the file, then get it onto your device (Google Drive, a USB cable, or a messaging app).</li>
+      <li>On the device, open Godensio Settings and choose <b>Restore layout</b>.</li>
+      <li>Pick the file. Tiles fit themselves to that screen.</li>
+    </ol>
+  </section>
+</main>
+<footer>Godensio</footer>
+<script>
+(function () {
+  var doc = null;      // the opened backup, or null
+  var prefs = {};      // key -> {b|i|s: value}
+  var GEST = [["down", "Swipe down", 2], ["up", "Swipe up", 0], ["left", "Swipe left", 0], ["right", "Swipe right", 8], ["double", "Double-tap", 8]];
+  var ACTIONS = ["App list", "Search", "Notifications", "Start menu", "Quick settings", "Lock screen", "Focus", "Settings", "Nothing"];
+
+  var g = document.getElementById("gestures");
+  GEST.forEach(function (x) {
+    var r = document.createElement("div"); r.className = "row";
+    var opts = ACTIONS.map(function (a, i) { return i + ":" + a; }).join(",");
+    r.innerHTML = '<label>' + x[1] + '</label><div class="seg" data-key="ga_' + x[0] + '" data-type="i" data-defv="' + x[2] + '" data-opts="' + opts + '"></div>';
+    g.appendChild(r);
+  });
+
+  function get(key, type, def) { var p = prefs[key]; return p ? p[type] : def; }
+  function set(key, type, val) { var o = {}; o[type] = val; prefs[key] = o; render(); }
+
+  function render() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var key = seg.dataset.key, type = seg.dataset.type;
+      var def = seg.dataset.defv !== undefined ? seg.dataset.defv : (type === "s" ? "godensio" : "0");
+      var cur = String(get(key, type, type === "i" ? Number(def) : def));
+      if (!seg.children.length) {
+        seg.setAttribute("role", "group");
+        seg.dataset.opts.split(",").forEach(function (o) {
+          var p = o.split(":"), b = document.createElement("button");
+          b.type = "button"; b.textContent = p[1]; b.dataset.v = p[0];
+          b.onclick = function () { set(key, type, type === "i" ? Number(p[0]) : p[0]); };
+          seg.appendChild(b);
+        });
+      }
+      Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === cur)); });
+    });
+    document.querySelectorAll(".switch").forEach(function (sw) {
+      var on = get(sw.dataset.key, "b", sw.dataset.def === "true");
+      sw.setAttribute("aria-checked", String(!!on));
+      sw.setAttribute("aria-label", sw.parentNode.querySelector("label").textContent);
+      sw.onclick = function () { set(sw.dataset.key, "b", !on); };
+    });
+    renderTiles();
+  }
+
+  function tileName(t) {
+    if (t.name) return t.name;
+    var kinds = { clock: "Clock", weather: "Weather", device: "Battery & storage", music: "Now playing", widget: "Widget", folder: "Folder" };
+    if (kinds[t.type]) return kinds[t.type];
+    var p = (t.pkg || "app").split("."); return p[p.length - 1].replace(/^\w/, function (c) { return c.toUpperCase(); });
+  }
+
+  function renderTiles() {
+    var plate = document.getElementById("tilesPlate"), ul = document.getElementById("tiles");
+    if (!doc || !doc.tiles) { plate.hidden = true; return; }
+    plate.hidden = false; ul.innerHTML = "";
+    doc.tiles.forEach(function (t, i) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span></span><em>' + (t.cw || 2) + '×' + (t.rh || 2) + '</em>';
+      li.querySelector("span").textContent = tileName(t);
+      [["↑", "Move up", function () { if (i > 0) { var x = doc.tiles[i - 1]; doc.tiles[i - 1] = t; doc.tiles[i] = x; clearPos(); render(); } }],
+       ["↓", "Move down", function () { if (i < doc.tiles.length - 1) { var x = doc.tiles[i + 1]; doc.tiles[i + 1] = t; doc.tiles[i] = x; clearPos(); render(); } }],
+       ["Rename", "Rename", function () { var n = prompt("Tile name", tileName(t)); if (n !== null) { t.name = n.trim(); render(); } }],
+       ["Remove", "Remove", function () { doc.tiles.splice(i, 1); render(); }]].forEach(function (a) {
+        var b = document.createElement("button"); b.textContent = a[0]; b.setAttribute("aria-label", a[1] + " " + tileName(t)); b.onclick = a[2]; li.appendChild(b);
+      });
+      ul.appendChild(li);
+    });
+  }
+  function clearPos() { doc.tiles.forEach(function (t) { delete t.col; delete t.row; }); } // let the device place them in the new order
+
+  var input = document.getElementById("file");
+  document.getElementById("open").onclick = function () { input.click(); };
+  input.onchange = function () {
+    var f = input.files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      try {
+        var o = JSON.parse(txt);
+        if (o.app !== "godensio-launcher") throw new Error("not a Godensio file");
+        doc = o; prefs = o.prefs || {};
+        document.getElementById("status").textContent = "Opened " + f.name + " (" + (o.device || "device") + ", " + (o.tiles ? o.tiles.length : 0) + " tiles).";
+        render();
+      } catch (e) { document.getElementById("status").textContent = "That file isn't a Godensio backup."; }
+    });
+  };
+
+  document.getElementById("save").onclick = function () {
+    var out = doc ? JSON.parse(JSON.stringify(doc)) : { app: "godensio-launcher", version: 2, settingsOnly: true };
+    out.prefs = prefs;
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = doc ? "Godensio layout.json" : "Godensio settings.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    document.getElementById("status").textContent = "Saved. Now open it on your device with Restore layout in Godensio Settings.";
+  };
+  document.getElementById("reset").onclick = function () {
+    prefs = doc && doc.prefs ? JSON.parse(JSON.stringify(doc.prefs)) : {}; render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

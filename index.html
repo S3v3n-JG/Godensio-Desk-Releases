@@ -256,9 +256,10 @@ footer a { font-weight: 600; }
       text: 'A DJ console that mixes your YouTube Music and Apple Music playlists automatically, or your own music files with beat-matching, filters, echo and recording. Free.',
       dl: { 'android-test': R + 'mixdesk-apk/Godensio-Mix-Desk-test.apk' },
       note: 'Paste a YouTube Music playlist link or load your own songs. Apple Music needs your own subscription. The Android app is a test version: when Android asks, allow your browser or Files app to install apps.' },
-    launcher: { name: 'Godensio Launcher', feed: './launcher/feed.json', version: '0.9.6', icon: 'launcher', of: 'Free, for Android phones, tablets and TVs',
+    launcher: { name: 'Godensio Launcher', feed: './launcher/feed.json', version: '0.9.7', icon: 'launcher', of: 'Free, for Android phones, tablets and TVs',
       text: 'A new home screen for Android 6 and newer: Metro-style live tiles in liquid glass, widgets from any app, tiles you can drag anywhere and lock in place, and your own wallpaper, tile style and colours. Updates itself. Free.',
-      dl: { android: R + 'launcher-0.9.6/Godensio-Launcher-Android.apk' },
+      dl: { android: R + 'launcher-0.9.7/Godensio-Launcher-Android.apk' },
+      settings: './launcher/settings.html',
       note: 'Open the APK and allow your browser or Files app to install apps, then press Home and choose Godensio. On Android 13 and newer, live tiles need one extra step: App info › ⋮ › Allow restricted settings.' },
     os: { name: 'Godensio OS', feed: './os/feed.json', icon: 'os', of: 'Free, for PCs and laptops', soon: 'First release coming soon',
       text: 'A complete operating system for PCs and laptops, built on Debian, in the Godensio receiver look: Metro live tiles, Live Activities, every Godensio desk preinstalled, Android and Windows apps, and updates that install themselves so you never reinstall. Adapts to tablets, phones and TVs. Free.',
@@ -306,6 +307,7 @@ footer a { font-weight: 600; }
     if (a.open) out.push(`<a class="b main" href="${a.open}">Open ${esc(a.name)}<small>In your browser, nothing to install</small></a>`);
     for (const [k, u] of Object.entries(a.dl || {})) { const l = LABEL[k]; if (!l || !u) continue; const yours = OS && (k.startsWith(OS) && k !== 'win' || (OS === 'win' && k === (a.dl['win-setup'] ? 'win-setup' : 'win'))); out.push(`<a class="b${yours ? ' yours' : ''}" href="${esc(u)}">${l[0]}<small>${l[1]}</small>${yours ? '<small class="mine">Matches this device</small>' : ''}</a>`); }
     if (a.guide) out.push(`<a class="b" href="${a.guide}">User guide<small>PDF, step by step</small></a>`);
+    if (a.settings) out.push(`<a class="b" href="${a.settings}">Settings page<small>Set it up from your computer</small></a>`);
     if (a.soon && !Object.keys(a.dl || {}).length) out.push(`<span class="b">${esc(a.soon)}<small>Free when it ships</small></span>`);
     return out.join('');
   }
@@ -367,7 +369,7 @@ footer a { font-weight: 600; }
   /* ---------- all apps list ---------- */
   function list() {
     document.getElementById('appList').innerHTML = ['desk', 'teacher', 'mix', 'launcher', 'os'].map(k => { const a = APPS[k];
-      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : '', a.soon && !Object.keys(a.dl || {}).length ? `<span class="soon">${esc(a.soon)}</span>` : ''].filter(Boolean).join('');
+      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : '', a.settings ? `<a href="${a.settings}">Settings page</a>` : '', a.soon && !Object.keys(a.dl || {}).length ? `<span class="soon">${esc(a.soon)}</span>` : ''].filter(Boolean).join('');
       return `<article class="app">${icon(a.icon)}<h3>${esc(a.name)}</h3><span class="v">${a.version ? 'Version ' + esc(a.version) : a.soon ? 'Not released yet' : 'Always the newest version'}</span><p>${esc(a.text)}</p><div class="links">${links}</div></article>`; }).join('');
   }
 

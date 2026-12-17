@@ -1,16 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.6",
+  "version": "0.9.7",
   "date": "2026-12-17",
   "notes": [
-    "The music visualizer now also plays on the glance screen",
-    "Five visualizer styles that follow your music (from 0.9.5)"
+    "Now playing tile with a visualizer and a seek bar, plus song-cover colours",
+    "Gestures can do anything, reply from the lock screen, app list by type, detailed weather",
+    "Set Godensio up from your computer on the new settings page"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.6/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.7/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "36ad0c55698c06d1d79e2b6afe0a17536a8ce17d6466636ea23af181b94202bf"
+    "android": "885cd83e810f2d5e12eaa554ba4041c6810acf6fd1f8e4e0d0300d5f5bf2ab88"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.6"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.7"
 }
