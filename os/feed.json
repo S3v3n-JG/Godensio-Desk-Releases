@@ -6,7 +6,8 @@
     "Godensio OS 1.0.1 for PCs and laptops."
   ],
   "downloads": {
-    "iso": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/os-1.0.1/godensio-os-1.0.1-amd64.hybrid.iso"
+    "iso": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/os-1.0.1/godensio-os-1.0.1-amd64.hybrid.iso",
+    "iso-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/os-1.0.1/godensio-os-1.0.1-arm64.hybrid.iso"
   },
   "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/os-1.0.1"
 }
