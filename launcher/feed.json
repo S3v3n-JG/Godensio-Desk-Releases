@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "date": "2026-12-17",
   "notes": [
-    "Now playing tile with a visualizer and a seek bar, plus song-cover colours",
-    "Gestures can do anything, reply from the lock screen, app list by type, detailed weather",
-    "Set Godensio up from your computer on the new settings page"
+    "Tablet desktop mode, Live Activities and the Smart Stack tile",
+    "Make your own theme, phone as TV remote, and sync between your devices",
+    "Screen time and app limits, guest mode, the live sky wallpaper and suggested apps"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.7/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.8/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "885cd83e810f2d5e12eaa554ba4041c6810acf6fd1f8e4e0d0300d5f5bf2ab88"
+    "android": "0d1632acde12cfc8493f1dcd7705f43b0e8e293efe596ffc672ba40863cb7c7b"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.7"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.8"
 }
