@@ -1,0 +1,15 @@
+Package: godensio-desktop
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: x11
+Maintainer: Godensio <godensio@users.noreply.github.com>
+Depends: plasma-workspace, sddm, plymouth
+Filename: pool/main/godensio-desktop_1.0.0_all.deb
+Size: 19224
+MD5sum: 8c04ccc3f86d8c7ddd54fcb3661867b4
+SHA1: 501e839db7afa8fd7292aa24b5f9123202ebf9d1
+SHA256: 905557a07039134fb0de7ef680bf337f3aae0423e09734d14eddb1ab16b392d6
+SHA512: eea5048db9f5d44e1433947017d1ef1de1d22cda56f2c35eb47cfc8660b7cd072f821468d427c98bd40da8531e8dddaffb509159f2e4517d857b7a3f08af923f
+Description: Godensio OS look, Start, Live Activities, icons and system settings
+
