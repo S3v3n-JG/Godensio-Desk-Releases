@@ -261,8 +261,8 @@ footer a { font-weight: 600; }
       dl: { android: R + 'launcher-0.9.8/Godensio-Launcher-Android.apk' },
       settings: './launcher/settings.html',
       note: 'Open the APK and allow your browser or Files app to install apps, then press Home and choose Godensio. On Android 13 and newer, live tiles need one extra step: App info › ⋮ › Allow restricted settings.' },
-    os: { name: 'Godensio OS', feed: './os/feed.json', icon: 'os', of: 'Free, for PCs and laptops', soon: 'First release coming soon',
-      text: 'A complete operating system for PCs and laptops, built on Debian, in the Godensio receiver look: Metro live tiles, Live Activities, every Godensio desk preinstalled, Android and Windows apps, and updates that install themselves so you never reinstall. Adapts to tablets, phones and TVs. Free.',
+    os: { name: 'Godensio OS', feed: './os/feed.json', icon: 'os', of: 'Free, for Intel/AMD PCs and ARM computers', soon: 'First release coming soon', pending: { 'iso-arm': 'ARM (64-bit) version' },
+      text: 'A complete operating system for PCs and laptops, built on Debian, in two versions: Intel/AMD 64-bit and ARM 64-bit (Apple-chip Macs in a virtual machine, ARM laptops). It uses the Godensio receiver look: Metro live tiles, Live Activities, every Godensio desk preinstalled, Android and Windows apps, and updates that install themselves so you never reinstall. Adapts to tablets, phones and TVs. Free.',
       dl: {},
       note: 'Write the .iso file to a USB stick, start your computer from it, and try Godensio before you install. Your profile stays on your computer; no online account is needed.' }
   };
@@ -282,7 +282,7 @@ footer a { font-weight: 600; }
     { id: 'os', app: 'os', name: 'Godensio OS', line: 'An operating system for PCs and laptops', text: '' }
   ];
   const INSIDE = { desk: ['Office Desk', 'Studio Desk', 'Song Mastering Desk', 'Video Editing Desk', 'Notes & Tasks', 'Invoices & Quotes', 'Forms', 'Release Desk', 'Thumbnail Desk'] };
-  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], 'android-test': ['Android', 'Test version (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], iso: ['PC or laptop', 'Installer image (.iso)'], 'iso-arm': ['ARM computer', 'Installer image (.iso)'], offline: ['Offline installer', 'For computers without internet'] };
+  const LABEL = { 'mac-arm': ['Mac', 'Apple silicon (M1 and newer)'], 'mac-intel': ['Mac', 'Intel'], 'win-setup': ['Windows', 'Installer (.exe)'], win: ['Windows', 'Zip, no install'], android: ['Android', 'Phones and tablets (.apk)'], 'android-test': ['Android', 'Test version (.apk)'], web: ['Any computer', 'Runs in Chrome or Edge (.zip)'], iso: ['Intel / AMD PC (64-bit)', 'Most PCs and laptops, new or older (.iso)'], 'iso-arm': ['ARM (64-bit)', 'Apple-chip Macs in a virtual machine, ARM laptops (.iso)'], offline: ['Offline installer', 'For computers without internet'] };
   const OS = /Android/i.test(navigator.userAgent) ? 'android' : /Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : /Mac/i.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent) ? 'mac' : '';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
@@ -305,10 +305,11 @@ footer a { font-weight: 600; }
   function buttons(a) {
     const out = [];
     if (a.open) out.push(`<a class="b main" href="${a.open}">Open ${esc(a.name)}<small>In your browser, nothing to install</small></a>`);
-    for (const [k, u] of Object.entries(a.dl || {})) { const l = LABEL[k]; if (!l || !u) continue; const yours = OS && (k.startsWith(OS) && k !== 'win' || (OS === 'win' && k === (a.dl['win-setup'] ? 'win-setup' : 'win'))); out.push(`<a class="b${yours ? ' yours' : ''}" href="${esc(u)}">${l[0]}<small>${l[1]}</small>${yours ? '<small class="mine">Matches this device</small>' : ''}</a>`); }
+    for (const [k, u] of Object.entries(a.dl || {})) { const l = LABEL[k]; if (!l || !u) continue; const yours = OS && (k.startsWith(OS) && k !== 'win' || (OS === 'win' && k === (a.dl['win-setup'] ? 'win-setup' : 'win')) || (OS === 'win' && k === 'iso') || (OS === 'mac' && k === 'iso-arm')); out.push(`<a class="b${yours ? ' yours' : ''}" href="${esc(u)}">${l[0]}<small>${l[1]}</small>${yours ? '<small class="mine">Matches this device</small>' : ''}</a>`); }
     if (a.guide) out.push(`<a class="b" href="${a.guide}">User guide<small>PDF, step by step</small></a>`);
     if (a.settings) out.push(`<a class="b" href="${a.settings}">Settings page<small>Set it up from your computer</small></a>`);
     if (a.soon && !Object.keys(a.dl || {}).length) out.push(`<span class="b">${esc(a.soon)}<small>Free when it ships</small></span>`);
+    for (const [k, n] of Object.entries(a.pending || {})) if (Object.keys(a.dl || {}).length && !(a.dl || {})[k]) out.push(`<span class="b">${esc(n)}<small>Coming in the next release</small></span>`);
     return out.join('');
   }
   const relPage = a => { const u = Object.values(a.dl || {})[0]; return u ? u.replace('/releases/download/', '/releases/tag/').replace(/\/[^/]+$/, '') : ''; };
@@ -369,7 +370,7 @@ footer a { font-weight: 600; }
   /* ---------- all apps list ---------- */
   function list() {
     document.getElementById('appList').innerHTML = ['desk', 'teacher', 'mix', 'launcher', 'os'].map(k => { const a = APPS[k];
-      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), a.guide ? `<a href="${a.guide}">User guide</a>` : '', a.settings ? `<a href="${a.settings}">Settings page</a>` : '', a.soon && !Object.keys(a.dl || {}).length ? `<span class="soon">${esc(a.soon)}</span>` : ''].filter(Boolean).join('');
+      const links = [a.open ? `<a class="open" href="${a.open}">Open in browser</a>` : '', ...Object.entries(a.dl || {}).filter(([d]) => LABEL[d]).map(([d, u]) => `<a href="${esc(u)}">${LABEL[d][0]}${d === 'mac-arm' ? ' (Apple silicon)' : d === 'mac-intel' ? ' (Intel)' : d === 'win-setup' ? ' installer' : d === 'win' && a.dl['win-setup'] ? ' zip' : d === 'android-test' ? ' (test)' : ''}</a>`), ...Object.entries(a.pending || {}).filter(([d]) => Object.keys(a.dl || {}).length && !a.dl[d]).map(([, n]) => `<span class="soon">${esc(n)}: next release</span>`), a.guide ? `<a href="${a.guide}">User guide</a>` : '', a.settings ? `<a href="${a.settings}">Settings page</a>` : '', a.soon && !Object.keys(a.dl || {}).length ? `<span class="soon">${esc(a.soon)}</span>` : ''].filter(Boolean).join('');
       return `<article class="app">${icon(a.icon)}<h3>${esc(a.name)}</h3><span class="v">${a.version ? 'Version ' + esc(a.version) : a.soon ? 'Not released yet' : 'Always the newest version'}</span><p>${esc(a.text)}</p><div class="links">${links}</div></article>`; }).join('');
   }
 
