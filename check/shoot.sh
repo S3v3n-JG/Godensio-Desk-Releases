@@ -27,6 +27,14 @@ open themes "" 11-theme-store
 open permissions "" 12-permissions
 open apps "" 13-app-list
 open menu "" 14-start-menu
+open maker "" 15-theme-maker
+open devices "" 16-devices
+adb shell am start -W -n $M --es godensio.open sky --ez on true > /dev/null; sleep 3; home; shot 17-live-sky
+adb shell am start -W -n $M --es godensio.open sky --ez on false > /dev/null; sleep 2
+if [ "$DEV" = tablet ]; then
+  adb shell am start -W -n $M --es godensio.open desktop --ez on true > /dev/null; sleep 3; home; shot 18-desktop
+  adb shell am start -W -n $M --es godensio.open desktop --ez on false > /dev/null; sleep 2
+fi
 for t in godensio glass neon metro aero calm classroom pro xp playful ai; do
   adb shell am start -W -n $M --es godensio.open themes --es theme $t > /dev/null; sleep 2; key BACK
   home; shot "20-theme-$t"
