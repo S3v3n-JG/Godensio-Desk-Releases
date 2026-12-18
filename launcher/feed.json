@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.8",
-  "date": "2026-12-17",
+  "version": "0.9.9",
+  "date": "2026-12-18",
   "notes": [
-    "Tablet desktop mode, Live Activities and the Smart Stack tile",
-    "Make your own theme, phone as TV remote, and sync between your devices",
-    "Screen time and app limits, guest mode, the live sky wallpaper and suggested apps"
+    "A smarter island: food delivery and ride tracking, alarms, Live Updates from any app",
+    "Music glow and seek bar in the island, message and charging pop-ups, and a setting to move it",
+    "Glance notifications now open when tapped"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.8/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.9/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "0d1632acde12cfc8493f1dcd7705f43b0e8e293efe596ffc672ba40863cb7c7b"
+    "android": "9195f1eb935cd5fa88b84e0e44726f5b505c8096842bae6d35bbbbe5e8c70b3a"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.8"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.9"
 }
