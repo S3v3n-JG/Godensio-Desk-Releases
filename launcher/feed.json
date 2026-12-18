@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.10",
+  "version": "0.9.11",
   "date": "2026-12-18",
   "notes": [
-    "No more \"displaying over other apps\" warning popping up",
-    "The island now sits in the same spot on Start, Glance and every app",
-    "The island over apps is drawn by the Godensio helper"
+    "The island opens and closes faster and smoother, with a quick spring",
+    "Tap anywhere outside the open island to shrink it back",
+    "Works the same on Start, Glance and over other apps"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.10/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.11/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "11c62e99f1b3d1e3d4aa15f6a8ad5001d1a2bfd404f534d8165b2e682a714c42"
+    "android": "61ef263b210f02fa30e3cd6e7f43a4478be843e090b3f5daa18bc2ba6d7d2ad5"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.10"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.11"
 }
