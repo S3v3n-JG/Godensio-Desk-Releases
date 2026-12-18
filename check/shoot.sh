@@ -28,7 +28,7 @@ open permissions "" 12-permissions
 open apps "" 13-app-list
 open menu "" 14-start-menu
 # the island, with a pretend food delivery sent the way any app can
-adb shell am broadcast -a com.godensio.island.UPDATE -n $P/.IslandApi --es id test1 --es kind delivery --es title "Jollibee" --es text "Your rider is on the way" --es value "12 min" --ei stage 2 > /dev/null
+adb shell "am broadcast -a com.godensio.island.UPDATE -n $P/.IslandApi --es id test1 --es kind delivery --es title Jollibee --es text 'Your rider is on the way' --es value '12 min' --ei stage 2" > /dev/null
 home; sleep 2; shot 19-island
 SZ=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${SZ%x*}
 adb shell input tap $((W/2)) 60; sleep 2; shot 19b-island-open
