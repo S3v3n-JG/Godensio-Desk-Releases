@@ -1,17 +1,17 @@
 {
   "app": "Godensio Launcher",
-  "version": "0.9.11",
-  "date": "2026-12-18",
+  "version": "0.9.12",
+  "date": "2026-12-19",
   "notes": [
-    "The island opens and closes faster and smoother, with a quick spring",
-    "Tap anywhere outside the open island to shrink it back",
-    "Works the same on Start, Glance and over other apps"
+    "Uses much less battery: nothing redraws while the screen is off",
+    "Repeated notifications no longer wake the island, Start and widgets",
+    "Moving wallpaper and music visualizer do the same with less work"
   ],
   "downloads": {
-    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.11/Godensio-Launcher-Android.apk"
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/launcher-0.9.12/Godensio-Launcher-Android.apk"
   },
   "sha256": {
-    "android": "61ef263b210f02fa30e3cd6e7f43a4478be843e090b3f5daa18bc2ba6d7d2ad5"
+    "android": "1f161d1698740c438be91b13dc59905c260eb44b4b1502848b4154d8f0ae2a3c"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.11"
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/launcher-0.9.12"
 }
