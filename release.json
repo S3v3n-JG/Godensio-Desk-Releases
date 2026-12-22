@@ -1,0 +1,29 @@
+{
+ "tag": "1.4.3",
+ "title": "Godensio Desk 1.4.3",
+ "version": "1.4.3",
+ "offline": false,
+ "notes": "# Godensio Desk 1.4.3\n\nFor Mac (Apple chip and Intel), Windows and the web version. Android stays on 1.4.0.\n\n## Fixed\n- **Empty red box in Song Mastering.** After a session that needed a lot of memory was cleared, an empty red box stayed under the drop area. It now goes away. (This came from 1.4.1.)\n\n## Taken back from 1.4.2\n- Desks you leave close after 5 unused minutes again, as in 1.4.1. 1.4.2 closed them right away, which could drop something you were still moving between desks.\n- 1.4.2's memory limit per desk and automatic reload are removed.\n- 1.4.2's one-time cache clear is removed.\n\n## Kept from 1.4.2\n- **Calm screen in every desk:** no live background blur. Decorative looping animations now hold still at their most visible point; in 1.4.2 they were removed. Loading spinners still turn.\n- Downloaded updates and leftover export files are removed at start. The page cache stays under 100 MB.\n\n## New\n- **Performance log** (Help → Show performance log) now also records any error a desk runs into, such as a download that failed and the address it tried. Nothing is sent anywhere.\n\n## Song Mastering Desk\n- Empty red box fixed (see above). Looping animations hold still. No change to the sound or the processing.\n\n## Checked before release\n- The main menu and all 12 desks were opened through the main menu in 1.4.1 and in 1.4.3. 1.4.3 showed no new errors and the same screens.\n- 4 stems dropped into Song Mastering load the same in both.\n- The empty red box appears in 1.4.1 and not in 1.4.3.\n- Idle work, measured over 10 seconds: main menu −84%, Song Mastering −65%, Video Editing −91%, Studio −82%, Office −96%.\n- These checks ran in a test browser, not in the Mac app itself.\n",
+ "assets": [
+  {
+   "name": "Godensio-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "588fe3e5214cd9f4ecb54f7db745f485d52431e751f558edeae1a82e7efe9c55"
+  },
+  {
+   "name": "Godensio-Desk-macOS-Intel.zip",
+   "sha256": "fd68cd893832ab1509bc4d93eafeb3cf164c44b6eb5ff734a260deee38e7fc70"
+  },
+  {
+   "name": "Godensio-Desk-Windows.zip",
+   "sha256": "4610a0d698cf8fd26e75ac7b083cab5ea6e0a0e2bed845e118ef200f16cba59d"
+  },
+  {
+   "name": "Godensio-Desk-Web.zip",
+   "sha256": "b58ff94c466e9c70e8baba175a75dd619f645e2983e6883b760fcbac4e1b8465"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "sha256": "4f52a5bba9b6832736dee72058973d15c74580fdf922115f12a267cdad3d3fcb"
+  }
+ ]
+}
