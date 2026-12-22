@@ -1,20 +1,20 @@
 {
   "app": "Godensio Desk",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "date": "2026-12-22",
   "notes": [
-    "Your computer stays responsive: Song Mastering now chooses how many parts to process at once from your computer's memory. One 4-stem song needs about 1 GB less at its peak.",
-    "Big jobs ask first: if a job would still need too much memory, Song Mastering tells you and lets you choose, instead of freezing the computer.",
-    "Desks give memory back: Song Mastering and Video Editing close after 5 unused minutes when nothing is open in them, and right away when the app uses more than a third of your computer's memory. Desks with your work in them stay open."
+    "Calm screen in every desk: looping animations and background blur that kept your computer redrawing the window non-stop are off on the main menu and in all 12 desks. Loading spinners still turn.",
+    "One desk at a time: a desk you leave closes right away when nothing is open in it, and reopens where you left off.",
+    "Less disk space: downloaded updates and leftover export files are removed at start; the page cache stays under 100 MB. A desk using far too much memory reloads instead of freezing the computer. Help → Show performance log."
   ],
   "downloads": {
-    "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.1/Godensio-Desk-macOS-Apple-Silicon.zip",
-    "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.1/Godensio-Desk-macOS-Intel.zip",
-    "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.1/Godensio-Desk-Windows.zip",
+    "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.2/Godensio-Desk-macOS-Apple-Silicon.zip",
+    "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.2/Godensio-Desk-macOS-Intel.zip",
+    "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.2/Godensio-Desk-Windows.zip",
     "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.0/Godensio-Desk-Android.apk",
-    "web": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.1/Godensio-Desk-Web.zip"
+    "web": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/1.4.2/Godensio-Desk-Web.zip"
   },
-  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/1.4.1",
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/1.4.2",
   "revoked": [
     "91C21985CC"
   ],
