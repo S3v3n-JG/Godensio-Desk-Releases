@@ -1,0 +1,29 @@
+{
+ "tag": "1.4.1",
+ "title": "Godensio Desk 1.4.1",
+ "version": "1.4.1",
+ "offline": false,
+ "notes": "# Godensio Desk 1.4.1\n\nThe main menu footer shows **Version 1.4.1**. This version is about memory: running out of it is what made Macs freeze, overheat and crash.\n\n## Why Macs froze\nEvery desk you open stays loaded until you quit the app. Song Mastering also processed up to 4 parts of a song at once, each with its own full copy of the song. On a Mac with many processor cores, one long song with several stems could need many gigabytes, on top of the other desks. When memory runs out, macOS swaps to disk, gets hot and can lock up.\n\n## What changed\n- **Song Mastering picks how many parts to process at once from your Mac's memory, not just its processor.** A job may use about 30% of the Mac's memory (between 2 and 8 GB); never more than 3 parts at once, and one at a time for big songs.\n- **Big jobs ask first.** If a job would still need more memory than is safe, Song Mastering tells you how much it needs and lets you choose: turn off the Atmos bed, preview 30 seconds, continue anyway, or cancel. It doesn't just start and freeze the Mac. (Before, this check ran only on phones.)\n- **Desks give memory back.** Song Mastering and Video Editing now close after 5 unused minutes when nothing is open in them, like Notes, CRM and the other light desks already did. A desk with your work in it always stays open.\n- **A safety net for the whole app.** Every 30 seconds the main menu checks how much memory the whole app is using. Over 35% of your Mac's memory, it closes desks with nothing open right away and tells you.\n- Splitting a song into stems runs its parts one at a time on computers with less than 16 GB of memory.\n\n## Measured\nOne song, 4 stems of 3:20 each, with Office, Email, CRM, Studio, Notes and Chat also open:\n\n| | 1.4.0 | 1.4.1 |\n|---|---|---|\n| Peak memory while Song Mastering processes | 4.0 GB | 1.9 GB |\n| Extra memory for processing on an 8-core Mac (4 parts at once before) | +2.5 GB | +0.9 GB |\n\nVideo Editing was measured too. A 1080p export needs about 0.3 GB more, so it was not the problem.\n\n## Song Mastering Desk change log\n- How many parts are processed at once now depends on memory (at most 3, was 4). The memory warning now appears on computers too.\n- **The sound is unchanged:** the same processing, chain, loudness targets and exports. Only the order in which parts are processed changes.\n\n## Not in this version\n- **Android:** stays on 1.4.0. The Android signing key was lost, so a new Android version can't install over the old one. Keep using 1.4.0 on Android.\n- Studio and Office don't close on their own yet: they can't yet tell the main menu whether they have unsaved work. Close their tab (\u00d7) when you're done with them.\n",
+ "assets": [
+  {
+   "name": "Godensio-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "da6fadd07f21d5fd71d1b0508583f2328441bcc06b7c2473e4c699af4ed11466"
+  },
+  {
+   "name": "Godensio-Desk-macOS-Intel.zip",
+   "sha256": "3b1ccec77a2515a7458301ce9b3cb8b684c66cb052c9e64b202683ccc07a9e53"
+  },
+  {
+   "name": "Godensio-Desk-Windows.zip",
+   "sha256": "3bcd6135a6ce3d7651dfdd488e4fa9e133026f35ed558604f0b8a3fa42c909cb"
+  },
+  {
+   "name": "Godensio-Desk-Web.zip",
+   "sha256": "5779f411d0aded3f82aafbdb9b81c9e553b76892e206ca5b6c600bc270131167"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "sha256": "648ca18579956b90949aee3c9927473c690673db3f42f3c6b675ee4acf124493"
+  }
+ ]
+}
