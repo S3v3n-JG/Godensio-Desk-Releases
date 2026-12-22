@@ -1,0 +1,29 @@
+{
+ "tag": "1.4.2",
+ "title": "Godensio Desk 1.4.2",
+ "version": "1.4.2",
+ "offline": false,
+ "notes": "# Godensio Desk 1.4.2\n\nFor Mac (Apple chip and Intel), Windows and the web version. Android stays on 1.4.0.\n\n## What was wrong\n- Every desk and the main menu had small looping animations, such as the \"Update available\" button that kept glowing. They made the whole window redraw about 60 times a second (120 on a MacBook Pro screen), all the time, even when you weren't doing anything. That kept macOS busy (the red \"System\" line in Activity Monitor) and the Mac hot.\n- Every update the app downloaded (about 330 MB each) stayed on your disk after it was installed.\n\n## What changed (all desks)\n- **Calm screen everywhere:** decorative looping animations and live background blur are off on the main menu and in all 12 desks (Office, Email, CRM, Studio, Song Mastering, Video Editing, Chat, Notes, Invoice, Forms, Release, Thumbnails). Loading spinners still turn.\n  - Measured with each desk sitting idle for 10 seconds: redraws went from about 600 to between 0 and 92. The work done fell by 67% (Song Mastering) to 99% (Office, Chat, Notes and others).\n- **One desk at a time:** a desk you leave closes right away when nothing is open in it, and reopens where you left off. Desks with your work in them stay open.\n- **Disk:** downloaded updates and leftover export files are deleted each time the app starts. The app's page cache is capped at 100 MB and cleared once.\n- **Safety limit:** a desk that uses far too much memory stops and reloads instead of freezing the computer.\n- **Performance log:** Help → Show performance log. It records processor and memory use every 15 seconds.\n\n## Song Mastering Desk\n- Looping animations and background blur are off (same as all desks). No change to the sound or the processing.\n\n## Not tested on a Mac\nThese numbers come from a test computer, not from a Mac.\n",
+ "assets": [
+  {
+   "name": "Godensio-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "be80f3f2f28abf14ae6649839741f88561572a1dadb80c5bd38dda5e8d1e0924"
+  },
+  {
+   "name": "Godensio-Desk-macOS-Intel.zip",
+   "sha256": "4cfb304e8af74f809961a800981de24ebbcf43ce0e5980bf3eb34cd663ebacc6"
+  },
+  {
+   "name": "Godensio-Desk-Windows.zip",
+   "sha256": "2841477a6d22841a827b23d27b4ea6f16e62415492ae50f5f20247cbb1dcc592"
+  },
+  {
+   "name": "Godensio-Desk-Web.zip",
+   "sha256": "644af6baf409783c2932a9d890864c929cac7795997b6b35390fdc53d4b24a17"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "sha256": "b8425ddb8d381b4edf6eab99c45f36708d1cab15387bd26f97cfcc48771dbd7a"
+  }
+ ]
+}
