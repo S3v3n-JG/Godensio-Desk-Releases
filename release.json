@@ -1,0 +1,29 @@
+{
+ "tag": "teacher-2.18.32",
+ "title": "Teacher Desk 2.18.32",
+ "version": "2.18.32",
+ "offline": true,
+ "notes": "- Tasks: an alarm set with a time but no date now rings on the next matching day\n- Tablets: no empty strip above the top bar, and the side menu fits short screens\n- Uses less battery while Teacher Desk sits idle or in the background\n\nOn Windows, install with **Teacher-Desk-Windows-Setup.exe**. The Windows zip is only there so copies installed before 2.18.24 can update themselves.",
+ "assets": [
+  {
+   "name": "Teacher-Desk-Android-unsigned.apk",
+   "sha256": "8da15d3ac9388630d6b003bdce93715a54c895604dc685ef6228e0f14932e44f"
+  },
+  {
+   "name": "Teacher-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "8b89784fdfe0ad576f21660199d89f8e8bf93c560cfbc5de3164733fa6079905"
+  },
+  {
+   "name": "Teacher-Desk-macOS-Intel.zip",
+   "sha256": "e63ee8c206d38caf934359a9aced31fbccf586528039e6c951bb7b0af4f99825"
+  },
+  {
+   "name": "Teacher-Desk-Windows-Setup.exe",
+   "sha256": "cc7484920c573d26db48b40dc0cde8af0882e897cade71fa64c362ada42e56e2"
+  },
+  {
+   "name": "Teacher-Desk-Windows.zip",
+   "sha256": "795b4a4c2ccf492a34f01da3a39cfeefea1d5af2b7ae6923be892c2d0cedc8ce"
+  }
+ ]
+}
