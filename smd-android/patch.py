@@ -9,6 +9,10 @@ for cls in ['GdWidget', 'MailAlarm', 'BootReceiver', 'MailJob', 'MailWatch']:   
     m, n = re.subn(r'<(receiver|service)\b[^>]*android:name="com\.godensio\.desk\.%s"[^>]*?(/>|>.*?</\1>)' % cls, '', m, flags=re.S)
     print('removed', cls, n)
 m = re.sub(r'\s*<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"[^>]*/>', '', m)
+# Song Mastering needs no camera, location, alarms, start at boot, background service or app installs
+for perm in ['CAMERA', 'ACCESS_COARSE_LOCATION', 'SCHEDULE_EXACT_ALARM', 'USE_EXACT_ALARM', 'USE_FULL_SCREEN_INTENT', 'RECEIVE_BOOT_COMPLETED', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS', 'REQUEST_INSTALL_PACKAGES']:
+    m, n = re.subn(r'\s*<uses-permission android:name="android\.permission\.%s"[^>]*/>' % perm, '', m); print('permission removed', perm, n)
+m = re.sub(r'\s*<uses-feature android:name="android\.hardware\.(camera\.any|location)"[^>]*/>', '', m)
 open(f'{d}/AndroidManifest.xml', 'w', encoding='utf8').write(m)
 for root, _, fs in os.walk(f'{d}/res'):
     for f in fs:
