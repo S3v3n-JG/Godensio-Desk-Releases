@@ -1,0 +1,96 @@
+name: Song Mastering Desk Android
+# Push a branch smd-android/<version> with smd-android/www.tar.part-* and www.sha256.
+# The app is made from the Godensio Desk Android shell (release 1.4.0) with only Song Mastering inside, as its own app
+# (com.godensio.mastering), signed with the key in the SMD_ANDROID_KEYSTORE / SMD_ANDROID_PASS secrets, checked on a
+# virtual phone next to Godensio Desk, and published as release mastering-android-<version>.
+# Without the secrets it is signed with a throw-away test key and NOT published (test run only).
+on:
+  push:
+    branches: ['smd-android/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Version
+        run: echo "VER=${GITHUB_REF_NAME#smd-android/}" >> $GITHUB_ENV
+      - name: Join and check the web files
+        run: |
+          set -e
+          cat $(ls smd-android/www.tar.part-* | sort) > www.tar
+          echo "$(cat smd-android/www.sha256)  www.tar" | sha256sum -c -
+      - name: Godensio Desk Android shell and apktool
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          gh release download 1.4.0 -R ${{ github.repository }} -p Godensio-Desk-Android.apk -O gd.apk
+          curl -fsSL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.10.0/apktool_2.10.0.jar
+      - name: Make the Song Mastering Desk app
+        run: |
+          set -e
+          java -jar apktool.jar d -s -f gd.apk -o dec
+          rm -rf dec/assets/www && mkdir -p dec/assets && tar -xf www.tar -C dec/assets
+          ls dec/assets/www
+          python3 smd-android/patch.py dec "$VER"
+          java -jar apktool.jar b dec -o unsigned.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); echo "BT=$BT" >> $GITHUB_ENV
+          $BT/zipalign -f -p 4 unsigned.apk aligned.apk
+      - name: Sign
+        env:
+          KS: ${{ secrets.SMD_ANDROID_KEYSTORE }}
+          KP: ${{ secrets.SMD_ANDROID_PASS }}
+        run: |
+          set -e
+          if [ -n "$KS" ] && [ -n "$KP" ]; then
+            echo "$KS" | tr -d ' \r\n' | base64 -d > ks.p12; echo "REAL=1" >> $GITHUB_ENV
+          else
+            echo "::warning::No signing secrets yet: test key, nothing will be published"
+            KP=testtest; keytool -genkeypair -keystore ks.p12 -storetype PKCS12 -alias t -keyalg RSA -keysize 2048 -validity 30 -storepass $KP -keypass $KP -dname CN=test
+            echo "REAL=0" >> $GITHUB_ENV
+          fi
+          $BT/apksigner sign --ks ks.p12 --ks-pass "pass:$KP" --key-pass "pass:$KP" --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out smd.apk aligned.apk
+          rm -f ks.p12
+          $BT/apksigner verify --verbose --print-certs smd.apk | tee verify.txt
+          got=$(grep -m1 "certificate SHA-256 digest" verify.txt | awk '{print $NF}')
+          want=$(cat smd-android/cert-sha256.txt)
+          echo "certificate $got (expected $want)"
+          if [ "$REAL" = 1 ] && [ "$got" != "$want" ]; then echo "::error::Wrong signing key: Android would refuse to update the app"; exit 1; fi
+          $BT/aapt2 dump badging smd.apk | head -5
+          ls -la smd.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Check on a virtual phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash smd-android/check.sh
+      - name: Save the check to the results branch
+        if: always()
+        run: |
+          cat shots/report.txt shots/problems.txt >> "$GITHUB_STEP_SUMMARY" || true
+          B="results/smd-android-${VER}"
+          cp -f verify.txt shots/ 2>/dev/null || true
+          cd shots && git init -q && git checkout -q -b "$B"
+          git -c user.name=Godensio -c user.email=noreply@godensio.local add -A
+          git -c user.name=Godensio -c user.email=noreply@godensio.local commit -qm "Song Mastering Desk Android check ${VER}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
+      - name: Publish
+        if: env.REAL == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          grep -q "SONG MASTERING DESK INSTALLED" shots/report.txt || { echo "::error::The app did not install on the virtual phone"; exit 1; }
+          grep -q "problems: 0" shots/report.txt || { echo "::error::Problems found on the virtual phone (see results branch)"; exit 1; }
+          cp smd.apk Godensio-Song-Mastering-Desk-Android.apk
+          gh release create "mastering-android-$VER" Godensio-Song-Mastering-Desk-Android.apk -R ${{ github.repository }} --title "Song Mastering Desk for Android $VER" --notes-file smd-android/notes.md
