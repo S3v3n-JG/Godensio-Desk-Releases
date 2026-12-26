@@ -1,0 +1,12 @@
+GODENSIO DESK INSTALLED
+SONG MASTERING DESK INSTALLED
+package:com.godensio.desk
+package:com.godensio.mastering
+    versionName=1.4.3
+      android.permission.MODIFY_AUDIO_SETTINGS: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.VIBRATE: granted=true
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+    topResumedActivity=ActivityRecord{f6d4fb9 u0 com.godensio.mastering/com.godensio.desk.MainActivity t8}
+problems: 0
