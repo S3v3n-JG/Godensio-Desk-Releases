@@ -92,5 +92,5 @@ jobs:
           set -e
           grep -q "SONG MASTERING DESK INSTALLED" shots/report.txt || { echo "::error::The app did not install on the virtual phone"; exit 1; }
           grep -q "problems: 0" shots/report.txt || { echo "::error::Problems found on the virtual phone (see results branch)"; exit 1; }
-          cp smd.apk Godensio-Song-Mastering-Desk-Android.apk
-          gh release create "mastering-android-$VER" Godensio-Song-Mastering-Desk-Android.apk -R ${{ github.repository }} --title "Song Mastering Desk for Android $VER" --notes-file smd-android/notes.md
+          cp smd.apk Godensio-Song-Mastering-Android.apk
+          gh release create "mastering-android-$VER" Godensio-Song-Mastering-Android.apk -R ${{ github.repository }} --title "Godensio Song Mastering for Android $VER" --notes-file smd-android/notes.md
