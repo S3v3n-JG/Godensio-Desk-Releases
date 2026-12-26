@@ -47,11 +47,11 @@ jobs:
         run: |
           set -e
           if [ -n "$KS" ] && [ -n "$KP" ]; then
-            echo "$KS" | tr -d ' \r\n' | base64 -d > ks.p12; echo "REAL=1" >> $GITHUB_ENV
+            echo "$KS" | tr -d ' \r\n' | base64 -d > ks.p12; REAL=1; echo "REAL=1" >> $GITHUB_ENV
           else
             echo "::warning::No signing secrets yet: test key, nothing will be published"
             KP=testtest; keytool -genkeypair -keystore ks.p12 -storetype PKCS12 -alias t -keyalg RSA -keysize 2048 -validity 30 -storepass $KP -keypass $KP -dname CN=test
-            echo "REAL=0" >> $GITHUB_ENV
+            REAL=0; echo "REAL=0" >> $GITHUB_ENV
           fi
           $BT/apksigner sign --ks ks.p12 --ks-pass "pass:$KP" --key-pass "pass:$KP" --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --out smd.apk aligned.apk
           rm -f ks.p12
