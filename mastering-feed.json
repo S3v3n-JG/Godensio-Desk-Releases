@@ -1,0 +1,21 @@
+{
+  "app": "Godensio Desk",
+  "version": "1.4.3",
+  "date": "2026-12-27",
+  "notes": [
+    "First stand-alone Godensio Song Mastering: only Song Mastering inside, its own app next to Godensio Desk.",
+    "Everything built in and offline, including the separator.",
+    "Its own updates: Help → Check for updates."
+  ],
+  "downloads": {
+    "mac-arm": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/mastering-1.4.3/Godensio-Song-Mastering-macOS-Apple-Silicon.zip",
+    "mac-intel": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/mastering-1.4.3/Godensio-Song-Mastering-macOS-Intel.zip",
+    "win": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/mastering-1.4.3/Godensio-Song-Mastering-Windows.zip",
+    "android": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/mastering-android-1.4.3/Godensio-Song-Mastering-Android.apk"
+  },
+  "page": "https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/mastering-1.4.3",
+  "revoked": [
+    "91C21985CC"
+  ],
+  "made": "2026-12-14T17:10:00Z"
+}
