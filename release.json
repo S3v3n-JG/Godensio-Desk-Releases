@@ -1,0 +1,25 @@
+{
+ "tag": "mastering-1.4.3",
+ "title": "Godensio Song Mastering 1.4.3",
+ "version": "1.4.3",
+ "offline": false,
+ "notes": "# Godensio Song Mastering 1.4.3\n\nThe first stand-alone version of Song Mastering, as its own app for Mac (Apple chip and Intel), Windows and Android.\n\n- **Only Song Mastering inside.** It opens straight into the desk: drop stems to mix & master, or a finished song to remaster or split. No main menu, other desks, email or chat.\n- **Its own app.** It installs next to Godensio Desk, with its own name, settings and projects. On Android it's a separate app too (com.godensio.mastering).\n- **Everything built in, offline.** That includes the separator, which splits a finished song into vocals, drums, bass and other.\n- **Its own updates.** Help → Check for updates (or ⌘K / Ctrl+K → \"Check for updates\") offers new Godensio Song Mastering versions, separately from Godensio Desk. Android: download new versions from the release page.\n- Same Song Mastering as Godensio Desk 1.4.3, including the calm screen and the fix for the empty red box.\n\n## Install\n- **Mac:** unzip, then double-click \"Install Godensio Song Mastering.command\". The first time, right-click it → Open → Open.\n- **Windows:** unzip the folder, then open \"Godensio Song Mastering.exe\". If Windows warns you, choose More info → Run anyway.\n- **Android:** open the APK and allow installing from your browser or Files app if Android asks. It asks for the microphone only for the toolbar's mic button.\n",
+ "assets": [
+  {
+   "name": "Godensio-Song-Mastering-macOS-Apple-Silicon.zip",
+   "sha256": "400f2137e07303cb134b0004aed9c39d4a7d3ffe4c52cd9c32701f17cfc6f93a"
+  },
+  {
+   "name": "Godensio-Song-Mastering-macOS-Intel.zip",
+   "sha256": "177a9c764987bca5284626539dafd46c882bba6a32fee6ff3cf39dda60793b31"
+  },
+  {
+   "name": "Godensio-Song-Mastering-Windows.zip",
+   "sha256": "a93cb9001f419f3018ac4097f831223577f946ce46b7b4d5c1a3c0aad417491a"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "sha256": "efbf942b7d8a925029019a2dfb442968ac37b9b2d9d29785a9396cc1735f9c45"
+  }
+ ]
+}
