@@ -58,7 +58,7 @@ jobs:
           $BT/apksigner verify --verbose --print-certs smd.apk | tee verify.txt
           got=$(grep -m1 "certificate SHA-256 digest" verify.txt | awk '{print $NF}')
           want=$(cat smd-android/cert-sha256.txt)
-          echo "certificate $got (expected $want)"
+          echo "certificate $got (expected $want)"; if [ "$REAL" = 1 ]; then echo "KEY: secrets found, certificate $( [ "$got" = "$want" ] && echo MATCHES || echo DOES NOT MATCH )" | tee key-check.txt; else echo "KEY: no secrets found (test key used)" | tee key-check.txt; fi
           if [ "$REAL" = 1 ] && [ "$got" != "$want" ]; then echo "::error::Wrong signing key: Android would refuse to update the app"; exit 1; fi
           $BT/aapt2 dump badging smd.apk | head -5
           ls -la smd.apk
@@ -80,13 +80,13 @@ jobs:
         run: |
           cat shots/report.txt shots/problems.txt >> "$GITHUB_STEP_SUMMARY" || true
           B="results/smd-android-${VER}"
-          cp -f verify.txt shots/ 2>/dev/null || true
+          cp -f verify.txt key-check.txt shots/ 2>/dev/null || true
           cd shots && git init -q && git checkout -q -b "$B"
           git -c user.name=Godensio -c user.email=noreply@godensio.local add -A
           git -c user.name=Godensio -c user.email=noreply@godensio.local commit -qm "Song Mastering Desk Android check ${VER}"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$B"
       - name: Publish
-        if: env.REAL == '1'
+        if: env.REAL == '1' && hashFiles('smd-android/PUBLISH') != ''
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           set -e

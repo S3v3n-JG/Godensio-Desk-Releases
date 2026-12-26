@@ -4,7 +4,7 @@ d, ver = sys.argv[1], sys.argv[2]
 code = int(''.join(f'{int(x):02d}' for x in ver.split('.')))   # 1.4.3 -> 10403
 m = open(f'{d}/AndroidManifest.xml', encoding='utf8').read()
 m = m.replace('android:authorities="com.godensio.desk.apk"', 'android:authorities="com.godensio.mastering.apk"')
-m = m.replace('android:label="Godensio Desk"', 'android:label="Song Mastering Desk"')
+m = m.replace('android:label="Godensio Desk"', 'android:label="Godensio Song Mastering"')
 for cls in ['GdWidget', 'MailAlarm', 'BootReceiver', 'MailJob', 'MailWatch']:   # email, widget and start-at-boot parts are not in this app
     m, n = re.subn(r'<(receiver|service)\b[^>]*android:name="com\.godensio\.desk\.%s"[^>]*?(/>|>.*?</\1>)' % cls, '', m, flags=re.S)
     print('removed', cls, n)
@@ -18,7 +18,7 @@ for root, _, fs in os.walk(f'{d}/res'):
     for f in fs:
         if f == 'strings.xml':
             p = os.path.join(root, f); s = open(p, encoding='utf8').read()
-            s2 = re.sub(r'(<string name="[^"]+">)Godensio Desk(</string>)', r'\1Song Mastering Desk\2', s)
+            s2 = re.sub(r'(<string name="[^"]+">)Godensio Desk(</string>)', r'\1Godensio Song Mastering\2', s)
             if s2 != s: open(p, 'w', encoding='utf8').write(s2); print('label in', p)
 y = open(f'{d}/apktool.yml', encoding='utf8').read()
 y = re.sub(r"versionCode: .*", f"versionCode: {code}", y); y = re.sub(r"versionName: .*", f"versionName: {ver}", y)
