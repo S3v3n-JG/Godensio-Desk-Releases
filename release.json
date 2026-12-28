@@ -1,0 +1,29 @@
+{
+ "tag": "teacher-2.18.32",
+ "title": "Teacher Desk 2.18.32",
+ "version": "2.18.32",
+ "offline": true,
+ "notes": "- Home opens faster on low-end phones and tablets\n- Uses less battery: Teacher Desk stays quiet while it is in the background or resting\n- Fixed: a task with a time but no date now gets the next matching day, so its alarm rings\n- Tablets: no blank strip above the top bar, and the side menu fits short screens\n- Fixed: a hidden pop-up message no longer blocks taps at the bottom of the screen\n\nOn Windows, install with **Teacher-Desk-Windows-Setup.exe**. The Windows zip is only there so copies installed before 2.18.24 can update themselves.",
+ "assets": [
+  {
+   "name": "Teacher-Desk-Android-unsigned.apk",
+   "sha256": "00c5052554e1df32b310931bf01292856318bd0ce96871a4a4a89d2a5c88da68"
+  },
+  {
+   "name": "Teacher-Desk-macOS-Apple-Silicon.zip",
+   "sha256": "7870c04fd3f63c179688d0238264e6aa4a745015e38f3e8ec58f4356fa28ae72"
+  },
+  {
+   "name": "Teacher-Desk-macOS-Intel.zip",
+   "sha256": "00099b52bbaab92620bf53a3c5ca5a8ff629c43dbb0b364ec3f75cd45ec44724"
+  },
+  {
+   "name": "Teacher-Desk-Windows-Setup.exe",
+   "sha256": "511ff1c23e971817a42d8549d270fd0c8a7b392e197ad697253ee8f395cb035b"
+  },
+  {
+   "name": "Teacher-Desk-Windows.zip",
+   "sha256": "22ce04ae57cf38a982c0254739e6728ec0e28da93f976a97a7d4a5ada9f5586e"
+  }
+ ]
+}
