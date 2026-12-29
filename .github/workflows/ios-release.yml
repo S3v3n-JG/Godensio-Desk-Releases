@@ -1,0 +1,34 @@
+name: Godensio Song Mastering for iPhone release
+
+# Publishes the .ipa from a finished, checked "Godensio Song Mastering for iPhone" run as release mastering-ios-<version>.
+on:
+  push:
+    branches: ['ios/**']
+    paths: ['.github/workflows/ios-release.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Godensio-Song-Mastering-iOS
+          run-id: 52623564764
+          github-token: ${{ github.token }}
+          path: app
+      - name: Publish release mastering-ios-1.4.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la app
+          gh release create mastering-ios-1.4.3 app/Godensio-Song-Mastering-iOS.ipa -R "${{ github.repository }}" --target "${{ github.sha }}" --latest=false \
+            -t "Godensio Song Mastering for iPhone and iPad 1.4.3" \
+            -n "Godensio Song Mastering for iPhone and iPad (iOS 16 or later), with the separator built in. Works offline.
+
+          Install on a Mac with Sideloadly: connect the iPhone, drag Godensio-Song-Mastering-iOS.ipa into Sideloadly, enter your Apple ID and press Start. On the iPhone, turn on Settings › Privacy & Security › Developer Mode, then trust your Apple ID in Settings › General › VPN & Device Management. With a free Apple ID, install it again every 7 days.
+
+          Saved masters are in Files › On My iPhone › Godensio Song Mastering. Free for 7 days; for an access token, email plug.in.your.charger@gmail.com with the device code the app shows you."
